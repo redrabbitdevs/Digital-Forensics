@@ -26,7 +26,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .lead{font-size:18px;color:var(--soft);margin:.5em 0 0}
 
 .top{background:#0b0b0dcc}.top :focus-visible{outline-color:#fff}
-.top::after{content:"";display:block;height:9px;background:linear-gradient(90deg,var(--hot),var(--mark) 45%,#d71f2b26) 0 0/100% 2px no-repeat,repeating-linear-gradient(90deg,#ff7b7880 0 2px,transparent 2px 12px) 0 2px/100% 5px no-repeat;box-shadow:0 0 34px #ff3b3b80}
+.top::after{content:"";display:block;height:2px;background:linear-gradient(90deg,var(--hot),var(--mark) 45%,#d71f2b26) 0 0/100% 2px no-repeat;box-shadow:0 0 34px #ff3b3b80}
 .top .wide{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding-block:8px}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;font:700 19px/1.1 var(--cond);color:#fff;text-decoration:none}.brand img{filter:drop-shadow(0 0 9px #ff3b3b99)}.brand:hover{color:#fff}
 .top nav{display:flex;flex-wrap:wrap;gap:0 20px;flex:1 1 auto}
@@ -106,7 +106,7 @@ pre{margin:0;padding:14px;background:#0b0b0d;border:1px solid var(--rim);border-
 .cta.quiet{background:#3a343a}.cta:hover{color:#fff;background:var(--mark)}.cta:focus-visible{outline-color:#fff;outline-offset:-5px}
 .readout{margin-top:26px}.readout p{display:flex;flex-wrap:wrap;gap:0 14px;margin:0 0 6px;font:600 17px/1.4 var(--cond)}.readout p span{color:var(--soft)}
 .readout dl{display:flex;flex-wrap:wrap;margin:0;border:1px solid var(--rim);background:var(--glass);width:fit-content;max-width:100%}
-.readout dl div{padding:10px 24px 12px 18px;border-left:2px solid var(--hot)}
+.readout dl div{padding:10px 20px 12px}
 .readout dt{color:var(--soft);font-size:14px}.readout dd{margin:0;font:700 30px/1.1 var(--cond);font-variant-numeric:tabular-nums;text-shadow:0 0 22px #ff3b3b99}
 .scope{position:relative}.scope svg{display:block;width:100%;position:relative}
 .sweep{position:absolute;left:26.957%;top:13.448%;width:46.087%;aspect-ratio:1;border-radius:50%;background:conic-gradient(transparent 285deg,#ff3b3b59 359deg,transparent)}
@@ -163,7 +163,7 @@ footer{background:var(--panel);color:var(--soft);padding-block:22px;font-size:15
  
  /* Labels would be too small to read here, so the radar is a picture and the menu below it lists the systems. */
  .radar text,.key{display:none}.radar a{pointer-events:none}.radar .hub text{display:block}.radar{max-width:420px;overflow:hidden}.scope{margin-inline:-45%}
- .hero .readout dl div{padding:8px 14px 10px 12px}.readout dd{font-size:25px}
+ .hero .readout dl div{padding:8px 12px 10px}.readout dd{font-size:25px}
  .detail,.two{grid-template-columns:minmax(0,1fr)}.find{flex:1 1 100%;padding-bottom:6px}.find input{flex:1;width:auto}
  .quick,.quick tbody,.matrix,.matrix tbody{display:block}.quick thead,.matrix thead{display:none}
  .quick tr[data-id]{display:grid;grid-template-columns:minmax(0,1fr) 44px;border-top:1px solid var(--line);padding:10px 0}
@@ -178,6 +178,6 @@ footer{background:var(--panel);color:var(--soft);padding-block:22px;font-size:15
  .stack td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}
  .facts th{width:7em;padding-left:12px}.facts td{padding-right:12px}
 }
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.sweep{animation:sweep 4.8s linear}.radar:hover .sweep{animation-name:sweep2}@keyframes sweep{from{transform:rotate(-360deg)}}@keyframes sweep2{from{transform:rotate(-360deg)}}.top::after{animation:charge 1.4s ease-out}@keyframes charge{from{background-size:0 2px,100% 5px}}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.sweep{animation:sweep 4.8s linear}.radar:hover .sweep{animation-name:sweep2}@keyframes sweep{from{transform:rotate(-360deg)}}@keyframes sweep2{from{transform:rotate(-360deg)}}.top::after{animation:charge 1.4s ease-out}@keyframes charge{from{background-size:0 2px}}}
 @media print{body::before,.hero .radar,.go{display:none}h1{text-shadow:none}.brand,.tag.direct,.ask section h2{color:#000;background:none}:root{color-scheme:light;--bg:#fff;--panel:#fff;--raise:#eee;--line:#bbb;--ink:#000;--soft:#444;--edge:#777;--hot:#a00;--glow:transparent;--glass:#fff;--rim:#bbb;--warn:#a00;--warnbg:#fff}
  pre{background:#fff}.side,.top nav,.find,.bar,.copy,.more,.pager,footer{display:none}.page{display:block}.top::after{print-color-adjust:exact}}

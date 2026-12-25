@@ -1,20 +1,18 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Sidebar from "../../components/Sidebar.astro";
-import Readout from "../../components/Readout.astro";
 import QuickTable from "../../components/QuickTable.astro";
 import systems from "../../data/systems.json";
 
 export const getStaticPaths = () => systems.map((s) => ({ params: { system: s.id }, props: { s } }));
 const { s } = Astro.props;
-const years = s.from ? `${s.from} to ${s.to || "now"}` : "";
+const years = s.from ? `In use from ${s.from} ${s.to ? `to ${s.to}` : "to now"}.` : "";
 ---
 <Base title={`${s.name} - Forensic artifact reference`} description={`Forensic artifacts on ${s.name}: ${s.note}`} scripts={["data.js", "table.js"]}>
 <div class="wide page"><Sidebar system={s.id} />
 <main id="main">
 <h1>{s.name}</h1>
-<p class="lead">{s.note}.</p>
-<Readout system={s.id} years={years} />
+<p class="lead">{s.note}. {years}</p>
 <QuickTable system={s.id} />
 </main></div>
 </Base>

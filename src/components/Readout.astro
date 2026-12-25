@@ -1,8 +1,0 @@
----
-/* Key figures for one system */
-import { loadArtifacts } from "../lib/artifacts";
-const { system, years } = Astro.props;
-const mine = (await loadArtifacts()).filter((a) => a.entry.data.system === system);
-const rows = [["Artifacts", mine.length], ["Locations", mine.reduce((n, a) => n + a.loc.length, 0)], ["Commands", mine.reduce((n, a) => n + a.cli.length, 0)]];
----
-<div class="readout"><dl>{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}{years && <div><dt>In use</dt><dd>{years}</dd></div>}</dl></div>
