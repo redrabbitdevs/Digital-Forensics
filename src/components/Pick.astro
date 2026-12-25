@@ -1,9 +1,10 @@
 ---
 /* A menu where several choices can be ticked at once, used to narrow the quick table by version or system. */
 const { id, label, any, options } = Astro.props;
+const groups = [...new Set(options.map((o: any) => o.group))] as (string | undefined)[];
 ---
 <div class="pick"><span class="name" id={id + "-name"}>{label}</span>
 <details id={id} data-any={any}><summary aria-labelledby={`${id}-name ${id}-now`}><span id={id + "-now"}>{any}</span></summary>
-<div class="choices"><fieldset><legend class="vh">{label}</legend>
-{options.map((o: { id: string; label: string }) => <label><input type="checkbox" value={o.id}> <span>{o.label}</span></label>)}
-</fieldset><button type="button" disabled>Clear all</button></div></details></div>
+<div class="choices">{groups.map((g) => <fieldset><legend class={g && g !== "-" ? undefined : "vh"}>{g && g !== "-" ? g : label}</legend>
+{options.filter((o: any) => o.group === g).map((o: any) => <label><input type="checkbox" value={o.id}> <span>{o.label}</span></label>)}
+</fieldset>)}<button type="button" disabled>Clear all</button></div></details></div>

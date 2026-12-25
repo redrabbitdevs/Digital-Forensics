@@ -9,7 +9,11 @@ const here = systems.find((s) => s.id === system);
 const mine = all.filter((a) => a.entry.data.system === system);
 const categories = [...new Set(mine.map((a) => a.entry.data.category))];
 const count = (id: string) => all.filter((a) => a.entry.data.system === id).length;
-const groups = [...new Set(systems.map((s) => s.group))];
+/* "Any system", then related systems, then the rest */
+const others = systems.filter((s) => s.id !== system);
+const groups = [...new Set(others.map((s) => s.group))];
+const place = (g: string) => g === "-" ? 0 : g === here?.group ? 1 : 2;
+groups.sort((a, b) => place(a) - place(b));
 ---
 <div class="side">
 <button type="button" class="menu" aria-expanded="false" aria-controls="side">{here ? `Browse ${here.name}` : "Browse systems"}</button>
@@ -24,8 +28,8 @@ const groups = [...new Set(systems.map((s) => s.group))];
 <p class="head small">Other systems</p>
 </>}
 {groups.map((g) => <>
-{!here && g !== "-" && <p class="group">{g}</p>}
-<ul>{systems.filter((s) => s.group === g && s.id !== system).map((s) => <li><a class="row" href={link(s.id + "/")} title={s.note}><span>{s.name}</span><span>{count(s.id)}</span></a></li>)}</ul>
+{g !== "-" && <p class="group">{g}</p>}
+<ul>{others.filter((s) => s.group === g).map((s) => <li><a class="row" href={link(s.id + "/")} title={s.note}><span>{s.name}</span><span>{count(s.id)}</span></a></li>)}</ul>
 </>)}
 </nav>
 </div>

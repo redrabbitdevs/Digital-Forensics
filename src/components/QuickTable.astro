@@ -18,7 +18,7 @@ const reader = (names: string[]) => (names.find((n) => !("builtIn" in (tools as 
 <div class="bar">
 <div class="grow"><label for="q">{system ? "Filter this list" : "Search every system"}</label><input id="q" type="search" placeholder="name, path, tool or event ID" autocomplete="off" spellcheck="false"></div>
 {editions && <Pick id="ver" label="Version" any="All versions" options={editions} />}
-{!system && <Pick id="sys" label="System" any="All systems" options={groups.map((g) => ({ id: g, label: name(g) }))} />}
+{!system && <Pick id="sys" label="System" any="All systems" options={groups.map((g) => ({ id: g, label: name(g), group: systems.find((s) => s.id === g)!.group }))} />}
 {questions.length > 0 && <div><label for="ask">Question</label><select id="ask"><option value="">Any</option>{questions.map(({ q }) => <option value={q.id}>{q.data.label}</option>)}</select></div>}
 {system && groups.length > 1 && <div><label for="cat">Category</label><select id="cat"><option value="">All</option>{groups.map((g) => <option>{g}</option>)}</select></div>}
 <button type="button" id="csv">Download CSV</button>

@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import systems from "../data/systems.json";
 import { loadQuestions, link, filter, shortName } from "../lib/artifacts";
 
-const names: Record<string, string> = { windows: "Windows", macos: "macOS", linux: "Linux", ios: "iOS", android: "Android" };
+const names: Record<string, string> = { windows: "Windows", macos: "macOS", ios: "iOS", linux: "Linux", android: "Android" };
 const list = await Promise.all((await loadQuestions()).map(async (x) => ({ ...x, Content: (await render(x.q)).Content })));
 const others = systems.filter((s) => !(s.id in names));
 ---

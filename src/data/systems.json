@@ -12,47 +12,87 @@
     "name": "Windows NT to 11",
     "from": 1993,
     "to": 0,
-    "group": "Desktop and server",
+    "group": "Windows and DOS",
     "note": "NT, 2000, XP, Vista, 7, 8, 10, 11 and Server"
+  },
+  {
+    "id": "dos9x",
+    "name": "DOS and Windows 1 to Me",
+    "from": 1981,
+    "to": 2006,
+    "group": "Windows and DOS",
+    "note": "MS-DOS, Windows 3.x, 95, 98 and Me"
   },
   {
     "id": "macos",
     "name": "macOS and Mac OS X",
     "from": 2001,
     "to": 0,
-    "group": "Desktop and server",
+    "group": "Apple",
     "note": "10.0 Cheetah to macOS 27 Golden Gate"
+  },
+  {
+    "id": "ios",
+    "name": "iOS and iPadOS",
+    "from": 2007,
+    "to": 0,
+    "group": "Apple",
+    "note": "iPhone, iPad and iPod touch"
+  },
+  {
+    "id": "classicmac",
+    "name": "Classic Mac OS",
+    "from": 1984,
+    "to": 2002,
+    "group": "Apple",
+    "note": "System 1 to Mac OS 9.2.2"
   },
   {
     "id": "linux",
     "name": "Linux",
     "from": 1991,
     "to": 0,
-    "group": "Desktop and server",
+    "group": "Linux and Android",
     "note": "Debian, Red Hat and SUSE families, Arch, containers and embedded"
   },
   {
-    "id": "unix",
-    "name": "Unix and BSD",
-    "from": 1971,
+    "id": "android",
+    "name": "Android",
+    "from": 2008,
     "to": 0,
-    "group": "Desktop and server",
-    "note": "Solaris, AIX, HP-UX, IRIX, Tru64, FreeBSD, OpenBSD, NetBSD and appliances"
+    "group": "Linux and Android",
+    "note": "Google, Samsung and other makers"
   },
   {
     "id": "chromeos",
     "name": "ChromeOS",
     "from": 2011,
     "to": 0,
-    "group": "Desktop and server",
+    "group": "Linux and Android",
     "note": "Chromebooks, with Android and Linux environments"
+  },
+  {
+    "id": "harmonyos",
+    "name": "HarmonyOS",
+    "from": 2019,
+    "to": 0,
+    "group": "Linux and Android",
+    "note": "Huawei phones, tablets and watches"
+  },
+  {
+    "id": "unix",
+    "name": "Unix and BSD",
+    "from": 1971,
+    "to": 0,
+    "group": "Unix, servers and network",
+    "note": "Solaris, AIX, HP-UX, IRIX, Tru64, FreeBSD, OpenBSD, NetBSD and appliances"
   },
   {
     "id": "esxi",
     "name": "VMware ESXi",
     "from": 2001,
     "to": 0,
-    "group": "Desktop and server",
+    "group": "Unix, servers and network",
     "note": "ESX, ESXi and vCenter"
   },
   {
@@ -60,39 +100,15 @@
     "name": "Network devices",
     "from": 1987,
     "to": 0,
-    "group": "Desktop and server",
+    "group": "Unix, servers and network",
     "note": "Cisco, MikroTik, Fortinet, Palo Alto and Ivanti"
-  },
-  {
-    "id": "ios",
-    "name": "iOS and iPadOS",
-    "from": 2007,
-    "to": 0,
-    "group": "Mobile",
-    "note": "iPhone, iPad and iPod touch"
-  },
-  {
-    "id": "android",
-    "name": "Android",
-    "from": 2008,
-    "to": 0,
-    "group": "Mobile",
-    "note": "Google, Samsung and other makers"
-  },
-  {
-    "id": "harmonyos",
-    "name": "HarmonyOS",
-    "from": 2019,
-    "to": 0,
-    "group": "Mobile",
-    "note": "Huawei phones, tablets and watches"
   },
   {
     "id": "devices",
     "name": "Watches, TV, cars, games",
     "from": 1994,
     "to": 0,
-    "group": "Mobile",
+    "group": "Other devices and systems",
     "note": "Apple Watch, Wear OS, Apple TV, Fire TV, cars, Xbox, PlayStation and Nintendo"
   },
   {
@@ -100,31 +116,15 @@
     "name": "Older phones",
     "from": 1996,
     "to": 0,
-    "group": "Mobile",
+    "group": "Other devices and systems",
     "note": "SIM cards, BlackBerry, Windows Phone, Symbian, Palm, webOS, Tizen and KaiOS"
-  },
-  {
-    "id": "dos9x",
-    "name": "DOS and Windows 1 to Me",
-    "from": 1981,
-    "to": 2006,
-    "group": "Retired",
-    "note": "MS-DOS, Windows 3.x, 95, 98 and Me"
-  },
-  {
-    "id": "classicmac",
-    "name": "Classic Mac OS",
-    "from": 1984,
-    "to": 2002,
-    "group": "Retired",
-    "note": "System 1 to Mac OS 9.2.2"
   },
   {
     "id": "retro",
     "name": "Other older systems",
     "from": 1964,
     "to": 0,
-    "group": "Retired",
+    "group": "Other devices and systems",
     "note": "OS/2, NetWare, OpenVMS, IBM i, z/OS, NeXTSTEP, Amiga, BeOS, CP/M and floppies"
   }
 ]

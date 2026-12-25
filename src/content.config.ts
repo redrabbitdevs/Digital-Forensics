@@ -31,7 +31,7 @@ const questions = defineCollection({
     label: z.string().min(1),
     question: z.string().min(1),
     attack: z.string().optional(),
-    startWith: z.strictObject({ windows: picks, macos: picks, linux: picks, ios: picks, android: picks }),
+    startWith: z.strictObject({ windows: picks, macos: picks, ios: picks, linux: picks, android: picks }),
     answer: z.string().min(1),
     compare: z.array(z.strictObject({
       artifact: z.string(),
