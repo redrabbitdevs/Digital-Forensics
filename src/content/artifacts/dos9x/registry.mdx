@@ -1,0 +1,55 @@
+---
+title: "Registry"
+system: dos9x
+category: "Windows 95, 98 and Me"
+order: 6
+versions: "95, 98, Me"
+shows: "Hardware, software, users, recent documents and typed addresses."
+tools:
+  - "libcreg"
+  - "Plaso"
+  - "X-Ways Forensics"
+  - "EnCase"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `C:\WINDOWS\SYSTEM.DAT`
+- `C:\WINDOWS\USER.DAT`
+- `C:\WINDOWS\PROFILES\<user>\USER.DAT`
+- `C:\WINDOWS\CLASSES.DAT` (Me)
+- `C:\WINDOWS\SYSTEM.DA0 and USER.DA0` (95 backups)
+- `C:\WINDOWS\SYSBCKUP\RB*.CAB` (98 and Me backups)
+- `C:\SYSTEM.1ST` (first install)
+
+## Commands
+
+<Command label="Details">
+
+```sh
+cregexport USER.DAT
+```
+
+</Command>
+
+<Command label="Unpack backups">
+
+```sh
+cabextract -d regbackup RB001.CAB
+```
+
+</Command>
+
+<Command label="Export on the system">
+
+```sh
+regedit /L:SYSTEM.DAT /R:USER.DAT /E OUT.REG
+```
+
+</Command>
+
+## Caution
+
+This is the CREG format, not the NT hive format, so RegRipper and RECmd do not read it.

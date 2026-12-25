@@ -1,0 +1,48 @@
+---
+title: "Page, swap and hibernation files"
+system: windows
+category: "Memory and paging"
+order: 87
+versions: "NT to 11"
+shows: "Fragments of memory written to disk: passwords, chat, decrypted documents and process data. A hibernation file can be a near-complete memory image."
+tools:
+  - "Hibernation Recon"
+  - "bulk_extractor"
+  - "YARA"
+---
+
+## Where it is
+
+- `C:\pagefile.sys`
+- `C:\swapfile.sys` (8 and later)
+- `C:\hiberfil.sys`
+
+## Commands
+
+<Command label="Carve">
+
+```powershell
+bulk_extractor -o D:\case\be D:\case\pagefile.sys
+```
+
+</Command>
+
+<Command label="Scan">
+
+```powershell
+yara64.exe -s rules.yar D:\case\pagefile.sys
+```
+
+</Command>
+
+<Command label="Carve hibernation file">
+
+```powershell
+bulk_extractor -o D:\case\hib D:\case\hiberfil.sys
+```
+
+</Command>
+
+## Caution
+
+With Fast Startup, hiberfil.sys holds the kernel session only. It must be decompressed first, for example with Hibernation Recon; Volatility 3 does not read the raw file.

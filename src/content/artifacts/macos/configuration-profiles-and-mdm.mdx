@@ -1,0 +1,36 @@
+---
+title: "Configuration profiles and MDM"
+system: macos
+category: "Persistence"
+order: 29
+versions: "Mac OS X 10.7 to 26"
+shows: "Management enrolment and settings, which may be abused to install certificates or proxies."
+tools:
+  - "profiles"
+  - "system_profiler"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `/private/var/db/ConfigurationProfiles/`
+- `/Library/Managed Preferences/`
+
+## Commands
+
+<Command label="List live">
+
+```sh
+sudo profiles show -all
+```
+
+</Command>
+
+<Command label="Enrolment">
+
+```sh
+profiles status -type enrollment
+```
+
+</Command>

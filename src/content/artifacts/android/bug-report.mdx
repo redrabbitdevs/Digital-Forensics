@@ -1,0 +1,34 @@
+---
+title: "Bug report"
+system: android
+category: "Acquisition"
+order: 3
+versions: "7 and later"
+shows: "Large snapshot of system state: processes, battery history, app operations, crashes and accounts."
+tools:
+  - "ADB"
+  - "MVT"
+  - "ALEAPP"
+---
+
+## Where it is
+
+- `bugreport-<device>-<date>.zip`
+
+## Commands
+
+<Command label="Create">
+
+```sh
+adb bugreport bugreport.zip
+```
+
+</Command>
+
+<Command label="Check">
+
+```sh
+mvt-android check-bugreport --output out bugreport.zip
+```
+
+</Command>

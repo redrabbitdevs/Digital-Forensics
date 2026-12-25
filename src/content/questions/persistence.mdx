@@ -1,0 +1,55 @@
+---
+order: 6
+label: "Persistence"
+question: "What starts by itself?"
+attack: "Persistence"
+startWith:
+  windows:
+    - windows/run-keys-and-startup-folders
+    - windows/scheduled-tasks
+    - windows/services-and-drivers
+    - windows/wmi-subscriptions
+  macos:
+    - macos/launch-agents-and-daemons
+    - macos/login-items-and-background-task-management
+  linux:
+    - linux/systemd-services-and-timers
+    - linux/cron-at-and-anacron
+    - linux/start-up-scripts-and-shell-profiles
+  ios: []
+  android: []
+answer: "What starts by itself on Windows?"
+compare:
+  - artifact: windows/run-keys-and-startup-folders
+    evidence: direct
+    shows: "Programs set to start at boot or logon"
+    when: "Last write time of the key"
+    who: "One user, or everyone"
+    watch: "Many normal programs are listed here too"
+  - artifact: windows/scheduled-tasks
+    evidence: direct
+    shows: "The task, its trigger, its action and its author"
+    when: "Last run"
+    who: "Yes, the author"
+    watch: "A task with no SD value is hidden from schtasks"
+  - artifact: windows/services-and-drivers
+    evidence: direct
+    shows: "The service, its start type and program path"
+    when: "Last write time of the key"
+    who: "The account it runs as"
+    watch: "Also used for lateral movement"
+  - artifact: windows/wmi-subscriptions
+    evidence: direct
+    shows: "Code that runs when an event happens"
+    when: "Event 5861 in the WMI Activity log"
+    who: "Creator SID, in each object"
+    watch: "wmic is gone from current Windows 11"
+  - artifact: windows/bits-jobs
+    evidence: direct
+    shows: "Background downloads and uploads"
+    when: "Events 59 and 60 in the BITS log"
+    who: "The owner of the job"
+    watch: "Normal updates use it as well"
+---
+
+Check every one of these. An attacker needs only one, and the last two leave nothing in a startup folder.

@@ -1,0 +1,25 @@
+---
+title: "Object IDs and tracking.log"
+system: windows
+category: "File system"
+order: 37
+versions: "2000 to 11"
+shows: "Links files to the machine that created them; the object ID can contain that machine's MAC address and boot time."
+tools:
+  - "MFTECmd"
+---
+
+## Where it is
+
+- `C:\$Extend\$ObjId`
+- `C:\System Volume Information\tracking.log`
+
+## Commands
+
+<Command label="Query live">
+
+```powershell
+fsutil objectid query C:\path\file.docx
+```
+
+</Command>

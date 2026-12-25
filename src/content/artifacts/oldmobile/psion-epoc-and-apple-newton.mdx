@@ -1,0 +1,41 @@
+---
+title: "Psion, EPOC and Apple Newton"
+system: oldmobile
+category: "Other phone and tablet systems"
+order: 13
+versions: "Psion Series 3, 5 and Revo, Newton OS 1 and 2"
+shows: "Contacts, diary, notes and documents."
+tools:
+  - "plptools"
+---
+
+## Where it is
+
+- Psion: internal RAM disk (C:), ROM (Z:) and memory cards (D:)
+- Psion: PsiWin backup folders on a PC
+- Newton: soups (record stores) in internal memory and on PC cards
+- Newton: Newton Backup Utility or Connection Kit files on a computer
+
+## Commands
+
+<Command label="Connect to a Psion">
+
+```sh
+ncpd -s /dev/ttyUSB0 -b 115200
+```
+
+</Command>
+
+<Command label="Copy files from a Psion">
+
+```sh
+plpftp
+```
+
+</Command>
+
+No general forensic tool reads Newton data. Copy cards as raw images, and use the original connection software for backups.
+
+## Caution
+
+Data is held in RAM that needs power. Fit fresh batteries, one at a time, before anything else.

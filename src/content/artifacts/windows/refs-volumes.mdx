@@ -1,0 +1,39 @@
+---
+title: "ReFS volumes"
+system: windows
+category: "File system"
+order: 39
+versions: "Server 2012 and later, Windows 10 and 11 (including Dev Drive)"
+shows: "File names, dates and older metadata pages left by copy-on-write updates."
+tools:
+  - "X-Ways Forensics"
+  - "libfsrefs"
+  - "Built-in commands"
+---
+
+## Where it is
+
+- ReFS-formatted volumes, often on Hyper-V, backup and storage servers
+- Change journal, when turned on
+
+## Commands
+
+<Command label="Volume details (live)">
+
+```powershell
+fsutil fsinfo refsinfo D:
+```
+
+</Command>
+
+<Command label="Change journal (live)">
+
+```powershell
+fsutil usn readjournal D: csv > D:\case\refs_usn.csv
+```
+
+</Command>
+
+## Caution
+
+Support in forensic tools is limited and depends on the ReFS version. ReFS has no \$MFT, so NTFS parsers do not work on it.

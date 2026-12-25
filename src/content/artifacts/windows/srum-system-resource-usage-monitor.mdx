@@ -1,0 +1,51 @@
+---
+title: "SRUM (System Resource Usage Monitor)"
+system: windows
+category: "Program execution"
+order: 11
+versions: "8 to 11"
+shows: "About 30 to 60 days of per-application network bytes sent and received, CPU time, energy use and the network profile in use, tied to a user SID."
+tools:
+  - "SrumECmd"
+  - "SRUM-DUMP"
+  - "NetworkUsageView"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\Windows\System32\sru\SRUDB.dat`
+- `SOFTWARE\Microsoft\Windows NT\CurrentVersion\SRUM\Extensions`
+
+## Commands
+
+<Command label="Collect (locked file)">
+
+```powershell
+esentutl.exe /y /vss C:\Windows\System32\sru\SRUDB.dat /d D:\case\SRUDB.dat
+```
+
+</Command>
+
+<Command label="Repair if dirty">
+
+```powershell
+esentutl.exe /p D:\case\SRUDB.dat
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+SrumECmd.exe -f D:\case\SRUDB.dat -r D:\case\SOFTWARE --csv D:\case\out
+```
+
+</Command>
+
+## Caution
+
+Strong evidence for data exfiltration volume. Work on a copy: repair changes the database.

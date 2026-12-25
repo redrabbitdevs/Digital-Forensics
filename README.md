@@ -6,42 +6,70 @@ It covers Windows, macOS, Linux, Unix and BSD, ChromeOS, VMware ESXi, network de
 
 ## View the site
 
-The site is in `docs/`. It has no dependencies and makes no outside requests, so you can open `docs/index.html` in a browser on an offline machine.
+The live site is at https://redrabbitdevs.github.io/Digital-Forensics/.
 
-To publish it with GitHub Pages:
+To run it on your own machine, install Node.js 22.23.4 or later, then:
 
-1. Open **Settings**, then **Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Choose the `main` branch and the `/docs` folder, then **Save**.
+```bash
+npm ci
+npm run build
+npm run preview
+```
 
-GitHub Pages on a private repository needs a paid plan. A published site can normally be read by anyone, even when the repository is private.
+`npm ci` needs the internet once. After that the site works offline, and its pages make no outside requests.
+
+## Publish it
+
+`.github/workflows/pages.yml` builds the site and publishes it on each push to `main`. In **Settings**, **Pages**, set **Source** to **GitHub Actions**.
 
 ## Edit the content
 
-The content is plain text in `data/`, with one file for each system:
+Each artifact is one MDX file, in `src/content/artifacts/<system>/<name>.mdx`:
 
-```text
-## Category
-### Artifact name
-v: versions
-e: what it shows
-l: location (one line each)
-t: Program, Program
-c: Label | command (one line each)
-g: used when there is no command-line method
-n: caution
+````mdx
+---
+title: "Prefetch"
+system: windows
+category: "Program execution"
+order: 1
+versions: "XP to 11"
+shows: "What the artifact tells you."
+tools:
+  - "PECmd"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\Windows\Prefetch\*.pf`
+
+## Commands
+
+<Command label="Parse">
+
+```powershell
+PECmd.exe -d D:\case\prefetch --csv D:\case\out
 ```
 
-Programs must also be listed in `data/tools.txt`. Then rebuild:
+</Command>
 
-```bash
-python3 tools/build.py
-```
+## Caution
 
-The build stops if an artifact has no location or program, or has neither a command nor a `g:` line.
+What to check before you rely on it.
+````
+
+- If there is no command-line method, write a sentence that says so under **Commands**.
+- In ordinary text, put a backslash before `{`, `<` and `*`. Text inside backticks and code blocks needs no change.
+- Tools must be listed in `src/data/tools.json` and systems in `src/data/systems.json`.
+- Each question on the Investigate page is one MDX file in `src/content/questions/`. It lists the artifacts to start with on each system, and the rows of its comparison table.
+
+- Notes on new system releases and site updates go in `src/pages/changes.mdx`. The build stops if a note names an artifact that does not exist.
+
+The build stops, and names the file, if something is missing or not listed.
 
 ## Accuracy
 
-`tools/crosscheck.py` compares the data with the source code of ForensicArtifacts, Plaso, Dissect, MVT and Volatility 3. It finds commands that do not exist, and records which artifacts share a file or key name with those projects. A match does not prove an entry is right for every version. Confirm paths and commands on a test system before relying on them in a case.
+`tools/crosscheck.py` compares the built content with the source code of ForensicArtifacts, Plaso, Dissect, MVT and Volatility 3. It finds commands that do not exist, and records which artifacts share a file or key name with those projects. A match does not prove an entry is right for every version. Confirm paths and commands on a test system before relying on them in a case.
 
 Use these commands only on systems you own or have legal authority to examine.

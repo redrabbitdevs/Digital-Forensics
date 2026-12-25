@@ -1,0 +1,41 @@
+---
+title: "SIM and USIM"
+system: oldmobile
+category: "SIM cards and basic phones"
+order: 1
+versions: "All GSM and later networks"
+shows: "Card and subscriber numbers, contacts, texts, last numbers dialled and last network area."
+tools:
+  - "pySim"
+  - "Cellebrite UFED"
+  - "MSAB XRY"
+  - "Oxygen Forensic Detective"
+---
+
+## Where it is
+
+- `EF_ICCID (2FE2), EF_IMSI` (6F07)
+- `EF_ADN (6F3A) contacts, EF_SMS (6F3C) texts`
+- `EF_LND (6F44) last dialled, EF_LOCI (6F7E) last location area`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+python3 pySim-read.py -p 0
+```
+
+</Command>
+
+<Command label="Explore">
+
+```sh
+python3 pySim-shell.py -p 0
+```
+
+</Command>
+
+## Caution
+
+Three wrong PIN entries block the card. The PUK comes from the network operator.

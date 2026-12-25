@@ -1,0 +1,30 @@
+---
+title: "Notes, Calendar, Contacts and Reminders"
+system: macos
+category: "Apple apps"
+order: 45
+versions: "Mac OS X 10.8 to 26"
+shows: "Personal content, including deleted notes kept for about 30 days."
+tools:
+  - "Apple Cloud Notes Parser"
+  - "mac_apt"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `~/Library/Group Containers/group.com.apple.notes/NoteStore.sqlite`
+- `~/Library/Containers/com.apple.Notes/Data/Library/Notes/NotesV*.storedata` (older)
+- `~/Library/Calendars/`
+- `~/Library/Group Containers/group.com.apple.calendar/Calendar.sqlitedb` (14 and later)
+- `~/Library/Application Support/AddressBook/AddressBook-v22.abcddb`
+
+## Commands
+
+<Command label="Parse notes">
+
+```sh
+ruby notes_cloud_ripper.rb --file NoteStore.sqlite
+```
+
+</Command>

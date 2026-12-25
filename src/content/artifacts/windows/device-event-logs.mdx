@@ -1,0 +1,30 @@
+---
+title: "Device event logs"
+system: windows
+category: "USB and external devices"
+order: 65
+versions: "8 to 11"
+shows: "Each connection, with capacity, and on some builds the partition table and volume boot record of the device."
+tools:
+  - "EvtxECmd"
+  - "USB Detective"
+questions:
+  - usb
+---
+
+## Where it is
+
+- `Microsoft-Windows-Partition%4Diagnostic.evtx: 1006`
+- `Microsoft-Windows-DriverFrameworks-UserMode%4Operational.evtx: 2003, 2100, 2102` (often off by default)
+- `Microsoft-Windows-Storsvc%4Diagnostic.evtx: 1001`
+- `Security.evtx: 6416` (needs audit policy)
+
+## Commands
+
+<Command label="Query live">
+
+```powershell
+wevtutil qe Microsoft-Windows-Partition/Diagnostic /q:"*[System[(EventID=1006)]]" /f:text
+```
+
+</Command>

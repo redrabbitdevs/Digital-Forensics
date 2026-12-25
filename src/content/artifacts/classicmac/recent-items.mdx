@@ -1,0 +1,33 @@
+---
+title: "Recent items"
+system: classicmac
+category: "User activity"
+order: 5
+versions: "System 7.5 to Mac OS 9"
+shows: "Recently used applications, documents and servers, held as alias files."
+tools:
+  - "hfsutils"
+  - "HFSExplorer"
+questions:
+  - opened
+---
+
+## Where it is
+
+- System Folder:Apple Menu Items:Recent Applications:
+- System Folder:Apple Menu Items:Recent Documents:
+- System Folder:Apple Menu Items:Recent Servers:
+
+## Commands
+
+<Command label="List">
+
+```sh
+hls -al ":System Folder:Apple Menu Items:Recent Documents"
+```
+
+</Command>
+
+## Caution
+
+Aliases store the original path, volume name and creation date in their resource fork.

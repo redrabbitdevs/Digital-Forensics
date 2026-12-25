@@ -1,0 +1,34 @@
+---
+title: "Swap file"
+system: dos9x
+category: "Windows 95, 98 and Me"
+order: 12
+versions: "95, 98, Me"
+shows: "Memory fragments, such as documents, passwords and chat."
+tools:
+  - "strings"
+  - "bulk_extractor"
+  - "PhotoRec"
+---
+
+## Where it is
+
+- `C:\WINDOWS\WIN386.SWP or C:\WIN386.SWP`
+
+## Commands
+
+<Command label="Carve">
+
+```sh
+bulk_extractor -o out WIN386.SWP
+```
+
+</Command>
+
+<Command label="Text">
+
+```sh
+strings -a -t d WIN386.SWP > swap.txt
+```
+
+</Command>

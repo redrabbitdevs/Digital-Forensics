@@ -1,0 +1,42 @@
+---
+title: "Google Cloud and Google Workspace"
+system: common
+category: "Cloud audit logs"
+order: 31
+versions: "Google Cloud projects and Workspace domains"
+shows: "Administrator actions, sign-ins, Drive sharing and downloads, Gmail events and changes to cloud resources."
+tools:
+  - "Google Cloud CLI"
+  - "Plaso"
+questions:
+  - logged-on
+  - messages
+---
+
+## Where it is
+
+- `Cloud Logging: cloudaudit.googleapis.com/activity and data_access`
+- Workspace Admin console: Reporting, Audit and investigation
+- Google Vault (retained mail and files)
+
+## Commands
+
+<Command label="Admin activity">
+
+```sh
+gcloud logging read 'logName:"cloudaudit.googleapis.com%2Factivity"' --project=<project> --freshness=90d --format=json > activity.json
+```
+
+</Command>
+
+<Command label="Snapshot a disk">
+
+```sh
+gcloud compute disks snapshot <disk> --zone=<zone> --snapshot-names=case-evidence
+```
+
+</Command>
+
+## Caution
+
+Cloud admin activity is kept for 400 days, and the default log bucket for 30 days. Most data access logs are off by default. Workspace log events are mostly kept for six months.

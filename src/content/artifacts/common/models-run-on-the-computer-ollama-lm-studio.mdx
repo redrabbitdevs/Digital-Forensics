@@ -1,0 +1,51 @@
+---
+title: "Models run on the computer (Ollama, LM Studio)"
+system: common
+category: "AI assistants"
+order: 33
+versions: "Windows, macOS and Linux"
+shows: "Prompts and replies, models downloaded and server activity, with no copy at a cloud provider."
+tools:
+  - "Text editor"
+  - "DB Browser for SQLite"
+  - "journalctl"
+---
+
+## Where it is
+
+- `Ollama: ~/.ollama/history` (typed prompts)
+- `Ollama: ~/.ollama/logs/server.log or %LOCALAPPDATA%\Ollama\server.log`
+- `Ollama desktop app: %LOCALAPPDATA%\Ollama\db.sqlite or ~/Library/Application Support/Ollama/db.sqlite`
+- `Ollama: ~/.ollama/models/manifests/`
+- `LM Studio: ~/.lmstudio/conversations/*.json`
+- `LM Studio: ~/.lmstudio/server-logs/`
+
+## Commands
+
+<Command label="Typed prompts">
+
+```sh
+cat ~/.ollama/history
+```
+
+</Command>
+
+<Command label="List tables">
+
+```sh
+sqlite3 -readonly db.sqlite ".tables"
+```
+
+</Command>
+
+<Command label="Service log (Linux)">
+
+```sh
+journalctl -u ollama --no-pager
+```
+
+</Command>
+
+## Caution
+
+Prompts sent through the Ollama API are not in the history file. Paths come from 2025 and 2026 studies and vary by version.

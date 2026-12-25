@@ -1,0 +1,40 @@
+---
+title: "Recent documents, web history and cache"
+system: dos9x
+category: "Windows 95, 98 and Me"
+order: 9
+versions: "95, 98, Me"
+shows: "Files opened, sites visited, cookies and cached pages."
+tools:
+  - "LECmd"
+  - "libmsiecf"
+  - "Plaso"
+questions:
+  - opened
+  - web
+---
+
+## Where it is
+
+- `C:\WINDOWS\RECENT\*.LNK`
+- `C:\WINDOWS\HISTORY\HISTORY.IE5\INDEX.DAT`
+- `C:\WINDOWS\TEMPORARY INTERNET FILES\CONTENT.IE5\INDEX.DAT`
+- `C:\WINDOWS\COOKIES\INDEX.DAT`
+
+## Commands
+
+<Command label="History">
+
+```sh
+msiecfexport INDEX.DAT
+```
+
+</Command>
+
+<Command label="Shortcuts">
+
+```sh
+lnkinfo FILE.LNK
+```
+
+</Command>

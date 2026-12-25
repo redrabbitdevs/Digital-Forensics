@@ -1,0 +1,47 @@
+---
+title: "Start-up files"
+system: dos9x
+category: "MS-DOS, PC DOS and DR DOS"
+order: 1
+versions: "DOS 1 to 8"
+shows: "Programs and drivers loaded at start, search path, network client and user habits."
+tools:
+  - "Text editor"
+  - "The Sleuth Kit"
+  - "mtools"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `C:\AUTOEXEC.BAT`
+- `C:\CONFIG.SYS`
+- `C:\IO.SYS, C:\MSDOS.SYS and C:\COMMAND.COM`
+- `C:\IBMBIO.COM and C:\IBMDOS.COM` (PC DOS)
+
+## Commands
+
+<Command label="Read from image">
+
+```sh
+mtype -i floppy.img ::AUTOEXEC.BAT
+```
+
+</Command>
+
+<Command label="List a floppy image">
+
+```sh
+mdir -/ -a -i floppy.img ::
+```
+
+</Command>
+
+<Command label="Read from disk image">
+
+```sh
+fcat -o 63 AUTOEXEC.BAT disk.dd
+```
+
+</Command>

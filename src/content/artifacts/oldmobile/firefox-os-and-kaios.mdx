@@ -1,0 +1,34 @@
+---
+title: "Firefox OS and KaiOS"
+system: oldmobile
+category: "Other phone and tablet systems"
+order: 11
+versions: "Firefox OS 1 to 2.6, KaiOS 2 and 3"
+shows: "Contacts, texts, calls and WhatsApp on low-cost phones."
+tools:
+  - "ADB"
+  - "DB Browser for SQLite"
+  - "Cellebrite UFED"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/data/local/storage/permanent/chrome/idb/*.sqlite`
+- `/data/local/storage/default/`
+- `/data/local/webapps/`
+
+## Commands
+
+<Command label="Copy">
+
+```sh
+adb pull /data/local/storage storage/
+```
+
+</Command>
+
+## Caution
+
+Built on an Android base, so ADB works where debugging can be turned on. Values are in Mozilla's structured clone format.

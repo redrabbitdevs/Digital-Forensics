@@ -1,0 +1,29 @@
+---
+title: "Wallet and Apple Pay"
+system: macos
+category: "Apple apps"
+order: 52
+versions: "macOS versions with Wallet"
+shows: "Passes, cards by their last digits, and transactions with merchant and amount."
+tools:
+  - "DB Browser for SQLite"
+  - "mac_apt"
+---
+
+## Where it is
+
+- `~/Library/Passes/passes23.sqlite`
+
+## Commands
+
+<Command label="List tables">
+
+```sh
+sqlite3 -readonly passes23.sqlite ".tables"
+```
+
+</Command>
+
+## Caution
+
+Full card numbers are not stored. Tables change between versions.

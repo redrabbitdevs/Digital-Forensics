@@ -1,0 +1,38 @@
+---
+title: "FAT12, FAT16, FAT32 and exFAT"
+system: common
+category: "File systems and media"
+order: 10
+versions: "DOS onward, memory cards and USB drives"
+shows: "File names, sizes, times and deleted entries."
+tools:
+  - "The Sleuth Kit"
+  - "TestDisk"
+  - "X-Ways Forensics"
+---
+
+## Where it is
+
+- Boot sector, FAT tables and folder entries
+
+## Commands
+
+<Command label="List with deleted files">
+
+```sh
+fls -r -d -o 2048 image.dd
+```
+
+</Command>
+
+<Command label="Extract by inode">
+
+```sh
+icat -o 2048 image.dd <inode> > file.bin
+```
+
+</Command>
+
+## Caution
+
+FAT stores local time. Last access is a date only.

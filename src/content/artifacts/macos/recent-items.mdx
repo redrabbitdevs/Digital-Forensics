@@ -1,0 +1,40 @@
+---
+title: "Recent items"
+system: macos
+category: "Program execution and user activity"
+order: 11
+versions: "Mac OS X 10.5 to 26"
+shows: "Recently opened applications, documents, servers and folders."
+tools:
+  - "mac_apt"
+  - "plutil"
+  - "macMRU"
+questions:
+  - ran
+  - opened
+---
+
+## Where it is
+
+- `~/Library/Application Support/com.apple.sharedfilelist/*.sfl, *.sfl2, *.sfl3, *.sfl4`
+- `~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/`
+- `~/Library/Preferences/com.apple.recentitems.plist` (10.10 and earlier)
+- `~/Library/Preferences/com.apple.finder.plist` (FXRecentFolders, GoToField)
+
+## Commands
+
+<Command label="Read Finder history">
+
+```sh
+plutil -p ~/Library/Preferences/com.apple.finder.plist
+```
+
+</Command>
+
+<Command label="Parse">
+
+```sh
+python3 macMRU.py ~/Library/Application\ Support/com.apple.sharedfilelist
+```
+
+</Command>

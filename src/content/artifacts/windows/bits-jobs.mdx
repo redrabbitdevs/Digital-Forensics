@@ -1,0 +1,38 @@
+---
+title: "BITS jobs"
+system: windows
+category: "Persistence"
+order: 59
+versions: "XP to 11"
+shows: "Background downloads and uploads, including those set up by malware."
+tools:
+  - "BitsParser"
+  - "bits_parser"
+  - "EvtxECmd"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `C:\ProgramData\Microsoft\Network\Downloader\qmgr.db` (10 and later)
+- `C:\ProgramData\Microsoft\Network\Downloader\qmgr0.dat and qmgr1.dat` (earlier)
+- `Microsoft-Windows-Bits-Client%4Operational.evtx: 59, 60`
+
+## Commands
+
+<Command label="List live">
+
+```powershell
+bitsadmin /list /allusers /verbose
+```
+
+</Command>
+
+<Command label="Parse offline">
+
+```powershell
+python BitsParser.py -i qmgr.db
+```
+
+</Command>

@@ -1,0 +1,46 @@
+---
+title: "Basic and feature phones"
+system: oldmobile
+category: "SIM cards and basic phones"
+order: 2
+versions: "1990s to today"
+shows: "Contacts, calls, texts and media."
+tools:
+  - "Cellebrite UFED"
+  - "MSAB XRY"
+  - "BitPim"
+  - "Gammu"
+  - "flashrom"
+---
+
+## Where it is
+
+- Flash memory (NOR or NAND), in the maker's own layout
+
+## Commands
+
+<Command label="Identify">
+
+```sh
+gammu identify
+```
+
+</Command>
+
+<Command label="Back up">
+
+```sh
+gammu backup phone.backup
+```
+
+</Command>
+
+<Command label="Texts">
+
+```sh
+gammu getallsms
+```
+
+</Command>
+
+Where no cable method works, use JTAG, ISP or chip-off reading in a lab, then analyse the memory dump.

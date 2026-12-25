@@ -1,0 +1,45 @@
+---
+title: "Windows Mobile and Pocket PC"
+system: oldmobile
+category: "Microsoft mobile"
+order: 5
+versions: "Windows CE, Pocket PC, Windows Mobile 5 to 6.5"
+shows: "Contacts, calls, appointments, texts, email and web history."
+tools:
+  - "Cellebrite UFED"
+  - "MSAB XRY"
+  - "itsutils"
+questions:
+  - web
+  - messages
+---
+
+## Where it is
+
+- `\pim.vol` (contacts, calendar, call log)
+- `\cemail.vol` (texts and email)
+- `\Windows\Messaging\` (attachments)
+- `\Documents and Settings\default\user.hv and \Documents and Settings\system.hv`
+- `\Windows\Profiles\guest\` (web history)
+
+## Commands
+
+<Command label="Copy a file">
+
+```sh
+pget \pim.vol pim.vol
+```
+
+</Command>
+
+<Command label="Search text">
+
+```sh
+strings -el cemail.vol
+```
+
+</Command>
+
+## Caution
+
+The files are CEDB or EDB databases, locked while the system runs.

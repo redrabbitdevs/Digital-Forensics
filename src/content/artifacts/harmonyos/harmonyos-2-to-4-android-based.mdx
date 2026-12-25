@@ -1,0 +1,41 @@
+---
+title: "HarmonyOS 2 to 4 (Android-based)"
+system: harmonyos
+category: "Acquisition"
+order: 2
+versions: "HarmonyOS 2 to 4 and EMUI"
+shows: "Most Android artifacts, plus Huawei's own app and backup data."
+tools:
+  - "ADB"
+  - "ALEAPP"
+  - "kobackupdec"
+  - "Cellebrite UFED"
+---
+
+## Where it is
+
+- `Same folders as Android, such as /data/data/ and /sdcard/`
+- HiSuite backups on a computer (Documents\\HiSuite\\backup\\)
+- `Phone backups at /sdcard/Huawei/Backup/`
+
+## Commands
+
+<Command label="Device details">
+
+```sh
+adb shell getprop
+```
+
+</Command>
+
+<Command label="Decrypt a backup">
+
+```sh
+python3 kobackupdec.py -vvv <password> <backup-folder> <output-folder>
+```
+
+</Command>
+
+## Caution
+
+Use the Android entries as well. The backup password is needed.

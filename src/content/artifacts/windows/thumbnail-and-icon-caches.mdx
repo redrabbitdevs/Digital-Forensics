@@ -1,0 +1,42 @@
+---
+title: "Thumbnail and icon caches"
+system: windows
+category: "File and folder access"
+order: 24
+versions: "XP to 11"
+shows: "Thumbnails of images, videos and documents viewed in Explorer, which remain after the originals are deleted."
+tools:
+  - "Thumbcache Viewer"
+  - "Thumbs Viewer"
+  - "Dissect"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `%LOCALAPPDATA%\Microsoft\Windows\Explorer\thumbcache_*.db` (Vista and later)
+- `%LOCALAPPDATA%\Microsoft\Windows\Explorer\iconcache_*.db`
+- `Thumbs.db in each folder` (XP, and network shares later)
+
+## Commands
+
+<Command label="Collect">
+
+```powershell
+robocopy %LOCALAPPDATA%\Microsoft\Windows\Explorer D:\case\thumbcache *.db /B
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f thumbcache image.E01
+```
+
+</Command>
+
+## Caution
+
+Match cache IDs to file paths with the Windows Search database.

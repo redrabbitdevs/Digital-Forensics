@@ -1,0 +1,56 @@
+---
+title: "containerd and Kubernetes"
+system: linux
+category: "Containers"
+order: 36
+versions: "Cluster nodes"
+shows: "Pods that ran, their logs, and cluster changes."
+tools:
+  - "crictl"
+  - "ctr"
+  - "kubectl"
+  - "container-explorer"
+---
+
+## Where it is
+
+- `/var/lib/containerd/`
+- `/var/log/pods/ and /var/log/containers/`
+- `/var/lib/kubelet/`
+- `/etc/kubernetes/manifests/`
+- `/var/lib/etcd/` (control plane)
+- API server audit log, location set by --audit-log-path
+
+## Commands
+
+<Command label="List containers">
+
+```sh
+crictl ps -a
+```
+
+</Command>
+
+<Command label="Read logs">
+
+```sh
+crictl logs <container-id>
+```
+
+</Command>
+
+<Command label="Cluster events">
+
+```sh
+kubectl get events -A --sort-by=.lastTimestamp
+```
+
+</Command>
+
+<Command label="Checkpoint a container">
+
+```sh
+ctr -n k8s.io containers checkpoint <container-id> evidence:case1
+```
+
+</Command>

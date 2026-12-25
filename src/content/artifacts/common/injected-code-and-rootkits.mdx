@@ -1,0 +1,58 @@
+---
+title: "Injected code and rootkits"
+system: common
+category: "Memory analysis"
+order: 7
+versions: "Windows, Linux, macOS memory images"
+shows: "Code hidden inside other processes, replaced programs and kernel hooks."
+tools:
+  - "Volatility 3"
+  - "YARA"
+  - "MemProcFS"
+---
+
+## Where it is
+
+- Memory image
+
+## Commands
+
+<Command label="Injected code">
+
+```sh
+vol -f mem.raw windows.malware.malfind
+```
+
+</Command>
+
+<Command label="Hollowed processes">
+
+```sh
+vol -f mem.raw windows.malware.hollowprocesses
+```
+
+</Command>
+
+<Command label="Unlinked libraries">
+
+```sh
+vol -f mem.raw windows.malware.ldrmodules
+```
+
+</Command>
+
+<Command label="YARA scan">
+
+```sh
+vol -f mem.raw windows.vadyarascan --yara-file rules.yar
+```
+
+</Command>
+
+<Command label="Linux">
+
+```sh
+vol -f mem.lime linux.malware.malfind
+```
+
+</Command>

@@ -1,0 +1,37 @@
+---
+title: "Installed and deleted apps"
+system: ios
+category: "Activity"
+order: 18
+versions: "All"
+shows: "Apps, install dates, Apple account used and traces of deleted apps."
+tools:
+  - "iLEAPP"
+  - "MVT"
+  - "libimobiledevice"
+---
+
+## Where it is
+
+- `/private/var/containers/Bundle/Application/<GUID>/iTunesMetadata.plist`
+- `/private/var/mobile/Library/FrontBoard/applicationState.db`
+- `/private/var/installd/Library/Logs/MobileInstallation/mobile_installation.log.*`
+- `/private/var/mobile/Library/Preferences/com.apple.osanalytics.addaily.plist`
+
+## Commands
+
+<Command label="List live">
+
+```sh
+ideviceinstaller list
+```
+
+</Command>
+
+<Command label="Installs and removals">
+
+```sh
+grep -iE 'install|uninstall' mobile_installation.log.*
+```
+
+</Command>

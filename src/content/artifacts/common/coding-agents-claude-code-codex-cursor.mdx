@@ -1,0 +1,43 @@
+---
+title: "Coding agents (Claude Code, Codex, Cursor)"
+system: common
+category: "AI assistants"
+order: 34
+versions: "Windows, macOS and Linux"
+shows: "Prompts, replies, commands run, files changed and the working folder, with times. Can show whether a person or an agent made a change."
+tools:
+  - "Text editor"
+  - "jq"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `Claude Code: ~/.claude/projects/<project>/<session>.jsonl`
+- `Claude Code: ~/.claude/history.jsonl`
+- `Claude Code: ~/.claude/file-history/` (copies of files before edits)
+- `Codex: ~/.codex/sessions/`
+- `Cursor: %APPDATA%\Cursor\User\globalStorage\state.vscdb`
+- `Cursor: ~/.cursor/ai-tracking/ai-code-tracking.db`
+
+## Commands
+
+<Command label="Commands run by Claude Code">
+
+```sh
+jq -r 'select(.type=="assistant") | .timestamp as $t | .message.content[]? | select(.type=="tool_use" and .name=="Bash") | [$t, .input.command] | @tsv' session.jsonl
+```
+
+</Command>
+
+<Command label="List tables">
+
+```sh
+sqlite3 -readonly state.vscdb ".tables"
+```
+
+</Command>
+
+## Caution
+
+Claude Code deletes transcripts older than 30 days by default, when it starts. Copy the folder before opening the program. Transcripts can contain passwords and keys.

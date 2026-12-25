@@ -1,0 +1,29 @@
+---
+title: "Startup, shutdown and power"
+system: windows
+category: "Event logs"
+order: 51
+versions: "Vista to 11"
+shows: "When the machine was on, slept, crashed or was restarted, and by whom."
+tools:
+  - "EvtxECmd"
+  - "TurnedOnTimesView"
+---
+
+## Where it is
+
+- `System.evtx: 6005 log start, 6006 clean stop, 6008 unexpected stop, 1074 user restart, 41 kernel power, 42 sleep, 107 resume`
+
+## Commands
+
+<Command label="Query live">
+
+```powershell
+wevtutil qe System /q:"*[System[(EventID=1074 or EventID=6005 or EventID=6006 or EventID=6008)]]" /rd:true /f:text
+```
+
+</Command>
+
+## Caution
+
+Do not date the 26H2 update from System event 12. In one test it still gave build 26100 after the update.

@@ -1,0 +1,44 @@
+---
+title: "Office recent files and trusted documents"
+system: windows
+category: "File and folder access"
+order: 22
+versions: "Office 2007 and later"
+shows: "Documents opened in each Office application, last reading position, and files where the user enabled editing or macros."
+tools:
+  - "Registry Explorer"
+  - "RECmd"
+  - "RegRipper"
+  - "Dissect"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `NTUSER.DAT\Software\Microsoft\Office\<version>\<app>\File MRU`
+- `NTUSER.DAT\Software\Microsoft\Office\<version>\<app>\User MRU\*\File MRU`
+- `NTUSER.DAT\Software\Microsoft\Office\<version>\<app>\Security\Trusted Documents\TrustRecords`
+- `C:\Windows\System32\winevt\Logs\OAlerts.evtx`
+
+## Commands
+
+<Command label="View live">
+
+```powershell
+reg query "HKCU\Software\Microsoft\Office\16.0\Word\Security\Trusted Documents\TrustRecords"
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f trusteddocs image.E01
+```
+
+</Command>
+
+## Caution
+
+A TrustRecords value ending in FF FF FF 7F means the user clicked Enable Content.

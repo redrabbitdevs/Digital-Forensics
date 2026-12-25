@@ -1,0 +1,52 @@
+---
+title: "Triage collection"
+system: common
+category: "Acquisition"
+order: 2
+versions: "Windows, macOS, Linux, Unix, ESXi"
+shows: "The most useful artifacts from a live system in minutes, without a full image."
+tools:
+  - "KAPE"
+  - "Velociraptor"
+  - "UAC"
+  - "CyLR"
+  - "acquire"
+---
+
+## Where it is
+
+- Artifact paths listed on this page
+
+## Commands
+
+<Command label="Windows (KAPE)">
+
+```sh
+kape.exe --tsource C: --tdest D:\case\triage --target KapeTriage --vhdx HOST01
+```
+
+</Command>
+
+<Command label="Process results (KAPE)">
+
+```sh
+kape.exe --msource D:\case\triage --mdest D:\case\out --module !EZParser
+```
+
+</Command>
+
+<Command label="Unix family (UAC)">
+
+```sh
+sudo ./uac -p ir_triage /mnt/usb/case
+```
+
+</Command>
+
+<Command label="Any image (Dissect)">
+
+```sh
+acquire image.E01 -p full -o out
+```
+
+</Command>

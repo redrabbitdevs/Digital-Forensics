@@ -1,0 +1,39 @@
+---
+title: "System logs and accounts"
+system: unix
+category: "HP-UX"
+order: 9
+versions: "HP-UX 10 to 11i v3"
+shows: "System messages, installed software and trusted-mode password data."
+tools:
+  - "swlist"
+  - "swverify"
+  - "Text editor"
+---
+
+## Where it is
+
+- `/var/adm/syslog/syslog.log and OLDsyslog.log`
+- `/var/adm/sw/swinstall.log and swagent.log`
+- `/var/adm/cron/log`
+- `/etc/shutdownlog`
+- `/tcb/files/auth/` (trusted mode)
+- `/var/adm/crash/`
+
+## Commands
+
+<Command label="Software">
+
+```sh
+swlist -l product
+```
+
+</Command>
+
+<Command label="Verify files">
+
+```sh
+swverify \*
+```
+
+</Command>

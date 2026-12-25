@@ -1,0 +1,68 @@
+---
+title: "Registry hives"
+system: windows
+category: "Registry and accounts"
+order: 40
+versions: "NT 3.1 to 11"
+shows: "Core configuration and user activity store. Most registry artifacts on this page come from these files."
+tools:
+  - "Registry Explorer"
+  - "RECmd"
+  - "RegRipper"
+  - "Dissect"
+  - "regipy"
+---
+
+## Where it is
+
+- `C:\Windows\System32\config\SYSTEM, SOFTWARE, SAM, SECURITY, DEFAULT`
+- `C:\Users\<user>\NTUSER.DAT`
+- `C:\Users\<user>\AppData\Local\Microsoft\Windows\UsrClass.dat`
+- `C:\Windows\System32\config\RegBack\` (often empty since 10 1803)
+- `C:\Windows\repair\` (XP and earlier)
+
+## Commands
+
+<Command label="Collect">
+
+```powershell
+reg save HKLM\SYSTEM D:\case\SYSTEM
+```
+
+</Command>
+
+<Command label="Collect">
+
+```powershell
+reg save HKLM\SOFTWARE D:\case\SOFTWARE
+```
+
+</Command>
+
+<Command label="Collect">
+
+```powershell
+reg save HKLM\SAM D:\case\SAM
+```
+
+</Command>
+
+<Command label="Collect">
+
+```powershell
+reg save HKLM\SECURITY D:\case\SECURITY
+```
+
+</Command>
+
+<Command label="Parse all hives">
+
+```powershell
+RECmd.exe -d D:\case\hives --bn BatchExamples\DFIRBatch.reb --csv D:\case\out
+```
+
+</Command>
+
+## Caution
+
+Also collect the .LOG1 and .LOG2 transaction logs from disk; they can hold changes not yet written to the hive.

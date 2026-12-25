@@ -1,0 +1,31 @@
+---
+title: "Safari and WebKit"
+system: ios
+category: "Media and web"
+order: 28
+versions: "All"
+shows: "History, open tabs, searches and website data, including pages opened inside other apps."
+tools:
+  - "iLEAPP"
+  - "MVT"
+  - "DB Browser for SQLite"
+questions:
+  - web
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/Safari/History.db`
+- `/private/var/mobile/Library/Safari/BrowserState.db`
+- `/private/var/mobile/Containers/Data/Application/<GUID>/Library/Safari/`
+- `/private/var/mobile/Containers/Data/Application/<GUID>/Library/WebKit/WebsiteData/ResourceLoadStatistics/observations.db`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 History.db "SELECT datetime(v.visit_time+978307200,'unixepoch'), i.url, v.title FROM history_visits v JOIN history_items i ON i.id=v.history_item ORDER BY 1;"
+```
+
+</Command>

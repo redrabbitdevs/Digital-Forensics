@@ -1,0 +1,48 @@
+---
+order: 2
+label: "Who logged on?"
+question: "Who logged on?"
+attack: "Initial Access, Lateral Movement"
+startWith:
+  windows:
+    - windows/logon-and-account-events
+    - windows/rdp-server-logs
+    - windows/local-accounts-sam
+  macos:
+    - macos/logon-history-utmpx
+    - macos/local-user-accounts
+  linux:
+    - linux/logon-records-wtmp-btmp-utmp-lastlog
+    - linux/authentication-logs
+    - linux/wtmpdb-and-lastlog2
+  ios: []
+  android: []
+answer: "Who logged on to Windows?"
+compare:
+  - artifact: windows/logon-and-account-events
+    evidence: direct
+    shows: "Who logged on, how and from where"
+    when: "Each logon"
+    who: "Yes"
+    watch: "Check the logon type: 3 is network, 10 is remote desktop"
+  - artifact: windows/rdp-server-logs
+    evidence: direct
+    shows: "Remote desktop sessions and their source address"
+    when: "Each session"
+    who: "Yes"
+    watch: "Event 1149 does not prove that a logon succeeded"
+  - artifact: windows/user-access-logging-ual
+    evidence: direct
+    shows: "Client addresses and usernames for each server role"
+    when: "Up to about three years"
+    who: "Yes"
+    watch: "Server 2012 and later only"
+  - artifact: windows/local-accounts-sam
+    evidence: supporting
+    shows: "Which local accounts exist, and their groups"
+    when: "Last logon and last failed logon"
+    who: "Yes"
+    watch: "Handle hashes only under your legal authority"
+---
+
+Use the event logs for each logon. Use the account records to put a name to an identifier.

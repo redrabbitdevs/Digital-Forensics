@@ -1,0 +1,29 @@
+---
+title: "Quarantine events database"
+system: macos
+category: "File system"
+order: 19
+versions: "Mac OS X 10.5 to 26"
+shows: "History of downloaded files, with URL, app and time, kept after the file is deleted."
+tools:
+  - "DB Browser for SQLite"
+  - "mac_apt"
+  - "Plaso"
+questions:
+  - web
+---
+
+## Where it is
+
+- `~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2`
+- `~/Library/Preferences/com.apple.LaunchServices.QuarantineEvents` (10.6 and earlier)
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 com.apple.LaunchServices.QuarantineEventsV2 "SELECT datetime(LSQuarantineTimeStamp+978307200,'unixepoch'), LSQuarantineAgentName, LSQuarantineDataURLString, LSQuarantineOriginURLString FROM LSQuarantineEvent ORDER BY 1;"
+```
+
+</Command>

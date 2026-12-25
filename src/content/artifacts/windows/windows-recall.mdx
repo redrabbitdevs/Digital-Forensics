@@ -1,0 +1,39 @@
+---
+title: "Windows Recall"
+system: windows
+category: "Windows apps and features"
+order: 79
+versions: "11 24H2 and later on Copilot+ PCs, opt-in"
+shows: "Periodic screen snapshots with recognised text, window titles, apps and URLs."
+tools:
+  - "DB Browser for SQLite"
+  - "TotalRecall"
+---
+
+## Where it is
+
+- `%LOCALAPPDATA%\CoreAIPlatform.00\UKP\{GUID}\ukg.db`
+- `%LOCALAPPDATA%\CoreAIPlatform.00\UKP\{GUID}\ImageStore\`
+- `SOFTWARE\Policies\Microsoft\Windows\WindowsAI\DisableAIDataAnalysis`
+
+## Commands
+
+<Command label="Check feature state">
+
+```powershell
+dism /online /get-featureinfo /featurename:Recall
+```
+
+</Command>
+
+<Command label="Check policy">
+
+```powershell
+reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsAI
+```
+
+</Command>
+
+## Caution
+
+Paths come from research on preview builds. Microsoft states that release builds encrypt snapshots and the vector database, with keys held in a VBS enclave and released by Windows Hello. Plan for user-present access, and test on the exact build.

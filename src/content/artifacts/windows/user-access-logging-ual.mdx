@@ -1,0 +1,39 @@
+---
+title: "User Access Logging (UAL)"
+system: windows
+category: "Network and remote access"
+order: 72
+versions: "Server 2012 and later"
+shows: "Up to about three years of client IP addresses and usernames that used each server role, such as SMB or Active Directory."
+tools:
+  - "SumECmd"
+  - "KStrike"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `C:\Windows\System32\LogFiles\Sum\Current.mdb`
+- `C:\Windows\System32\LogFiles\Sum\SystemIdentity.mdb`
+- `C:\Windows\System32\LogFiles\Sum\{GUID}.mdb`
+
+## Commands
+
+<Command label="Collect (locked files)">
+
+```powershell
+esentutl.exe /y /vss C:\Windows\System32\LogFiles\Sum\Current.mdb /d D:\case\Sum\Current.mdb
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+SumECmd.exe -d D:\case\Sum --csv D:\case\out
+```
+
+</Command>

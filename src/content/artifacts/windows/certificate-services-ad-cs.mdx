@@ -1,0 +1,39 @@
+---
+title: "Certificate Services (AD CS)"
+system: windows
+category: "Server roles"
+order: 91
+versions: "Server 2003 and later"
+shows: "Certificates requested and issued, by whom and for which name. Shows certificate abuse used to pose as another account."
+tools:
+  - "certutil"
+  - "Dissect"
+  - "EvtxECmd"
+---
+
+## Where it is
+
+- `C:\Windows\System32\CertLog\*.edb`
+- `Security.evtx: 4886 requested, 4887 issued` (needs CA auditing)
+
+## Commands
+
+<Command label="Issued certificates (live)">
+
+```powershell
+certutil -view -restrict "Disposition=20" -out "RequestID,RequesterName,CommonName,NotBefore,CertificateTemplate" csv > D:\case\issued.csv
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f certlog.requests,certlog.certificates image.E01
+```
+
+</Command>
+
+## Caution
+
+CA auditing is off by default, so the database is often the only record. Compare the requester with the name inside the certificate.

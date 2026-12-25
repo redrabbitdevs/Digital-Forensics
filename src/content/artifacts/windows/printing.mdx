@@ -1,0 +1,28 @@
+---
+title: "Printing"
+system: windows
+category: "USB and external devices"
+order: 66
+versions: "NT to 11"
+shows: "Documents printed, by whom and to which printer. Spool files hold page images."
+tools:
+  - "SPLViewer"
+  - "EvtxECmd"
+questions:
+  - usb
+---
+
+## Where it is
+
+- `C:\Windows\System32\spool\PRINTERS\*.SPL and *.SHD`
+- `Microsoft-Windows-PrintService%4Operational.evtx: 307` (off by default)
+
+## Commands
+
+<Command label="Query live">
+
+```powershell
+wevtutil qe Microsoft-Windows-PrintService/Operational /q:"*[System[(EventID=307)]]" /f:text
+```
+
+</Command>

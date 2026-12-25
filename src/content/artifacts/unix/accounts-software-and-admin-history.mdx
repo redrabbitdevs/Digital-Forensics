@@ -1,0 +1,47 @@
+---
+title: "Accounts, software and admin history"
+system: unix
+category: "AIX"
+order: 7
+versions: "AIX 4 to 7.3"
+shows: "Password hashes, installed software and changes made with SMIT."
+tools:
+  - "lslpp"
+  - "UAC"
+  - "Text editor"
+---
+
+## Where it is
+
+- `/etc/security/passwd`
+- `/etc/security/user`
+- `/smit.log and /smit.script` (root's home folder)
+- `/.sh_history and ~/.sh_history`
+- `/etc/inittab`
+- `/var/adm/cron/log`
+
+## Commands
+
+<Command label="Install history">
+
+```sh
+lslpp -h
+```
+
+</Command>
+
+<Command label="Verify files">
+
+```sh
+lppchk -v
+```
+
+</Command>
+
+<Command label="History with times">
+
+```sh
+fc -t
+```
+
+</Command>

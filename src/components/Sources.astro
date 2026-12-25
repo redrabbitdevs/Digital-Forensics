@@ -1,0 +1,6 @@
+---
+import sources from "../data/sources.json";
+---
+<div class="two">{Object.entries(sources).map(([group, list]) => (
+<div><h3>{group}</h3><ul>{(list as string[][]).map(([name, url]) => <li><a href={url} rel="noopener noreferrer" target="_blank">{name}</a></li>)}</ul></div>
+))}</div>

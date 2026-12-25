@@ -1,0 +1,32 @@
+---
+title: "Setup, start and scheduler logs"
+system: dos9x
+category: "Windows 95, 98 and Me"
+order: 11
+versions: "95, 98, Me"
+shows: "Install date, hardware changes, start-up drivers and scheduled tasks."
+tools:
+  - "Text editor"
+  - "Plaso"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `C:\SETUPLOG.TXT`
+- `C:\DETLOG.TXT`
+- `C:\BOOTLOG.TXT and C:\BOOTLOG.PRV`
+- `C:\SCANDISK.LOG`
+- `C:\WINDOWS\SCHEDLOG.TXT or C:\WINDOWS\SCHEDLGU.TXT`
+- `C:\WINDOWS\TASKS\*.JOB`
+
+## Commands
+
+<Command label="Find failures">
+
+```sh
+grep -i "fail" BOOTLOG.TXT
+```
+
+</Command>

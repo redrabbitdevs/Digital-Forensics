@@ -1,0 +1,37 @@
+---
+title: "Trash"
+system: linux
+category: "User activity"
+order: 13
+versions: "Desktops following the freedesktop.org standard"
+shows: "Deleted files with original path and deletion time."
+tools:
+  - "Text editor"
+  - "Dissect"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `~/.local/share/Trash/files/`
+- `~/.local/share/Trash/info/*.trashinfo`
+- `<mount>/.Trash-<uid>/`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+grep -H "" ~/.local/share/Trash/info/*.trashinfo
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f trash image.E01
+```
+
+</Command>

@@ -1,0 +1,52 @@
+---
+title: "Shell history"
+system: linux
+category: "User activity"
+order: 10
+versions: "All"
+shows: "Commands typed, by user. Times are included only if configured, or by default in fish."
+tools:
+  - "Text editor"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `~/.bash_history`
+- `~/.zsh_history`
+- `~/.local/share/fish/fish_history`
+- `~/.ash_history, ~/.ksh_history and ~/.sh_history`
+- `/root/.bash_history`
+
+## Commands
+
+<Command label="Collect">
+
+```sh
+find /mnt/evidence/home /mnt/evidence/root -maxdepth 4 -name '*history*' -type f -ls
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f commandhistory image.E01
+```
+
+</Command>
+
+<Command label="From memory">
+
+```sh
+vol -f mem.lime linux.bash
+```
+
+</Command>
+
+## Caution
+
+Written when the shell exits, so live sessions exist only in memory. Look for links to /dev/null and for HISTFILE changes in shell start-up files.

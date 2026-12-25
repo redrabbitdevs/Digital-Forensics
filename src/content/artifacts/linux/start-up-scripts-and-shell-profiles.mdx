@@ -1,0 +1,33 @@
+---
+title: "Start-up scripts and shell profiles"
+system: linux
+category: "Persistence"
+order: 22
+versions: "All"
+shows: "Commands run at boot or whenever a user opens a shell."
+tools:
+  - "Text editor"
+  - "grep"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `/etc/rc.local and /etc/init.d/`
+- `/etc/profile and /etc/profile.d/`
+- `/etc/bash.bashrc`
+- `~/.bashrc, ~/.bash_profile, ~/.profile, ~/.zshrc and ~/.bash_logout`
+- `~/.config/autostart/ and /etc/xdg/autostart/`
+- `/etc/update-motd.d/`
+- `/etc/udev/rules.d/`
+
+## Commands
+
+<Command label="Find download commands">
+
+```sh
+grep -rnE 'curl|wget|base64|/dev/tcp' /mnt/evidence/etc/profile.d /mnt/evidence/home/*/.*rc
+```
+
+</Command>

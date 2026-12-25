@@ -1,0 +1,66 @@
+---
+order: 8
+label: "Messages and calls"
+question: "Who did they talk to?"
+attack: "Initial Access"
+startWith:
+  windows:
+    - common/outlook-pst-and-ost
+    - common/desktop-chat-apps
+    - windows/phone-link
+  macos:
+    - macos/messages
+    - macos/mail
+    - macos/call-history-and-facetime
+  linux:
+    - common/thunderbird-and-mbox-mail
+    - common/desktop-chat-apps
+  ios:
+    - ios/sms-imessage-and-rcs
+    - ios/whatsapp-signal-telegram-and-other-chat-apps
+    - ios/call-history
+  android:
+    - android/sms-mms-and-rcs
+    - android/whatsapp
+    - android/call-log
+answer: "Who did they talk to by phone?"
+compare:
+  - artifact: ios/sms-imessage-and-rcs
+    evidence: direct
+    shows: "Messages, attachments and read receipts"
+    when: "Each message"
+    who: "The other party"
+    watch: "Before iOS 11, dates are in seconds"
+  - artifact: ios/whatsapp-signal-telegram-and-other-chat-apps
+    evidence: direct
+    shows: "Messages, groups, calls and media"
+    when: "Each message"
+    who: "The other party"
+    watch: "Each app uses its own database"
+  - artifact: ios/call-history
+    evidence: direct
+    shows: "Phone, FaceTime and some app calls"
+    when: "Each call, with duration"
+    who: "The other party"
+    watch: "iOS 8 and later"
+  - artifact: android/sms-mms-and-rcs
+    evidence: direct
+    shows: "Messages, read state and attachments"
+    when: "Each message"
+    who: "The other party"
+    watch: "RCS chats are in a separate database"
+  - artifact: android/whatsapp
+    evidence: direct
+    shows: "Messages, calls, groups and media"
+    when: "Each message"
+    who: "The other party"
+    watch: "Backups in shared storage are encrypted"
+  - artifact: android/call-log
+    evidence: direct
+    shows: "Calls and their direction"
+    when: "Each call, with duration"
+    who: "The other party"
+    watch: "The contact name may be stored with the call"
+---
+
+Phones hold the fullest record. Copy each database with its -wal file, which may hold deleted messages.

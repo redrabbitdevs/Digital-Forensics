@@ -1,0 +1,32 @@
+---
+title: "Preferences"
+system: classicmac
+category: "User activity"
+order: 6
+versions: "System 7 to Mac OS 9"
+shows: "Application settings, recent files, accounts and network settings."
+tools:
+  - "HFSExplorer"
+  - "resource_dasm"
+  - "strings"
+questions:
+  - opened
+---
+
+## Where it is
+
+- System Folder:Preferences:
+- System Folder:Preferences:Internet Preferences
+- System Folder:Preferences:Finder Preferences
+- `System Folder:Preferences:TCP/IP Preferences`
+- System Folder:Preferences:Remote Access:
+
+## Commands
+
+<Command label="List by date">
+
+```sh
+hls -alt ":System Folder:Preferences"
+```
+
+</Command>

@@ -1,0 +1,44 @@
+---
+title: "SSH"
+system: linux
+category: "Accounts and access"
+order: 18
+versions: "All"
+shows: "Keys allowed to log on, servers visited and server settings. Added keys are a common backdoor."
+tools:
+  - "ssh-keygen"
+  - "Dissect"
+---
+
+## Where it is
+
+- `~/.ssh/authorized_keys`
+- `~/.ssh/known_hosts`
+- `~/.ssh/config and ~/.ssh/id_*`
+- `/etc/ssh/sshd_config and /etc/ssh/sshd_config.d/`
+
+## Commands
+
+<Command label="Find all keys">
+
+```sh
+find /mnt/evidence -name 'authorized_keys*' -exec ls -la --time-style=full-iso {} +
+```
+
+</Command>
+
+<Command label="Show fingerprints">
+
+```sh
+ssh-keygen -lf authorized_keys
+```
+
+</Command>
+
+<Command label="Check for a known host">
+
+```sh
+ssh-keygen -F example.com -f known_hosts
+```
+
+</Command>

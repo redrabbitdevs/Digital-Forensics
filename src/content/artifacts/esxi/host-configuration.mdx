@@ -1,0 +1,58 @@
+---
+title: "Host configuration"
+system: esxi
+category: "Configuration and persistence"
+order: 3
+versions: "ESXi 5 to 9"
+shows: "Accounts, services, start-up scripts and lockdown settings."
+tools:
+  - "Dissect"
+  - "UAC"
+  - "Text editor"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `/etc/vmware/esx.conf`
+- `/etc/vmware/configstore/current-store-1` (7.0 U2 and later)
+- `/etc/vmware/hostd/vmInventory.xml`
+- `/etc/rc.local.d/local.sh`
+- `/etc/ssh/keys-root/authorized_keys`
+- `/var/spool/cron/crontabs/root`
+- `/bootbank/state.tgz`
+
+## Commands
+
+<Command label="Accounts">
+
+```sh
+esxcli system account list
+```
+
+</Command>
+
+<Command label="Back up configuration">
+
+```sh
+vim-cmd hostsvc/firmware/backup_config
+```
+
+</Command>
+
+<Command label="Start-up script">
+
+```sh
+cat /etc/rc.local.d/local.sh
+```
+
+</Command>
+
+<Command label="Summarise image">
+
+```sh
+target-info esxi.dd
+```
+
+</Command>

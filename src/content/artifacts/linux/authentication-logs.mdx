@@ -1,0 +1,54 @@
+---
+title: "Authentication logs"
+system: linux
+category: "Logs"
+order: 3
+versions: "All"
+shows: "SSH logons, failed passwords, sudo, su and new accounts."
+tools:
+  - "grep"
+  - "journalctl"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/var/log/auth.log*` (Debian family)
+- `/var/log/secure*` (Red Hat family)
+
+## Commands
+
+<Command label="Successful SSH">
+
+```sh
+zgrep -h "Accepted" /var/log/auth.log*
+```
+
+</Command>
+
+<Command label="Failed logons by address">
+
+```sh
+zgrep -h "Failed password" /var/log/auth.log* | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort | uniq -c | sort -rn
+```
+
+</Command>
+
+<Command label="From journal">
+
+```sh
+journalctl -u ssh -u sshd --utc
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f authlog image.E01
+```
+
+</Command>

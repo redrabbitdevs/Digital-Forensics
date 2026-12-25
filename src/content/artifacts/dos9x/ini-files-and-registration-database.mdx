@@ -1,0 +1,31 @@
+---
+title: "INI files and registration database"
+system: dos9x
+category: "Windows 1 to 3.11"
+order: 4
+versions: "Windows 1 to 3.11"
+shows: "Settings, start-up programs, printers, fonts and application history."
+tools:
+  - "Text editor"
+  - "strings"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `C:\WINDOWS\WIN.INI` (look for load= and run=)
+- `C:\WINDOWS\SYSTEM.INI`
+- `C:\WINDOWS\PROGMAN.INI`
+- `C:\WINDOWS\WINFILE.INI`
+- `C:\WINDOWS\REG.DAT`
+
+## Commands
+
+<Command label="Autostart lines">
+
+```sh
+grep -iE '^(load|run|shell)=' WIN.INI SYSTEM.INI
+```
+
+</Command>

@@ -1,0 +1,38 @@
+---
+title: "Windows Error Reporting and crash dumps"
+system: windows
+category: "Event logs"
+order: 52
+versions: "XP to 11"
+shows: "Programs that crashed, with path, modules, SHA-1 and time. Can reveal malware or exploited services."
+tools:
+  - "WinDbg"
+  - "AppCrashView"
+  - "Dissect"
+---
+
+## Where it is
+
+- `C:\ProgramData\Microsoft\Windows\WER\ReportArchive\`
+- `C:\ProgramData\Microsoft\Windows\WER\ReportQueue\`
+- `%LOCALAPPDATA%\Microsoft\Windows\WER\`
+- `%LOCALAPPDATA%\CrashDumps\*.dmp`
+- `C:\Documents and Settings\All Users\Application Data\Microsoft\Dr Watson\drwtsn32.log` (XP)
+
+## Commands
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f wer image.E01
+```
+
+</Command>
+
+<Command label="Analyse dump">
+
+```powershell
+cdb.exe -z app.dmp -c "!analyze -v; q"
+```
+
+</Command>

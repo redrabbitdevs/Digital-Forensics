@@ -1,0 +1,53 @@
+---
+order: 3
+label: "What was opened?"
+question: "What was opened?"
+attack: "Discovery, Collection"
+startWith:
+  windows:
+    - windows/lnk-shortcut-files
+    - windows/jump-lists
+    - windows/shellbags
+  macos:
+    - macos/recent-items
+    - macos/spotlight-metadata
+  linux:
+    - linux/desktop-recent-files
+  ios: []
+  android:
+    - android/recent-tasks-and-snapshots
+answer: "What was opened on Windows?"
+compare:
+  - artifact: windows/lnk-shortcut-files
+    evidence: direct
+    shows: "The file or folder, its size and its volume serial number"
+    when: "Times of the target and the shortcut"
+    who: "Yes, from the profile"
+    watch: "Remains after the target is deleted"
+  - artifact: windows/jump-lists
+    evidence: direct
+    shows: "Files opened with each application"
+    when: "First and last open"
+    who: "Yes, from the profile"
+    watch: "May remain after shortcut files are cleared"
+  - artifact: windows/recentdocs
+    evidence: direct
+    shows: "Last files opened, by extension"
+    when: "Newest entry only"
+    who: "Yes"
+    watch: "Order is known, but not the time of older entries"
+  - artifact: windows/office-recent-files-and-trusted-documents
+    evidence: direct
+    shows: "Office documents, and whether macros were enabled"
+    when: "Time stored in each recent file value"
+    who: "Yes"
+    watch: "A value ending FF FF FF 7F means Enable Content was clicked"
+  - artifact: windows/shellbags
+    evidence: supporting
+    shows: "Folders browsed, including deleted ones and network shares"
+    when: "View times"
+    who: "Yes"
+    watch: "Shows folders, not the files in them"
+---
+
+Shortcut files and Jump Lists name the file. ShellBags show only which folders were browsed.

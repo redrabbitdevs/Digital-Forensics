@@ -1,0 +1,33 @@
+---
+title: "Archives and disk images"
+system: classicmac
+category: "Disks and files"
+order: 4
+versions: "All"
+shows: "Compressed files, often holding original dates and forks."
+tools:
+  - "The Unarchiver (unar)"
+  - "deark"
+---
+
+## Where it is
+
+- `*.sit, *.sea, *.cpt, *.hqx, *.bin, *.img and *.smi`
+
+## Commands
+
+<Command label="List">
+
+```sh
+lsar -l archive.sit
+```
+
+</Command>
+
+<Command label="Unpack">
+
+```sh
+unar -k visible archive.sit
+```
+
+</Command>

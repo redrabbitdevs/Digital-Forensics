@@ -1,0 +1,51 @@
+---
+title: "BeOS and Haiku"
+system: retro
+category: "Home and hobby systems"
+order: 12
+versions: "BeOS R3 to R5, Haiku"
+shows: "Settings, mail and contacts stored as searchable file attributes."
+tools:
+  - "listattr"
+  - "QEMU"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/boot/home/config/settings/`
+- `/boot/home/mail/ and /boot/home/people/`
+- `/boot/home/Desktop/Trash/ or /boot/trash/`
+- `/boot/home/config/boot/UserBootscript`
+- `/var/log/syslog`
+
+## Commands
+
+<Command label="Mount on Linux">
+
+```sh
+mount -t befs -o ro /dev/sdb1 /mnt/evidence
+```
+
+</Command>
+
+<Command label="Show attributes in Haiku">
+
+```sh
+listattr -l file
+```
+
+</Command>
+
+<Command label="Search attributes in Haiku">
+
+```sh
+query 'MAIL:from=="*example*"'
+```
+
+</Command>
+
+## Caution
+
+Copying files to another file system drops attributes. The Linux befs driver was removed from recent kernels, so use an older kernel or Haiku itself.

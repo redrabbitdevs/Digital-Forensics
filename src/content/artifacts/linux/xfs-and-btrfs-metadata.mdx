@@ -1,0 +1,46 @@
+---
+title: "XFS and Btrfs metadata"
+system: linux
+category: "File system"
+order: 27
+versions: "Red Hat 7 and later (XFS), SUSE and Fedora desktop (Btrfs)"
+shows: "Timestamps, log records and, on Btrfs, snapshots of earlier states."
+tools:
+  - "xfs_db"
+  - "btrfs"
+  - "UFS Explorer"
+  - "Dissect"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- File system superblock and log
+- `/.snapshots/` (Snapper on SUSE)
+
+## Commands
+
+<Command label="XFS inode">
+
+```sh
+xfs_db -r -c "inode <n>" -c "print" /dev/sdb1
+```
+
+</Command>
+
+<Command label="Btrfs snapshots">
+
+```sh
+sudo btrfs subvolume list -s /mnt/evidence
+```
+
+</Command>
+
+<Command label="Btrfs deleted file recovery">
+
+```sh
+btrfs restore -D /dev/sdb1 /mnt/out
+```
+
+</Command>

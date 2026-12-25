@@ -1,0 +1,41 @@
+---
+title: "IBM z/OS and MVS"
+system: retro
+category: "IBM and Novell"
+order: 6
+versions: "MVS to z/OS 3"
+shows: "Logons, dataset access, jobs and operator commands."
+tools:
+  - "IFASMFDP"
+  - "IRRADU00"
+  - "IRRDBU00"
+  - "SDSF"
+---
+
+## Where it is
+
+- `SMF records (SYS1.MAN* datasets or log streams): 14, 15, 30, 80, 92 and 119`
+- SYSLOG and OPERLOG
+- RACF database (or ACF2, Top Secret)
+
+## Commands
+
+<Command label="Dump SMF records (JCL)">
+
+```sh
+//DUMP EXEC PGM=IFASMFDP
+```
+
+</Command>
+
+<Command label="Unload RACF database (JCL)">
+
+```sh
+//UNLOAD EXEC PGM=IRRDBU00,PARM=NOLOCKINPUT
+```
+
+</Command>
+
+## Caution
+
+Type 80 records hold RACF events. Work with the site's systems programmer.

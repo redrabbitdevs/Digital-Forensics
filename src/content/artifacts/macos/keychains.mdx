@@ -1,0 +1,42 @@
+---
+title: "Keychains"
+system: macos
+category: "Accounts, security and permissions"
+order: 31
+versions: "Mac OS X 10.0 to 26"
+shows: "Saved passwords, Wi-Fi keys, certificates and app tokens."
+tools:
+  - "security"
+  - "chainbreaker"
+  - "Elcomsoft Password Digger"
+  - "Volatility 3"
+---
+
+## Where it is
+
+- `~/Library/Keychains/login.keychain-db`
+- `~/Library/Keychains/<UUID>/keychain-2.db`
+- `/Library/Keychains/System.keychain`
+- `/private/var/db/SystemKey`
+
+## Commands
+
+<Command label="List items without secrets">
+
+```sh
+security dump-keychain ~/Library/Keychains/login.keychain-db
+```
+
+</Command>
+
+<Command label="Decrypt offline with password">
+
+```sh
+python3 -m chainbreaker --dump-all --password=<pw> login.keychain-db
+```
+
+</Command>
+
+## Caution
+
+The iCloud or data-protection keychain (keychain-2.db) is tied to the Secure Enclave on newer Macs and cannot be decrypted off the device by file copy alone.

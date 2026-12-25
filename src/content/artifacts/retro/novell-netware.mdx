@@ -1,0 +1,46 @@
+---
+title: "Novell NetWare"
+system: retro
+category: "IBM and Novell"
+order: 4
+versions: "2 to 6.5"
+shows: "Server events, users, logons and deleted files that can be salvaged."
+tools:
+  - "Salvage and Filer"
+  - "X-Ways Forensics"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `SYS:SYSTEM\SYS$LOG.ERR`
+- `VOL$LOG.ERR and TTS$LOG.ERR` (volume root)
+- `SYS:SYSTEM\ABEND.LOG`
+- `SYS:ETC\CONSOLE.LOG`
+- `SYS:SYSTEM\NET$OBJ.SYS, NET$PROP.SYS and NET$VAL.SYS` (bindery, 3.x)
+- `SYS:_NETWARE\` (directory services, 4 and later)
+- `SYS:SYSTEM\AUTOEXEC.NCF and STARTUP.NCF`
+- `DELETED.SAV\` (files from deleted folders)
+
+## Commands
+
+<Command label="Purge status, DOS client">
+
+```sh
+NDIR SYS:*.* /S
+```
+
+</Command>
+
+<Command label="Read the log">
+
+```sh
+strings -a 'SYS$LOG.ERR'
+```
+
+</Command>
+
+## Caution
+
+Deleted files stay recoverable until purged. Do not run PURGE.

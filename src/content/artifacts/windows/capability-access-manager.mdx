@@ -1,0 +1,43 @@
+---
+title: "Capability Access Manager"
+system: windows
+category: "Security software"
+order: 77
+versions: "10 1903 to 11"
+shows: "Which apps used the microphone, camera, location and other protected features, and when."
+tools:
+  - "Registry Explorer"
+  - "DB Browser for SQLite"
+  - "Dissect"
+questions:
+  - location
+---
+
+## Where it is
+
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore`
+- `SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore`
+- `C:\ProgramData\Microsoft\Windows\CapabilityAccessManager\CapabilityAccessManager.db` (11)
+- `C:\ProgramData\Microsoft\Windows\CapabilityAccessManager\CapabilityAccessManager.db-wal` (11)
+
+## Commands
+
+<Command label="View live">
+
+```powershell
+reg query HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone /s
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f cam image.E01
+```
+
+</Command>
+
+## Caution
+
+LastUsedTimeStart and LastUsedTimeStop are FILETIME values. Collect the database and its -wal file together.

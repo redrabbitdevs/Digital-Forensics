@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Radar from "../components/Radar.astro";
+import QuickTable from "../components/QuickTable.astro";
+---
+<Base title="Forensic artifact reference" search={false} scripts={["data.js", "table.js", "radar.js"]} description="Where digital evidence is stored on Windows, macOS, Linux, Unix, iOS, Android, ChromeOS, ESXi and retired systems, with the tools and commands to collect and analyse it.">
+<main id="main">
+<Radar />
+<div class="wide page"><Sidebar />
+<div class="list"><h2>Every artifact</h2>
+<QuickTable /></div></div>
+</main>
+</Base>

@@ -1,0 +1,26 @@
+---
+title: "Sticky Notes"
+system: windows
+category: "Windows apps and features"
+order: 81
+versions: "7 to 11"
+shows: "Note text, including deleted notes in free space."
+tools:
+  - "DB Browser for SQLite"
+  - "SQLECmd"
+---
+
+## Where it is
+
+- `%LOCALAPPDATA%\Packages\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe\LocalState\plum.sqlite` (10 1607 and later)
+- `%APPDATA%\Microsoft\Sticky Notes\StickyNotes.snt` (7 and 8)
+
+## Commands
+
+<Command label="Read">
+
+```powershell
+sqlite3 plum.sqlite "SELECT Text, CreatedAt, UpdatedAt, DeletedAt FROM Note;"
+```
+
+</Command>

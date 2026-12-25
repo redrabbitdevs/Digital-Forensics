@@ -1,0 +1,38 @@
+---
+title: "webOS (Palm, HP)"
+system: oldmobile
+category: "Other phone and tablet systems"
+order: 9
+versions: "1 to 3"
+shows: "Contacts, messages, calls and web history."
+tools:
+  - "novacom"
+  - "DB Browser for SQLite"
+questions:
+  - web
+  - messages
+---
+
+## Where it is
+
+- `/var/luna/data/dbdata/PalmDatabase.db3` (1)
+- `/var/db/main/` (2 and later)
+- `/media/internal/`
+
+## Commands
+
+<Command label="Open a shell">
+
+```sh
+novacom -t open tty://
+```
+
+</Command>
+
+<Command label="Copy a file">
+
+```sh
+novacom get file:///var/luna/data/dbdata/PalmDatabase.db3 > PalmDatabase.db3
+```
+
+</Command>

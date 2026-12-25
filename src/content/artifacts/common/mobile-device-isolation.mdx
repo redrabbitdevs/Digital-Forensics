@@ -1,0 +1,24 @@
+---
+title: "Mobile device isolation"
+system: common
+category: "Acquisition"
+order: 5
+versions: "Phones and tablets"
+shows: "Preserves the device state and prevents remote wipe."
+tools:
+  - "Faraday bag"
+  - "Cellebrite UFED"
+  - "Magnet GrayKey"
+---
+
+## Where it is
+
+- Device radios, lock state and battery
+
+## Commands
+
+Physical procedure with no command line. Isolate from networks, keep powered, and do not restart: a device unlocked since boot (AFU) gives far more data than one that is not (BFU).
+
+## Caution
+
+Recent iOS and Android releases restart themselves after a few days locked, which returns the device to BFU. Act quickly.

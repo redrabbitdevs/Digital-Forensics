@@ -1,0 +1,60 @@
+---
+title: "Live state (/proc and volatile data)"
+system: linux
+category: "System and network"
+order: 33
+versions: "All"
+shows: "Running processes, open files, connections and deleted programs still running."
+tools:
+  - "UAC"
+  - "ss"
+  - "lsof"
+  - "Volatility 3"
+---
+
+## Where it is
+
+- `/proc/<pid>/exe, cmdline, environ, maps, fd/ and cwd`
+- `/proc/net/`
+
+## Commands
+
+<Command label="Collect everything">
+
+```sh
+sudo ./uac -p ir_triage /mnt/usb/case
+```
+
+</Command>
+
+<Command label="Connections">
+
+```sh
+ss -tanup
+```
+
+</Command>
+
+<Command label="Deleted programs still running">
+
+```sh
+ls -la /proc/*/exe 2>/dev/null | grep deleted
+```
+
+</Command>
+
+<Command label="Recover a deleted program">
+
+```sh
+cp /proc/<pid>/exe /mnt/usb/recovered.bin
+```
+
+</Command>
+
+<Command label="Open files">
+
+```sh
+lsof -nP +L1
+```
+
+</Command>

@@ -1,0 +1,42 @@
+---
+title: "wtmpdb and lastlog2"
+system: linux
+category: "Logs"
+order: 5
+versions: "Newer releases, such as openSUSE Tumbleweed, Debian 13 and Fedora 43"
+shows: "Replacement logon databases that are safe past 2038, in SQLite format."
+tools:
+  - "wtmpdb"
+  - "lastlog2"
+  - "DB Browser for SQLite"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/var/lib/wtmpdb/wtmp.db`
+- `/var/log/wtmp.db` (some releases)
+- `/var/lib/lastlog/lastlog2.db`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+wtmpdb last -f /mnt/evidence/var/lib/wtmpdb/wtmp.db
+```
+
+</Command>
+
+<Command label="Read">
+
+```sh
+sqlite3 lastlog2.db "SELECT * FROM Lastlog2;"
+```
+
+</Command>
+
+## Caution
+
+File names vary by version. Check for both old and new formats, because a system can have either or both.

@@ -1,0 +1,45 @@
+---
+title: "Scheduled tasks"
+system: windows
+category: "Persistence"
+order: 56
+versions: "95 to 11"
+shows: "Tasks, their triggers, actions, author and last run."
+tools:
+  - "Autoruns"
+  - "RegRipper"
+  - "Volatility 3"
+  - "Dissect"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `C:\Windows\System32\Tasks\` (XML, Vista and later)
+- `C:\Windows\Tasks\*.job` (XP and earlier)
+- `SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tree and Tasks`
+- `Microsoft-Windows-TaskScheduler%4Operational.evtx: 106 created, 140 updated, 141 deleted, 200 and 201 run`
+- `Security.evtx: 4698 created, 4699 deleted, 4702 updated`
+
+## Commands
+
+<Command label="List live">
+
+```powershell
+schtasks /query /fo CSV /v > D:\case\tasks.csv
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f tasks image.E01
+```
+
+</Command>
+
+## Caution
+
+A task in the TaskCache registry key with no SD value is hidden from schtasks.

@@ -1,0 +1,50 @@
+---
+title: "Safari"
+system: common
+category: "Web browsers"
+order: 16
+versions: "macOS, iOS"
+shows: "History, downloads, open tabs, bookmarks and cookies."
+tools:
+  - "mac_apt"
+  - "DB Browser for SQLite"
+  - "Plaso"
+  - "iLEAPP"
+questions:
+  - web
+---
+
+## Where it is
+
+- `~/Library/Safari/History.db`
+- `~/Library/Safari/History.plist` (older)
+- `~/Library/Safari/Downloads.plist`
+- `~/Library/Containers/com.apple.Safari/Data/Library/Safari/SafariTabs.db`
+- `~/Library/Containers/com.apple.Safari/Data/Library/Caches/`
+- `~/Library/Containers/com.apple.Safari/Data/Library/Cookies/Cookies.binarycookies`
+
+## Commands
+
+<Command label="Read history">
+
+```sh
+sqlite3 History.db "SELECT datetime(v.visit_time+978307200,'unixepoch'), i.url, v.title FROM history_visits v JOIN history_items i ON i.id=v.history_item ORDER BY 1 DESC;"
+```
+
+</Command>
+
+<Command label="Read downloads">
+
+```sh
+plutil -p Downloads.plist
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+python3 mac_apt.py -o out -c E01 image.E01 SAFARI
+```
+
+</Command>

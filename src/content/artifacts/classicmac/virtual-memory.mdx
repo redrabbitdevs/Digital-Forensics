@@ -1,0 +1,25 @@
+---
+title: "Virtual memory"
+system: classicmac
+category: "User activity"
+order: 11
+versions: "System 7 to Mac OS 9"
+shows: "Memory fragments."
+tools:
+  - "strings"
+  - "bulk_extractor"
+---
+
+## Where it is
+
+- VM Storage (invisible, volume root)
+
+## Commands
+
+<Command label="Carve">
+
+```sh
+bulk_extractor -o out "VM Storage"
+```
+
+</Command>

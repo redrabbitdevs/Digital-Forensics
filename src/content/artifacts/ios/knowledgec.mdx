@@ -1,0 +1,28 @@
+---
+title: "KnowledgeC"
+system: ios
+category: "Activity"
+order: 11
+versions: "iOS 11 and later, reduced from iOS 16"
+shows: "App use, lock state, screen, media and charging, for about four weeks."
+tools:
+  - "iLEAPP"
+  - "APOLLO"
+  - "DB Browser for SQLite"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/CoreDuet/Knowledge/knowledgeC.db`
+
+## Commands
+
+<Command label="App use">
+
+```sh
+sqlite3 knowledgeC.db "SELECT datetime(ZSTARTDATE+978307200,'unixepoch'), datetime(ZENDDATE+978307200,'unixepoch'), ZVALUESTRING FROM ZOBJECT WHERE ZSTREAMNAME='/app/inFocus' ORDER BY 1;"
+```
+
+</Command>

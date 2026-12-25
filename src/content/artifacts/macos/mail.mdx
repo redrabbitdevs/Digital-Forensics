@@ -1,0 +1,30 @@
+---
+title: "Mail"
+system: macos
+category: "Apple apps"
+order: 44
+versions: "Mac OS X 10.0 to 26"
+shows: "Messages, attachments and accounts."
+tools:
+  - "DB Browser for SQLite"
+  - "Aid4Mail"
+  - "Magnet AXIOM"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `~/Library/Mail/V*/MailData/Envelope Index`
+- `~/Library/Mail/V*/`
+- `~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads/`
+
+## Commands
+
+<Command label="List messages">
+
+```sh
+find ~/Library/Mail -name '*.emlx' | head
+```
+
+</Command>

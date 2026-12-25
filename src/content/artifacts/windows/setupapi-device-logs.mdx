@@ -1,0 +1,29 @@
+---
+title: "SetupAPI device logs"
+system: windows
+category: "USB and external devices"
+order: 64
+versions: "2000 to 11"
+shows: "First time a device was connected, in local time."
+tools:
+  - "Text editor"
+  - "Plaso"
+  - "USB Detective"
+questions:
+  - usb
+---
+
+## Where it is
+
+- `C:\Windows\inf\setupapi.dev.log` (Vista and later)
+- `C:\Windows\setupapi.log` (2000 and XP)
+
+## Commands
+
+<Command label="Search">
+
+```powershell
+findstr /i "USBSTOR" C:\Windows\inf\setupapi.dev.log
+```
+
+</Command>

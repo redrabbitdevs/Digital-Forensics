@@ -1,0 +1,38 @@
+---
+title: "Symbian and Nokia S60"
+system: oldmobile
+category: "Other phone and tablet systems"
+order: 7
+versions: "Symbian OS 6 to Nokia Belle"
+shows: "Contacts, calls, texts, email and calendar."
+tools:
+  - "Cellebrite UFED"
+  - "MSAB XRY"
+  - "Oxygen Forensic Detective"
+  - "NbuExplorer"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `C:\private\10003a73\` (contacts, SQLite or CDB)
+- `C:\private\1000484b\Mail2\` (messages)
+- `C:\private\101f401d\Logdbu.dat` (call and data log)
+- `C:\private\10003a5b\Calendar`
+- `C:\Logs\ and E:\Images\`
+- `Nokia PC Suite backup: *.nbu and *.nbf`
+
+## Commands
+
+<Command label="Search text in a dump">
+
+```sh
+strings -el Logdbu.dat
+```
+
+</Command>
+
+## Caution
+
+The \\private folders are blocked by platform security from S60 third edition. Confirm folder names on a reference device: published sources are few.

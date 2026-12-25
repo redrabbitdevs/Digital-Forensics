@@ -1,0 +1,35 @@
+---
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import systems from "../data/systems.json";
+import { loadQuestions, link, filter, shortName } from "../lib/artifacts";
+
+const names: Record<string, string> = { windows: "Windows", macos: "macOS", linux: "Linux", ios: "iOS", android: "Android" };
+const list = await Promise.all((await loadQuestions()).map(async (x) => ({ ...x, Content: (await render(x.q)).Content })));
+const others = systems.filter((s) => !(s.id in names));
+---
+<Base title="Investigate - Forensic artifact reference" current="questions" description="Start from an incident response question, such as what ran or who logged on, and find the artifacts that answer it on each system.">
+<main id="main" class="wide ask">
+<h1>What do you need to find out?</h1>
+<p class="lead">Pick a question to compare the evidence, or a system to go straight to the artifact.</p>
+<table class="matrix">
+<thead><tr><th scope="col">Question</th>{Object.values(names).map((n) => <th scope="col">{n}</th>)}</tr></thead>
+<tbody>{list.map(({ q, cells }) => <tr>
+<th scope="row"><a href={"#" + q.id}>{q.data.question}</a>{q.data.attack && <small>ATT&amp;CK: {q.data.attack}</small>}</th>
+{cells.map((c) => <td data-l={names[c.system]} class={c.picks.length ? undefined : "none"}>{c.picks.length ? <ul>{c.picks.map((a) => <li><a href={link(a.entry.id + "/")}>{shortName(a.entry.data.title)}</a></li>)}</ul> : "None listed"}
+{c.total > c.picks.length && <a class="all" href={link(c.system + "/") + filter({ ask: q.id })}>All {c.total}</a>}</td>)}
+</tr>)}</tbody>
+</table>
+<p class="rest">Also covered: {others.map((s, i) => <>{i > 0 && ", "}<a href={link(s.id + "/")}>{s.name}</a></>)}.</p>
+{list.map(({ q, rows, Content }) => <section id={q.id}>
+<h2>{q.data.answer}</h2>
+<div class="lead"><Content /></div>
+<table class="stack compare">
+<thead><tr><th scope="col">Artifact</th><th scope="col">What it shows</th><th scope="col">When</th><th scope="col">Who</th><th scope="col">Watch for</th></tr></thead>
+<tbody>{rows.map((r) => <tr>
+<th scope="row"><a href={link(r.artifact + "/")}>{shortName(r.target.entry.data.title)}</a><span class={`tag ${r.evidence}`}>{r.evidence === "direct" ? "Direct evidence" : "Supporting only"}</span></th>
+<td>{r.shows}</td><td data-l="When">{r.when}</td><td data-l="Who">{r.who}</td><td data-l="Watch for">{r.watch}</td></tr>)}</tbody>
+</table>
+</section>)}
+</main>
+</Base>

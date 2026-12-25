@@ -1,0 +1,29 @@
+---
+title: "Data usage"
+system: ios
+category: "Activity"
+order: 14
+versions: "All"
+shows: "Network bytes by app and process. Can show an app that has since been removed, and spyware processes."
+tools:
+  - "iLEAPP"
+  - "MVT"
+  - "Plaso"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `/private/var/wireless/Library/Databases/DataUsage.sqlite`
+- `/private/var/networkd/netusage.sqlite`
+- `/private/var/networkd/db/netusage.sqlite`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 DataUsage.sqlite "SELECT datetime(ZFIRSTTIMESTAMP+978307200,'unixepoch'), datetime(ZTIMESTAMP+978307200,'unixepoch'), ZPROCNAME, ZBUNDLENAME FROM ZPROCESS;"
+```
+
+</Command>

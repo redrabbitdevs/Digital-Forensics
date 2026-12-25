@@ -1,0 +1,43 @@
+---
+title: "SMS, MMS and RCS"
+system: android
+category: "Communications"
+order: 7
+versions: "All"
+shows: "Messages, times, read state and attachments."
+tools:
+  - "ALEAPP"
+  - "DB Browser for SQLite"
+  - "Plaso"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/data/data/com.android.providers.telephony/databases/mmssms.db`
+- `/data/user_de/0/com.android.providers.telephony/databases/mmssms.db` (7 and later)
+- `/data/data/com.google.android.apps.messaging/databases/bugle_db`
+- `/data/data/com.google.android.gms/databases/icing_mmssms.db`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 mmssms.db "SELECT datetime(date/1000,'unixepoch'), address, type, body FROM sms ORDER BY date;"
+```
+
+</Command>
+
+<Command label="Read live">
+
+```sh
+adb shell content query --uri content://sms --projection date:address:type:body
+```
+
+</Command>
+
+## Caution
+
+Type 1 is received and 2 is sent. RCS chats are mainly in bugle\_db.

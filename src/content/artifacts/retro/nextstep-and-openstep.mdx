@@ -1,0 +1,39 @@
+---
+title: "NeXTSTEP and OPENSTEP"
+system: retro
+category: "Workstations and minicomputers"
+order: 8
+versions: "1 to 4.2"
+shows: "Users, logons, mail and preferences. A direct ancestor of macOS."
+tools:
+  - "nidump"
+  - "Previous (emulator)"
+  - "The Sleuth Kit"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/etc/netinfo/local.nidb/` (accounts)
+- `/usr/adm/` (messages, wtmp, lastlog)
+- `~/.NeXT/` (preferences)
+- `~/Mailboxes/*.mbox/`
+
+## Commands
+
+<Command label="Accounts on the system">
+
+```sh
+nidump passwd /
+```
+
+</Command>
+
+<Command label="Mount disk on Linux">
+
+```sh
+mount -r -t ufs -o ufstype=nextstep /dev/sdb1 /mnt/evidence
+```
+
+</Command>

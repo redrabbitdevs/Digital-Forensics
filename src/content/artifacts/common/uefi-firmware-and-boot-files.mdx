@@ -1,0 +1,66 @@
+---
+title: "UEFI firmware and boot files"
+system: common
+category: "Firmware and boot"
+order: 35
+versions: "PCs with UEFI, and Intel Macs in part"
+shows: "Boot programs and firmware changed by a bootkit that survives reinstalling the system."
+tools:
+  - "CHIPSEC"
+  - "UEFITool"
+  - "flashrom"
+  - "YARA"
+  - "Built-in commands"
+---
+
+## Where it is
+
+- `EFI System Partition: \EFI\Microsoft\Boot\bootmgfw.efi and \EFI\Boot\bootx64.efi`
+- SPI flash chip on the motherboard
+- `Linux: /sys/firmware/efi/efivars/`
+
+## Commands
+
+<Command label="Mount EFI partition (Windows)">
+
+```sh
+mountvol S: /S
+```
+
+</Command>
+
+<Command label="Boot entries (Windows)">
+
+```sh
+bcdedit /enum all
+```
+
+</Command>
+
+<Command label="Boot entries (Linux)">
+
+```sh
+efibootmgr -v
+```
+
+</Command>
+
+<Command label="Dump firmware">
+
+```sh
+chipsec_util spi dump rom.bin
+```
+
+</Command>
+
+<Command label="Unpack firmware">
+
+```sh
+UEFIExtract rom.bin all
+```
+
+</Command>
+
+## Caution
+
+Compare with the maker's firmware for the same model and version. Reading the chip from a running system trusts that system. An external reader is safer.

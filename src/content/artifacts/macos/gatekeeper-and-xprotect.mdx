@@ -1,0 +1,37 @@
+---
+title: "Gatekeeper and XProtect"
+system: macos
+category: "Accounts, security and permissions"
+order: 33
+versions: "Mac OS X 10.6 to 26"
+shows: "Apps the user chose to open despite warnings, and malware detections or removals."
+tools:
+  - "spctl"
+  - "DB Browser for SQLite"
+  - "log"
+---
+
+## Where it is
+
+- `/private/var/db/SystemPolicyConfiguration/ExecPolicy`
+- `/private/var/db/SystemPolicy`
+- `/private/var/protected/xprotect/`
+- `/Library/Apple/System/Library/CoreServices/XProtect.app`
+
+## Commands
+
+<Command label="Status live">
+
+```sh
+spctl --status
+```
+
+</Command>
+
+<Command label="XProtect activity">
+
+```sh
+log show --last 7d --predicate 'subsystem BEGINSWITH "com.apple.XProtect"'
+```
+
+</Command>

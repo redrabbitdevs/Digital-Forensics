@@ -1,0 +1,65 @@
+---
+title: "Cisco ASA and Firepower"
+system: network
+category: "Firewalls and VPN gateways"
+order: 3
+versions: "ASA 8 and later, Firepower Threat Defense"
+shows: "VPN logons, connections, administrator access and changes to the system image."
+tools:
+  - "Text editor"
+  - "Built-in commands"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- disk0: and disk1: (image, plug-ins and crash files)
+- running-config and startup-config
+- Log buffer in memory, and the syslog server
+
+## Commands
+
+<Command label="Full collection">
+
+```sh
+show tech-support
+```
+
+</Command>
+
+<Command label="Files">
+
+```sh
+dir /recursive all-filesystems
+```
+
+</Command>
+
+<Command label="Settings with keys">
+
+```sh
+more system:running-config
+```
+
+</Command>
+
+<Command label="VPN sessions">
+
+```sh
+show vpn-sessiondb detail
+```
+
+</Command>
+
+<Command label="Hash the image">
+
+```sh
+verify /md5 disk0:/<image>.bin
+```
+
+</Command>
+
+## Caution
+
+Collect before restarting. Cisco publishes a collection guide for ASA and one for Firepower.

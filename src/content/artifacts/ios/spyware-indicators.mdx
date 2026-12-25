@@ -1,0 +1,50 @@
+---
+title: "Spyware indicators"
+system: ios
+category: "System and security"
+order: 33
+versions: "All"
+shows: "Traces of commercial spyware and exploitation, such as odd processes and crashes."
+tools:
+  - "MVT"
+  - "iShutdown"
+  - "iLEAPP"
+---
+
+## Where it is
+
+- `/private/var/db/diagnostics/shutdown.log`
+- `/private/var/db/diagnostics/shutdown.*.log`
+- `/private/var/mobile/Library/Logs/CrashReporter/`
+- `/private/var/mobile/Library/Preferences/com.apple.identityservices.idstatuscache.plist`
+- `/private/var/mobile/Library/ConfigurationProfiles/`
+
+## Commands
+
+<Command label="Get indicators">
+
+```sh
+mvt-ios download-iocs
+```
+
+</Command>
+
+<Command label="Check a backup">
+
+```sh
+mvt-ios check-backup --output out decrypted/
+```
+
+</Command>
+
+<Command label="Check a file system">
+
+```sh
+mvt-ios check-fs --output out /mnt/ffs
+```
+
+</Command>
+
+## Caution
+
+iVerify reported that iOS 26 rewrites shutdown.log at each restart. Collect a sysdiagnose before updating or restarting. A clean result does not prove the device is clean.

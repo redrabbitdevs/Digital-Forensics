@@ -1,0 +1,27 @@
+---
+title: "Syscache"
+system: windows
+category: "Program execution"
+order: 13
+versions: "7, Server 2008 R2"
+shows: "File references and SHA-1 hashes of executables checked by AppLocker-related code."
+tools:
+  - "RegRipper"
+  - "Dissect"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\System Volume Information\Syscache.hve`
+
+## Commands
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f syscache image.E01
+```
+
+</Command>

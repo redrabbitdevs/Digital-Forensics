@@ -1,0 +1,27 @@
+---
+title: "Keyboard and clipboard"
+system: android
+category: "Activity"
+order: 20
+versions: "Depends on keyboard app"
+shows: "Learned words, typed text and copied items."
+tools:
+  - "ALEAPP"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `/data/data/com.google.android.inputmethod.latin/databases/`
+- `/data/data/com.samsung.android.honeyboard/databases/ClipItem`
+- `/data/data/com.samsung.android.honeyboard/clipboard/`
+
+## Commands
+
+<Command label="List databases with root">
+
+```sh
+adb shell "su -c 'ls -la /data/data/com.google.android.inputmethod.latin/databases'"
+```
+
+</Command>

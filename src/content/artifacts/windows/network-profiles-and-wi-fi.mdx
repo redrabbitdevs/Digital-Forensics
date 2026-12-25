@@ -1,0 +1,66 @@
+---
+title: "Network profiles and Wi-Fi"
+system: windows
+category: "Network and remote access"
+order: 67
+versions: "XP to 11"
+shows: "Networks joined, with first and last connection dates, gateway MAC address and SSID. Can place a device at a location."
+tools:
+  - "Registry Explorer"
+  - "RECmd"
+  - "RegRipper"
+  - "WifiHistoryView"
+  - "Dissect"
+questions:
+  - location
+---
+
+## Where it is
+
+- `SOFTWARE\Microsoft\Windows NT\CurrentVersion\NetworkList\Profiles`
+- `SOFTWARE\Microsoft\Windows NT\CurrentVersion\NetworkList\Signatures\Unmanaged`
+- `SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces`
+- `C:\ProgramData\Microsoft\Wlansvc\Profiles\Interfaces\{GUID}\*.xml`
+- `Microsoft-Windows-WLAN-AutoConfig%4Operational.evtx: 8001, 8003`
+
+## Commands
+
+<Command label="List Wi-Fi live">
+
+```powershell
+netsh wlan show profiles
+```
+
+</Command>
+
+<Command label="Export Wi-Fi with keys live">
+
+```powershell
+netsh wlan export profile key=clear folder=D:\case
+```
+
+</Command>
+
+<Command label="Connection report live">
+
+```powershell
+netsh wlan show wlanreport
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+rip.exe -r D:\case\SOFTWARE -p networklist
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f network_history image.E01
+```
+
+</Command>

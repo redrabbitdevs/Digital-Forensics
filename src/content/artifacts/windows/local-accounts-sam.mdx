@@ -1,0 +1,60 @@
+---
+title: "Local accounts (SAM)"
+system: windows
+category: "Registry and accounts"
+order: 42
+versions: "NT to 11"
+shows: "Local users, group membership, last logon, password change and failed logon times, and password hashes."
+tools:
+  - "RegRipper"
+  - "Impacket"
+  - "Volatility 3"
+  - "Dissect"
+  - "Mimikatz"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `C:\Windows\System32\config\SAM`
+- `SAM\Domains\Account\Users`
+- `SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList`
+
+## Commands
+
+<Command label="View live (PowerShell)">
+
+```powershell
+Get-LocalUser | Select-Object Name,Enabled,LastLogon,PasswordLastSet,SID
+```
+
+</Command>
+
+<Command label="Parse accounts">
+
+```powershell
+rip.exe -r D:\case\SAM -p samparse
+```
+
+</Command>
+
+<Command label="Extract hashes offline">
+
+```powershell
+impacket-secretsdump -sam SAM -system SYSTEM -security SECURITY LOCAL
+```
+
+</Command>
+
+<Command label="Parse from memory">
+
+```powershell
+vol -f mem.raw windows.registry.hashdump
+```
+
+</Command>
+
+## Caution
+
+Handle hashes only under your legal authority.

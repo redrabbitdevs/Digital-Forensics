@@ -1,0 +1,48 @@
+---
+title: "Logon records"
+system: unix
+category: "Solaris and illumos"
+order: 1
+versions: "Solaris 2.x to 11, illumos"
+shows: "Logons, logoffs, reboots and repeated failed logons."
+tools:
+  - "last"
+  - "UAC"
+  - "Plaso"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/var/adm/wtmpx`
+- `/var/adm/utmpx`
+- `/var/adm/lastlog`
+- `/var/adm/loginlog` (only if the file was created)
+- `/var/adm/sulog`
+
+## Commands
+
+<Command label="Logons">
+
+```sh
+last -f /var/adm/wtmpx
+```
+
+</Command>
+
+<Command label="su use">
+
+```sh
+cat /var/adm/sulog
+```
+
+</Command>
+
+<Command label="Dump records">
+
+```sh
+/usr/lib/acct/fwtmp < /var/adm/wtmpx
+```
+
+</Command>

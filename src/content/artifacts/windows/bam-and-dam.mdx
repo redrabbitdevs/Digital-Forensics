@@ -1,0 +1,42 @@
+---
+title: "BAM and DAM"
+system: windows
+category: "Program execution"
+order: 7
+versions: "10 1709 to 11"
+shows: "Last execution time of a program, by user SID, with its full path."
+tools:
+  - "RECmd"
+  - "RegRipper"
+  - "Dissect"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `SYSTEM\CurrentControlSet\Services\bam\State\UserSettings\{SID}`
+- `SYSTEM\CurrentControlSet\Services\dam\State\UserSettings\{SID}`
+- `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` (older builds)
+
+## Commands
+
+<Command label="View live">
+
+```powershell
+reg query HKLM\SYSTEM\CurrentControlSet\Services\bam\State\UserSettings /s
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f bam image.E01
+```
+
+</Command>
+
+## Caution
+
+Old entries are removed after roughly a week, at boot. Console programs and files run from removable media may be missing.

@@ -1,0 +1,39 @@
+---
+title: "Appliances built on BSD"
+system: unix
+category: "BSD"
+order: 12
+versions: "NetScaler (Citrix ADC), pfSense, OPNsense, Junos"
+shows: "Web shell use, VPN logons and configuration changes on edge devices."
+tools:
+  - "Dissect"
+  - "UAC"
+  - "Text editor"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `NetScaler: /var/log/ns.log*, /var/log/bash.log, /var/log/httpaccess.log and /var/nslog/`
+- `NetScaler: /flash/nsconfig/ns.conf, /netscaler/ and /var/netscaler/`
+- `pfSense and OPNsense: /conf/config.xml, /cf/conf/backup/ and /var/log/`
+- `Junos: /var/log/messages, /var/log/interactive-commands and /config/`
+
+## Commands
+
+<Command label="Recently changed files">
+
+```sh
+find /netscaler /var/netscaler /var/vpn -type f -mtime -30 -ls
+```
+
+</Command>
+
+<Command label="Collect">
+
+```sh
+./uac -p ir_triage /var/tmp/case
+```
+
+</Command>

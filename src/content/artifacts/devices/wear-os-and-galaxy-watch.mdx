@@ -1,0 +1,55 @@
+---
+title: "Wear OS and Galaxy Watch"
+system: devices
+category: "Watches"
+order: 2
+versions: "Android Wear, Wear OS and Galaxy Watch 4 or later"
+shows: "Notifications, installed apps, health data and pairing with a phone."
+tools:
+  - "ADB"
+  - "ALEAPP"
+  - "Cellebrite UFED"
+---
+
+## Where it is
+
+- `On the watch: /data/data/` (needs root)
+- On the phone: Health Connect, Samsung Health, Fitbit and Wear OS app data
+
+## Commands
+
+<Command label="Connect by Wi-Fi">
+
+```sh
+adb connect <watch-ip>:<port>
+```
+
+</Command>
+
+<Command label="Device details">
+
+```sh
+adb shell getprop
+```
+
+</Command>
+
+<Command label="Installed apps">
+
+```sh
+adb shell pm list packages -f -i
+```
+
+</Command>
+
+<Command label="System state">
+
+```sh
+adb shell dumpsys > dumpsys.txt
+```
+
+</Command>
+
+## Caution
+
+Developer options must be on and the watch unlocked. Some watches must be reset before they accept a new computer, which destroys data. The paired phone and cloud account are usually richer. Older Samsung watches ran Tizen (see Older phones).

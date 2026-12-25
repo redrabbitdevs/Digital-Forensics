@@ -1,0 +1,56 @@
+---
+order: 4
+label: "What was deleted?"
+question: "What was deleted?"
+attack: "Stealth (part of Defense Evasion before v19)"
+startWith:
+  windows:
+    - windows/recycle-bin
+    - windows/usnjrnl-change-journal
+    - windows/volume-shadow-copies
+  macos:
+    - macos/fsevents
+    - macos/trash
+    - macos/apfs-snapshots-and-time-machine
+  linux:
+    - linux/trash
+    - linux/xfs-and-btrfs-metadata
+  ios:
+    - ios/photos
+  android:
+    - android/photos-and-media-store
+answer: "What was deleted on Windows?"
+compare:
+  - artifact: windows/recycle-bin
+    evidence: direct
+    shows: "Original path, size and the content itself"
+    when: "Deletion time"
+    who: "Yes, by SID"
+    watch: "Holds only what was sent to the Recycle Bin"
+  - artifact: windows/usnjrnl-change-journal
+    evidence: direct
+    shows: "The deletion or rename, in order"
+    when: "Each change, for days to weeks"
+    who: "Not recorded"
+    watch: "Old records are overwritten"
+  - artifact: windows/mft-master-file-table
+    evidence: supporting
+    shows: "Name, size and times, until the record is reused"
+    when: "File times, not a deletion time"
+    who: "Not directly"
+    watch: "Compare both sets of timestamps for tampering"
+  - artifact: windows/i30-directory-indexes
+    evidence: supporting
+    shows: "Names left in the slack space of a folder index"
+    when: "File times, not a deletion time"
+    who: "Not recorded"
+    watch: "NTFS only"
+  - artifact: windows/volume-shadow-copies
+    evidence: supporting
+    shows: "Earlier copies of the file"
+    when: "Time of the snapshot"
+    who: "Not recorded"
+    watch: "Ransomware commonly deletes these"
+---
+
+The Recycle Bin and the change journal record the deletion. The others help you recover the name or the content.

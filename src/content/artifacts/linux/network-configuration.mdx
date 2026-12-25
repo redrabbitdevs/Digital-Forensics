@@ -1,0 +1,39 @@
+---
+title: "Network configuration"
+system: linux
+category: "System and network"
+order: 31
+versions: "All"
+shows: "Interfaces, static addresses, DNS, saved Wi-Fi networks and keys."
+tools:
+  - "nmcli"
+  - "Text editor"
+  - "Dissect"
+---
+
+## Where it is
+
+- `/etc/NetworkManager/system-connections/`
+- `/etc/netplan/ and /etc/network/interfaces`
+- `/etc/sysconfig/network-scripts/` (older Red Hat)
+- `/var/lib/NetworkManager/ and /var/lib/dhcp/`
+- `/etc/hosts and /etc/resolv.conf`
+- `/etc/wpa_supplicant/`
+
+## Commands
+
+<Command label="Read Wi-Fi settings">
+
+```sh
+sudo grep -rE 'ssid=|psk=|timestamp=' /mnt/evidence/etc/NetworkManager/system-connections
+```
+
+</Command>
+
+<Command label="Last connection times">
+
+```sh
+cat /mnt/evidence/var/lib/NetworkManager/timestamps
+```
+
+</Command>

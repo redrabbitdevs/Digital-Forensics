@@ -1,0 +1,1649 @@
+{
+  "7-Zip": {
+    "licence": "Open source",
+    "url": "https://www.7-zip.org/",
+    "use": "Opens archives and disk images such as VHDX"
+  },
+  "Aid4Mail": {
+    "licence": "Commercial",
+    "url": "https://www.aid4mail.com/",
+    "use": "Converts and searches mail from many formats"
+  },
+  "ALEAPP": {
+    "licence": "Open source",
+    "url": "https://github.com/abrignoni/ALEAPP",
+    "use": "Parses Android logs, databases and app data into a report"
+  },
+  "AmcacheParser": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses Amcache.hve and the newer Inventory databases"
+  },
+  "amitools": {
+    "licence": "Open source",
+    "url": "https://github.com/cnvogelg/amitools",
+    "use": "Reads Amiga floppy and hard disk images"
+  },
+  "analyzeMFT": {
+    "licence": "Open source",
+    "url": "https://github.com/rowingdude/analyzeMFT",
+    "use": "Parses the NTFS $MFT"
+  },
+  "Android Backup Extractor": {
+    "licence": "Open source",
+    "url": "https://github.com/nelenkov/android-backup-extractor",
+    "use": "Unpacks ADB backup files"
+  },
+  "androidqf": {
+    "licence": "Open source",
+    "url": "https://github.com/mvt-project/androidqf",
+    "use": "Collects Android data for spyware checks"
+  },
+  "APOLLO": {
+    "licence": "Open source",
+    "url": "https://github.com/mac4n6/APOLLO",
+    "use": "Correlates Apple pattern-of-life databases"
+  },
+  "AppCompatCacheParser": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses Shimcache"
+  },
+  "AppCrashView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/app_crash_view.html",
+    "use": "Shows Windows Error Reporting files"
+  },
+  "Apple Cloud Notes Parser": {
+    "licence": "Open source",
+    "url": "https://github.com/threeplanetssoftware/apple_cloud_notes_parser",
+    "use": "Parses Apple Notes databases"
+  },
+  "AppleCommander": {
+    "licence": "Open source",
+    "url": "https://applecommander.github.io/",
+    "use": "Reads Apple II disk images"
+  },
+  "Applesauce": {
+    "licence": "Commercial",
+    "url": "https://applesaucefdc.com/",
+    "use": "Flux-level imaging of Apple floppies"
+  },
+  "acquire": {
+    "licence": "Open source",
+    "url": "https://github.com/fox-it/acquire",
+    "use": "Collects artifacts from live systems and images"
+  },
+  "apktool": {
+    "licence": "Open source",
+    "url": "https://apktool.org/",
+    "use": "Unpacks Android apps"
+  },
+  "Arsenal Image Mounter": {
+    "licence": "Commercial, free mode",
+    "url": "https://arsenalrecon.com/products/arsenal-image-mounter",
+    "use": "Mounts disk images as real disks in Windows"
+  },
+  "Autopsy": {
+    "licence": "Open source",
+    "url": "https://www.autopsy.com/",
+    "use": "Graphical forensic suite built on The Sleuth Kit"
+  },
+  "Autoruns": {
+    "licence": "Free",
+    "url": "https://learn.microsoft.com/sysinternals/downloads/autoruns",
+    "use": "Lists every autostart location in Windows"
+  },
+  "AVML": {
+    "licence": "Open source",
+    "url": "https://github.com/microsoft/avml",
+    "use": "Captures Linux memory"
+  },
+  "Basilisk II": {
+    "licence": "Open source",
+    "url": "https://basilisk.cebix.net/",
+    "use": "Emulates 68k Macs"
+  },
+  "binwalk": {
+    "licence": "Open source",
+    "url": "https://github.com/ReFirmLabs/binwalk",
+    "use": "Finds and extracts content in firmware"
+  },
+  "BitPim": {
+    "licence": "Open source",
+    "url": "https://www.bitpim.org/",
+    "use": "Reads old CDMA phones"
+  },
+  "bits_parser": {
+    "licence": "Open source",
+    "url": "https://github.com/ANSSI-FR/bits_parser",
+    "use": "Parses BITS queue files"
+  },
+  "BitsParser": {
+    "licence": "Open source",
+    "url": "https://github.com/fireeye/BitsParser",
+    "use": "Parses BITS databases, including Windows 10"
+  },
+  "block-parser": {
+    "licence": "Open source",
+    "url": "https://github.com/matthewdunwoody/block-parser",
+    "use": "Rebuilds PowerShell script blocks from event logs"
+  },
+  "bmc-tools": {
+    "licence": "Open source",
+    "url": "https://github.com/ANSSI-FR/bmc-tools",
+    "use": "Extracts tiles from the RDP bitmap cache"
+  },
+  "BrowsingHistoryView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/browsing_history_view.html",
+    "use": "Shows history from several browsers together"
+  },
+  "bulk_extractor": {
+    "licence": "Open source",
+    "url": "https://github.com/simsong/bulk_extractor",
+    "use": "Carves email, URLs, card numbers and more from any data"
+  },
+  "Cain and Abel": {
+    "licence": "Free, discontinued",
+    "url": "",
+    "use": "Period password recovery tool for older Windows"
+  },
+  "capa": {
+    "licence": "Open source",
+    "url": "https://github.com/mandiant/capa",
+    "use": "Identifies what an executable can do"
+  },
+  "ccl_chromium_reader": {
+    "licence": "Open source",
+    "url": "https://github.com/cclgroupltd/ccl_chromium_reader",
+    "use": "Reads Chromium LevelDB, IndexedDB and caches"
+  },
+  "ccl_segb": {
+    "licence": "Open source",
+    "url": "https://github.com/cclgroupltd/ccl-segb",
+    "use": "Reads SEGB files used by Apple Biome"
+  },
+  "Cellebrite Physical Analyzer": {
+    "licence": "Commercial",
+    "url": "https://cellebrite.com/",
+    "use": "Analyses phone extractions"
+  },
+  "Cellebrite UFED": {
+    "licence": "Commercial",
+    "url": "https://cellebrite.com/",
+    "use": "Extracts data from phones"
+  },
+  "chainbreaker": {
+    "licence": "Open source",
+    "url": "https://github.com/n0fate/chainbreaker",
+    "use": "Extracts macOS keychain content"
+  },
+  "Chainsaw": {
+    "licence": "Open source",
+    "url": "https://github.com/WithSecureLabs/chainsaw",
+    "use": "Searches event logs with Sigma rules"
+  },
+  "chkrootkit": {
+    "licence": "Open source",
+    "url": "https://www.chkrootkit.org/",
+    "use": "Checks Unix systems for known rootkits"
+  },
+  "ChromeCacheView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/chrome_cache_view.html",
+    "use": "Shows the Chrome cache"
+  },
+  "ClamAV": {
+    "licence": "Open source",
+    "url": "https://www.clamav.net/",
+    "use": "Antivirus scanner"
+  },
+  "CLEAPP": {
+    "licence": "Open source",
+    "url": "https://github.com/markmckinnon/cLeapp",
+    "use": "Parses ChromeOS data into a report"
+  },
+  "container-explorer": {
+    "licence": "Open source",
+    "url": "https://github.com/google/container-explorer",
+    "use": "Explores containerd and Docker data offline"
+  },
+  "CoreAnalyticsParser": {
+    "licence": "Open source",
+    "url": "",
+    "use": "Parses macOS Core Analytics files"
+  },
+  "cpmtools": {
+    "licence": "Open source",
+    "url": "http://www.moria.de/~michael/cpmtools/",
+    "use": "Reads CP/M disks"
+  },
+  "CredentialsFileView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/credentials_file_view.html",
+    "use": "Decrypts Windows Credentials files"
+  },
+  "CyLR": {
+    "licence": "Open source",
+    "url": "https://github.com/orlikoski/CyLR",
+    "use": "Collects artifacts from live systems"
+  },
+  "DB Browser for SQLite": {
+    "licence": "Open source",
+    "url": "https://sqlitebrowser.org/",
+    "use": "Views and queries SQLite databases"
+  },
+  "dc3dd": {
+    "licence": "Open source",
+    "url": "https://sourceforge.net/projects/dc3dd/",
+    "use": "Disk copy with hashing and logging"
+  },
+  "ddrescue": {
+    "licence": "Open source",
+    "url": "https://www.gnu.org/software/ddrescue/",
+    "use": "Copies failing disks"
+  },
+  "deark": {
+    "licence": "Open source",
+    "url": "https://entropymine.com/deark/",
+    "use": "Extracts data from many old file formats"
+  },
+  "dislocker": {
+    "licence": "Open source",
+    "url": "https://github.com/Aorimn/dislocker",
+    "use": "Opens BitLocker volumes on Linux and macOS"
+  },
+  "Dissect": {
+    "licence": "Open source",
+    "url": "https://github.com/fox-it/dissect",
+    "use": "Framework to query artifacts directly from any disk image"
+  },
+  "docker-explorer": {
+    "licence": "Open source",
+    "url": "https://github.com/google/docker-explorer",
+    "use": "Explores Docker data offline"
+  },
+  "DOSBox-X": {
+    "licence": "Open source",
+    "url": "https://dosbox-x.com/",
+    "use": "Emulates DOS and Windows 9x"
+  },
+  "ds_store": {
+    "licence": "Open source",
+    "url": "https://pypi.org/project/ds-store/",
+    "use": "Python library for .DS_Store files"
+  },
+  "DSInternals": {
+    "licence": "Open source",
+    "url": "https://github.com/MichaelGrafnetter/DSInternals",
+    "use": "PowerShell tools for Active Directory databases"
+  },
+  "DSStoreParser": {
+    "licence": "Open source",
+    "url": "https://github.com/nicoleibrahim/DSStoreParser",
+    "use": "Parses .DS_Store files"
+  },
+  "DumpBTM": {
+    "licence": "Open source",
+    "url": "https://github.com/objective-see/DumpBTM",
+    "use": "Parses the macOS background item database"
+  },
+  "dvdisaster": {
+    "licence": "Open source",
+    "url": "",
+    "use": "Reads damaged optical discs"
+  },
+  "Elcomsoft Blackberry Backup Explorer": {
+    "licence": "Commercial",
+    "url": "https://www.elcomsoft.com/",
+    "use": "Opens BlackBerry backups"
+  },
+  "Elcomsoft Forensic Disk Decryptor": {
+    "licence": "Commercial",
+    "url": "https://www.elcomsoft.com/efdd.html",
+    "use": "Opens encrypted volumes with keys from memory"
+  },
+  "Elcomsoft iOS Forensic Toolkit": {
+    "licence": "Commercial",
+    "url": "https://www.elcomsoft.com/eift.html",
+    "use": "Extracts iPhone and iPad data"
+  },
+  "Elcomsoft Password Digger": {
+    "licence": "Commercial",
+    "url": "https://www.elcomsoft.com/",
+    "use": "Decrypts macOS keychains"
+  },
+  "Elcomsoft Phone Breaker": {
+    "licence": "Commercial",
+    "url": "https://www.elcomsoft.com/eppb.html",
+    "use": "Decrypts phone backups and cloud data"
+  },
+  "EnCase": {
+    "licence": "Commercial",
+    "url": "https://www.opentext.com/",
+    "use": "Commercial forensic suite"
+  },
+  "ESEDatabaseView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/ese_database_view.html",
+    "use": "Views ESE databases"
+  },
+  "ETWAnalyzer": {
+    "licence": "Open source",
+    "url": "https://github.com/Siemens-Healthineers/ETWAnalyzer",
+    "use": "Queries ETL trace files"
+  },
+  "Event Log Explorer": {
+    "licence": "Commercial, free for personal use",
+    "url": "https://eventlogxp.com/",
+    "use": "Views and filters event logs"
+  },
+  "EvtxECmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Converts event logs to CSV, JSON or XML"
+  },
+  "EVTXtract": {
+    "licence": "Open source",
+    "url": "https://github.com/williballenthin/EVTXtract",
+    "use": "Recovers event records from raw data"
+  },
+  "ewfacquire": {
+    "licence": "Open source",
+    "url": "https://github.com/libyal/libewf",
+    "use": "Creates E01 images"
+  },
+  "ewfmount": {
+    "licence": "Open source",
+    "url": "https://github.com/libyal/libewf",
+    "use": "Mounts E01 images on Linux and macOS"
+  },
+  "ExifTool": {
+    "licence": "Open source",
+    "url": "https://exiftool.org/",
+    "use": "Reads metadata from almost any file"
+  },
+  "ext4magic": {
+    "licence": "Open source",
+    "url": "https://sourceforge.net/projects/ext4magic/",
+    "use": "Recovers deleted files from ext3 and ext4"
+  },
+  "extundelete": {
+    "licence": "Open source",
+    "url": "https://extundelete.sourceforge.net/",
+    "use": "Recovers deleted files from ext3 and ext4"
+  },
+  "Faraday bag": {
+    "licence": "Hardware",
+    "url": "",
+    "use": "Blocks radio signals to a device"
+  },
+  "FFmpeg": {
+    "licence": "Open source",
+    "url": "https://ffmpeg.org/",
+    "use": "Converts audio and video"
+  },
+  "firefox_decrypt": {
+    "licence": "Open source",
+    "url": "https://github.com/unode/firefox_decrypt",
+    "use": "Extracts saved Firefox logins"
+  },
+  "flashrom": {
+    "licence": "Open source",
+    "url": "https://flashrom.org/",
+    "use": "Reads flash chips"
+  },
+  "FLOSS": {
+    "licence": "Open source",
+    "url": "https://github.com/mandiant/flare-floss",
+    "use": "Recovers hidden strings from malware"
+  },
+  "FluxEngine": {
+    "licence": "Open source",
+    "url": "https://cowlark.com/fluxengine/",
+    "use": "Flux-level floppy imaging"
+  },
+  "Foremost": {
+    "licence": "Open source",
+    "url": "https://foremost.sourceforge.net/",
+    "use": "Carves files by type"
+  },
+  "FS-UAE": {
+    "licence": "Open source",
+    "url": "https://fs-uae.net/",
+    "use": "Emulates the Amiga"
+  },
+  "FSEventsParser": {
+    "licence": "Open source",
+    "url": "https://github.com/dlcowen/FSEventsParser",
+    "use": "Parses macOS FSEvents"
+  },
+  "FTK Imager": {
+    "licence": "Free",
+    "url": "https://www.exterro.com/digital-forensics-software/ftk-imager",
+    "use": "Images disks and previews evidence"
+  },
+  "Gammu": {
+    "licence": "Open source",
+    "url": "https://wammu.eu/gammu/",
+    "use": "Reads feature phones"
+  },
+  "GoAccess": {
+    "licence": "Open source",
+    "url": "https://goaccess.io/",
+    "use": "Analyses web server logs"
+  },
+  "Greaseweazle": {
+    "licence": "Open source",
+    "url": "https://github.com/keirf/greaseweazle",
+    "use": "Flux-level floppy imaging"
+  },
+  "Guymager": {
+    "licence": "Open source",
+    "url": "https://guymager.sourceforge.io/",
+    "use": "Graphical disk imaging on Linux"
+  },
+  "Hashcat": {
+    "licence": "Open source",
+    "url": "https://hashcat.net/hashcat/",
+    "use": "Recovers passwords from hashes"
+  },
+  "Hashdeep": {
+    "licence": "Open source",
+    "url": "https://github.com/jessek/hashdeep",
+    "use": "Hashes folder trees"
+  },
+  "Hatari": {
+    "licence": "Open source",
+    "url": "https://hatari.tuxfamily.org/",
+    "use": "Emulates the Atari ST"
+  },
+  "Hayabusa": {
+    "licence": "Open source",
+    "url": "https://github.com/Yamato-Security/hayabusa",
+    "use": "Builds event log timelines with Sigma rules"
+  },
+  "HFSExplorer": {
+    "licence": "Open source",
+    "url": "https://github.com/unsound/hfsexplorer",
+    "use": "Reads HFS and HFS+ volumes"
+  },
+  "hfsutils": {
+    "licence": "Open source",
+    "url": "https://www.mars.org/home/rob/proj/hfs/",
+    "use": "Command-line access to HFS volumes"
+  },
+  "Hibernation Recon": {
+    "licence": "Commercial, free mode",
+    "url": "https://arsenalrecon.com/products/hibernation-recon",
+    "use": "Decompresses Windows hibernation files"
+  },
+  "Hindsight": {
+    "licence": "Open source",
+    "url": "https://github.com/RyanDFIR/hindsight",
+    "use": "Parses Chromium and Firefox profiles"
+  },
+  "HxC Floppy Emulator software": {
+    "licence": "Open source",
+    "url": "https://hxc2001.com/",
+    "use": "Converts floppy image formats"
+  },
+  "iLEAPP": {
+    "licence": "Open source",
+    "url": "https://github.com/abrignoni/iLEAPP",
+    "use": "Parses iOS logs, databases and app data into a report"
+  },
+  "imessage-exporter": {
+    "licence": "Open source",
+    "url": "https://github.com/ReagentX/imessage-exporter",
+    "use": "Exports iMessage conversations"
+  },
+  "Impacket": {
+    "licence": "Open source",
+    "url": "https://github.com/fortra/impacket",
+    "use": "Includes secretsdump for offline hives and NTDS"
+  },
+  "INDXRipper": {
+    "licence": "Open source",
+    "url": "https://github.com/harelsegev/INDXRipper",
+    "use": "Carves NTFS directory indexes"
+  },
+  "iShutdown": {
+    "licence": "Open source",
+    "url": "https://github.com/KasperskyLab/iShutdown",
+    "use": "Parses the iOS shutdown log"
+  },
+  "itsutils": {
+    "licence": "Free",
+    "url": "",
+    "use": "Command-line access to Windows Mobile devices"
+  },
+  "jadx": {
+    "licence": "Open source",
+    "url": "https://github.com/skylot/jadx",
+    "use": "Decompiles Android apps"
+  },
+  "jefferson": {
+    "licence": "Open source",
+    "url": "https://github.com/onekey-sec/jefferson",
+    "use": "Extracts JFFS2 file systems"
+  },
+  "JLECmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses jump lists"
+  },
+  "John the Ripper": {
+    "licence": "Open source",
+    "url": "https://www.openwall.com/john/",
+    "use": "Recovers passwords from hashes"
+  },
+  "JumpListExplorer": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Views jump lists"
+  },
+  "KAPE": {
+    "licence": "Free for limited use, commercial licence",
+    "url": "https://www.kroll.com/kape",
+    "use": "Collects and processes Windows artifacts"
+  },
+  "Kernel OST Viewer": {
+    "licence": "Free",
+    "url": "https://www.nucleustechnologies.com/",
+    "use": "Opens OST files without Outlook"
+  },
+  "KnockKnock": {
+    "licence": "Open source",
+    "url": "https://objective-see.org/products/knockknock.html",
+    "use": "Lists persistent software on macOS"
+  },
+  "KryoFlux": {
+    "licence": "Commercial",
+    "url": "https://kryoflux.com/",
+    "use": "Flux-level floppy imaging"
+  },
+  "KStrike": {
+    "licence": "Open source",
+    "url": "https://github.com/brimorlabs/KStrike",
+    "use": "Parses User Access Logging databases"
+  },
+  "LECmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses LNK files"
+  },
+  "libbde": {
+    "licence": "Open source",
+    "url": "https://github.com/libyal/libbde",
+    "use": "Reads BitLocker volumes"
+  },
+  "libcreg": {
+    "licence": "Open source",
+    "url": "https://github.com/libyal/libcreg",
+    "use": "Reads Windows 9x registry files"
+  },
+  "libesedb": {
+    "licence": "Open source",
+    "url": "https://github.com/libyal/libesedb",
+    "use": "Exports ESE databases"
+  },
+  "libfsapfs": {
+    "licence": "Open source",
+    "url": "https://github.com/libyal/libfsapfs",
+    "use": "Reads APFS volumes"
+  },
+  "libfshfs": {
+    "licence": "Open source",
+    "url": "https://github.com/libyal/libfshfs",
+    "use": "Reads HFS, HFS+ and HFSX volumes"
+  },
+  "libimobiledevice": {
+    "licence": "Open source",
+    "url": "https://libimobiledevice.org/",
+    "use": "Talks to iOS devices from any computer"
+  },
+  "libmsiecf": {
+    "licence": "Open source",
+    "url": "https://github.com/libyal/libmsiecf",
+    "use": "Reads index.dat files"
+  },
+  "libpff": {
+    "licence": "Open source",
+    "url": "https://github.com/libyal/libpff",
+    "use": "Exports PST and OST files"
+  },
+  "libvshadow": {
+    "licence": "Open source",
+    "url": "https://github.com/libyal/libvshadow",
+    "use": "Reads Volume Shadow Copies"
+  },
+  "LiME": {
+    "licence": "Open source",
+    "url": "https://github.com/504ensicsLabs/LiME",
+    "use": "Kernel module that captures Linux memory"
+  },
+  "LNK Parser": {
+    "licence": "Free",
+    "url": "https://4discovery.com/our-tools/",
+    "use": "Parses LNK files"
+  },
+  "lnav": {
+    "licence": "Open source",
+    "url": "https://lnav.org/",
+    "use": "Views and queries log files"
+  },
+  "Log Parser": {
+    "licence": "Free",
+    "url": "https://www.microsoft.com/download/details.aspx?id=24659",
+    "use": "SQL queries over logs"
+  },
+  "LogFileParser": {
+    "licence": "Open source",
+    "url": "https://github.com/jschicht/LogFileParser",
+    "use": "Parses the NTFS $LogFile"
+  },
+  "LogonTracer": {
+    "licence": "Open source",
+    "url": "https://github.com/JPCERTCC/LogonTracer",
+    "use": "Graphs Windows logons"
+  },
+  "Loki": {
+    "licence": "Open source",
+    "url": "https://github.com/Neo23x0/Loki",
+    "use": "Scans for indicators of compromise"
+  },
+  "mac_apt": {
+    "licence": "Open source",
+    "url": "https://github.com/ydkhatri/mac_apt",
+    "use": "Parses macOS and iOS artifacts from images"
+  },
+  "macMRU": {
+    "licence": "Open source",
+    "url": "https://github.com/mac4n6/macMRU-Parser",
+    "use": "Parses macOS recent item lists"
+  },
+  "macos-UnifiedLogs": {
+    "licence": "Open source",
+    "url": "https://github.com/mandiant/macos-UnifiedLogs",
+    "use": "Parses Apple unified logs on any platform"
+  },
+  "MagicBerry": {
+    "licence": "Free",
+    "url": "",
+    "use": "Opens BlackBerry IPD files"
+  },
+  "Magnet ACQUIRE": {
+    "licence": "Free",
+    "url": "https://www.magnetforensics.com/resources/magnet-acquire/",
+    "use": "Images disks and mobile devices"
+  },
+  "Magnet AXIOM": {
+    "licence": "Commercial",
+    "url": "https://www.magnetforensics.com/products/magnet-axiom/",
+    "use": "Commercial suite for computers, phones and cloud"
+  },
+  "Magnet DumpIt": {
+    "licence": "Free",
+    "url": "https://www.magnetforensics.com/resources/magnet-dumpit-for-windows/",
+    "use": "Captures memory to a crash dump"
+  },
+  "Magnet GrayKey": {
+    "licence": "Commercial",
+    "url": "https://www.magnetforensics.com/products/magnet-graykey/",
+    "use": "Access and extraction for iOS and Android"
+  },
+  "Magnet RAM Capture": {
+    "licence": "Free",
+    "url": "https://www.magnetforensics.com/resources/magnet-ram-capture/",
+    "use": "Captures Windows memory"
+  },
+  "MemProcFS": {
+    "licence": "Open source",
+    "url": "https://github.com/ufrisk/MemProcFS",
+    "use": "Presents a memory image as files"
+  },
+  "MFM Reader/Emulator": {
+    "licence": "Hardware",
+    "url": "https://www.pdp8online.com/mfm/",
+    "use": "Reads MFM and RLL hard disks"
+  },
+  "MFTECmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses $MFT, $J, $Boot and $SDS"
+  },
+  "Mimikatz": {
+    "licence": "Open source",
+    "url": "https://github.com/gentilkiwi/mimikatz",
+    "use": "Extracts Windows credentials. Often flagged as malware"
+  },
+  "Mini vMac": {
+    "licence": "Open source",
+    "url": "https://www.gryphel.com/c/minivmac/",
+    "use": "Emulates early Macs"
+  },
+  "ms_teams_parser": {
+    "licence": "Open source",
+    "url": "https://github.com/lxndrblz/forensicsim",
+    "use": "Parses Microsoft Teams databases"
+  },
+  "MSAB XRY": {
+    "licence": "Commercial",
+    "url": "https://www.msab.com/",
+    "use": "Extracts data from phones"
+  },
+  "mtools": {
+    "licence": "Open source",
+    "url": "https://www.gnu.org/software/mtools/",
+    "use": "Reads FAT images without mounting"
+  },
+  "MUICacheView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/muicache_view.html",
+    "use": "Shows MUICache entries"
+  },
+  "MVT": {
+    "licence": "Open source",
+    "url": "https://docs.mvt.re/",
+    "use": "Checks phones for traces of spyware"
+  },
+  "MZCacheView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/mozilla_cache_viewer.html",
+    "use": "Shows the Firefox cache"
+  },
+  "NbuExplorer": {
+    "licence": "Open source",
+    "url": "https://sourceforge.net/projects/nbuexplorer/",
+    "use": "Opens Nokia backup files"
+  },
+  "NetworkMiner": {
+    "licence": "Free and commercial",
+    "url": "https://www.netresec.com/?page=NetworkMiner",
+    "use": "Extracts files and hosts from captures"
+  },
+  "NetworkUsageView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/network_usage_view.html",
+    "use": "Shows SRUM network data"
+  },
+  "NTFS Log Tracker": {
+    "licence": "Free",
+    "url": "https://sites.google.com/site/forensicnote/ntfs-log-tracker",
+    "use": "Parses $LogFile and $UsnJrnl"
+  },
+  "oletools": {
+    "licence": "Open source",
+    "url": "https://github.com/decalage2/oletools",
+    "use": "Analyses Office files and macros"
+  },
+  "OneDriveExplorer": {
+    "licence": "Open source",
+    "url": "https://github.com/Beercow/OneDriveExplorer",
+    "use": "Rebuilds the OneDrive folder tree"
+  },
+  "OpenSaveFilesView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/open_save_files_view.html",
+    "use": "Shows Open and Save dialog history"
+  },
+  "osxphotos": {
+    "licence": "Open source",
+    "url": "https://github.com/RhetTbull/osxphotos",
+    "use": "Exports Apple Photos libraries"
+  },
+  "Oxygen Forensic Detective": {
+    "licence": "Commercial",
+    "url": "https://www.oxygenforensics.com/",
+    "use": "Extracts and analyses phones and cloud data"
+  },
+  "Palm OS Emulator": {
+    "licence": "Free",
+    "url": "",
+    "use": "Runs Palm software from a ROM image"
+  },
+  "Passware Kit": {
+    "licence": "Commercial",
+    "url": "https://www.passware.com/",
+    "use": "Recovers passwords and decrypts disks"
+  },
+  "pdd": {
+    "licence": "Free",
+    "url": "",
+    "use": "Images Palm OS device memory"
+  },
+  "PECmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses prefetch files"
+  },
+  "PhotoRec": {
+    "licence": "Open source",
+    "url": "https://www.cgsecurity.org/wiki/PhotoRec",
+    "use": "Carves files by type"
+  },
+  "pilot-link": {
+    "licence": "Open source",
+    "url": "",
+    "use": "Copies databases from Palm devices"
+  },
+  "Plaso": {
+    "licence": "Open source",
+    "url": "https://github.com/log2timeline/plaso",
+    "use": "Builds a timeline from hundreds of artifact types"
+  },
+  "Previous (emulator)": {
+    "licence": "Open source",
+    "url": "https://previous.alternative-system.com/",
+    "use": "Emulates NeXT computers"
+  },
+  "ProcDump": {
+    "licence": "Free",
+    "url": "https://learn.microsoft.com/sysinternals/downloads/procdump",
+    "use": "Dumps process memory"
+  },
+  "pymobiledevice3": {
+    "licence": "Open source",
+    "url": "https://github.com/doronz88/pymobiledevice3",
+    "use": "Python tools for iOS devices"
+  },
+  "pySim": {
+    "licence": "Open source",
+    "url": "https://osmocom.org/projects/pysim/wiki",
+    "use": "Reads SIM and USIM cards"
+  },
+  "python-cim": {
+    "licence": "Open source",
+    "url": "https://github.com/mandiant/flare-wmi",
+    "use": "Parses the WMI repository"
+  },
+  "PyWMIPersistenceFinder": {
+    "licence": "Open source",
+    "url": "https://github.com/davidpany/WMI_Forensics",
+    "use": "Finds WMI persistence offline"
+  },
+  "QEMU": {
+    "licence": "Open source",
+    "url": "https://www.qemu.org/",
+    "use": "Emulates many computers and mounts disk images"
+  },
+  "RawCopy": {
+    "licence": "Open source",
+    "url": "https://github.com/jschicht/RawCopy",
+    "use": "Copies locked files and $MFT"
+  },
+  "RBCmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses Recycle Bin files"
+  },
+  "RdpCacheStitcher": {
+    "licence": "Open source",
+    "url": "https://github.com/BSI-Bund/RdpCacheStitcher",
+    "use": "Helps rebuild screens from RDP cache tiles"
+  },
+  "readpst": {
+    "licence": "Open source",
+    "url": "https://www.five-ten-sg.com/libpst/",
+    "use": "Converts PST files"
+  },
+  "RecentFileCacheParser": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses RecentFileCache.bcf"
+  },
+  "RECmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Searches and exports registry hives in bulk"
+  },
+  "Registry Explorer": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Views registry hives, including deleted keys"
+  },
+  "regipy": {
+    "licence": "Open source",
+    "url": "https://github.com/mkorman90/regipy",
+    "use": "Python registry hive parser"
+  },
+  "RegRipper": {
+    "licence": "Open source",
+    "url": "https://github.com/keydet89/RegRipper3.0",
+    "use": "Extracts registry artifacts with plugins"
+  },
+  "resource_dasm": {
+    "licence": "Open source",
+    "url": "https://github.com/fuzziqersoftware/resource_dasm",
+    "use": "Extracts classic Mac resources"
+  },
+  "Rifiuti2": {
+    "licence": "Open source",
+    "url": "https://github.com/abelcheung/rifiuti2",
+    "use": "Parses Recycle Bin files from any version"
+  },
+  "rkhunter": {
+    "licence": "Open source",
+    "url": "https://rkhunter.sourceforge.net/",
+    "use": "Checks Unix systems for known rootkits"
+  },
+  "RLEAPP": {
+    "licence": "Open source",
+    "url": "https://github.com/abrignoni/RLEAPP",
+    "use": "Parses data returned by service providers"
+  },
+  "Salvage and Filer": {
+    "licence": "Vendor tool",
+    "url": "",
+    "use": "NetWare utilities that list and recover deleted files"
+  },
+  "SBECmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses ShellBags"
+  },
+  "Scalpel": {
+    "licence": "Open source",
+    "url": "https://github.com/sleuthkit/scalpel",
+    "use": "Carves files by type"
+  },
+  "sdb": {
+    "licence": "Free",
+    "url": "https://docs.tizen.org/",
+    "use": "Talks to Tizen devices"
+  },
+  "ShadowExplorer": {
+    "licence": "Free",
+    "url": "https://www.shadowexplorer.com/",
+    "use": "Browses Volume Shadow Copies"
+  },
+  "SheepShaver": {
+    "licence": "Open source",
+    "url": "https://sheepshaver.cebix.net/",
+    "use": "Emulates PowerPC Macs"
+  },
+  "ShellBags Explorer": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Views ShellBags"
+  },
+  "SIDR": {
+    "licence": "Open source",
+    "url": "https://github.com/strozfriedberg/sidr",
+    "use": "Parses the Windows Search index"
+  },
+  "SkypeLogView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/skype_log_view.html",
+    "use": "Shows classic Skype logs"
+  },
+  "SPLViewer": {
+    "licence": "Free",
+    "url": "",
+    "use": "Shows Windows print spool files"
+  },
+  "spotlight_parser": {
+    "licence": "Open source",
+    "url": "https://github.com/ydkhatri/spotlight_parser",
+    "use": "Parses macOS Spotlight databases"
+  },
+  "SQLECmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses SQLite databases with ready-made maps"
+  },
+  "SRUM-DUMP": {
+    "licence": "Open source",
+    "url": "https://github.com/MarkBaggett/srum-dump",
+    "use": "Converts SRUM to a spreadsheet"
+  },
+  "SrumECmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses SRUM"
+  },
+  "Streams": {
+    "licence": "Free",
+    "url": "https://learn.microsoft.com/sysinternals/downloads/streams",
+    "use": "Lists alternate data streams"
+  },
+  "SumECmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses User Access Logging databases"
+  },
+  "Suricata": {
+    "licence": "Open source",
+    "url": "https://suricata.io/",
+    "use": "Network detection and logging"
+  },
+  "Sysmon": {
+    "licence": "Free",
+    "url": "https://learn.microsoft.com/sysinternals/downloads/sysmon",
+    "use": "Adds detailed Windows event logging"
+  },
+  "tapeimgr": {
+    "licence": "Open source",
+    "url": "https://github.com/KBNLresearch/tapeimgr",
+    "use": "Images data tapes"
+  },
+  "TCPView": {
+    "licence": "Free",
+    "url": "https://learn.microsoft.com/sysinternals/downloads/tcpview",
+    "use": "Shows live connections"
+  },
+  "TestDisk": {
+    "licence": "Open source",
+    "url": "https://www.cgsecurity.org/wiki/TestDisk",
+    "use": "Recovers partitions and files"
+  },
+  "The Sleuth Kit": {
+    "licence": "Open source",
+    "url": "https://www.sleuthkit.org/sleuthkit/",
+    "use": "Command-line file system analysis (fls, icat, mmls)"
+  },
+  "The Unarchiver (unar)": {
+    "licence": "Open source",
+    "url": "https://theunarchiver.com/command-line",
+    "use": "Unpacks old Mac and other archives"
+  },
+  "Thumbcache Viewer": {
+    "licence": "Open source",
+    "url": "https://thumbcacheviewer.github.io/",
+    "use": "Shows Windows thumbnail caches"
+  },
+  "Thumbs Viewer": {
+    "licence": "Open source",
+    "url": "https://thumbsviewer.github.io/",
+    "use": "Shows Thumbs.db files"
+  },
+  "TotalRecall": {
+    "licence": "Open source",
+    "url": "https://github.com/xaitax/TotalRecall",
+    "use": "Research tool for Windows Recall data"
+  },
+  "TurnedOnTimesView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/computer_turned_on_times.html",
+    "use": "Shows start and shutdown times"
+  },
+  "UAC": {
+    "licence": "Open source",
+    "url": "https://github.com/tclahr/uac",
+    "use": "Collects artifacts from Unix-like systems and ESXi"
+  },
+  "UFADE": {
+    "licence": "Open source",
+    "url": "https://github.com/prosch88/UFADE",
+    "use": "Extracts data from Apple devices"
+  },
+  "UFS Explorer": {
+    "licence": "Commercial",
+    "url": "https://www.ufsexplorer.com/",
+    "use": "Recovers data from many file systems"
+  },
+  "unADF": {
+    "licence": "Open source",
+    "url": "",
+    "use": "Unpacks Amiga disk images"
+  },
+  "undbx": {
+    "licence": "Open source",
+    "url": "https://github.com/ZungBang/undbx",
+    "use": "Extracts Outlook Express mail"
+  },
+  "USB Detective": {
+    "licence": "Commercial, free edition",
+    "url": "https://usbdetective.com/",
+    "use": "Correlates Windows USB artifacts"
+  },
+  "USBDeview": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/usb_devices_view.html",
+    "use": "Lists USB devices"
+  },
+  "usbrip": {
+    "licence": "Open source",
+    "url": "https://github.com/snovvcrash/usbrip",
+    "use": "Lists USB history on Linux"
+  },
+  "UserAssistView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/userassist_view.html",
+    "use": "Shows UserAssist entries"
+  },
+  "usn.py": {
+    "licence": "Open source",
+    "url": "https://github.com/PoorBillionaire/USN-Journal-Parser",
+    "use": "Parses the NTFS change journal"
+  },
+  "Velociraptor": {
+    "licence": "Open source",
+    "url": "https://docs.velociraptor.app/",
+    "use": "Remote collection and hunting across many machines"
+  },
+  "VICE": {
+    "licence": "Open source",
+    "url": "https://vice-emu.sourceforge.io/",
+    "use": "Emulates Commodore computers"
+  },
+  "VirtualBox": {
+    "licence": "Open source",
+    "url": "https://www.virtualbox.org/",
+    "use": "Runs copies of evidence systems"
+  },
+  "vmfs6-tools": {
+    "licence": "Open source",
+    "url": "",
+    "use": "Mounts VMFS datastores on Linux"
+  },
+  "Volatility 3": {
+    "licence": "Open source",
+    "url": "https://github.com/volatilityfoundation/volatility3",
+    "use": "Memory analysis for Windows, Linux and macOS"
+  },
+  "VSCMount": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Mounts Volume Shadow Copies"
+  },
+  "wa-crypt-tools": {
+    "licence": "Open source",
+    "url": "https://github.com/ElDavoo/wa-crypt-tools",
+    "use": "Decrypts WhatsApp backups"
+  },
+  "WhatsApp Chat Exporter": {
+    "licence": "Open source",
+    "url": "https://github.com/KnugiHK/WhatsApp-Chat-Exporter",
+    "use": "Exports WhatsApp conversations"
+  },
+  "WifiHistoryView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/wifi_history_view.html",
+    "use": "Shows Wi-Fi connection history"
+  },
+  "WinDbg": {
+    "licence": "Free",
+    "url": "https://learn.microsoft.com/windows-hardware/drivers/debugger/",
+    "use": "Debugger for crash dumps"
+  },
+  "Windows Notepad Parser": {
+    "licence": "Open source",
+    "url": "https://github.com/ogmini/Notepad-State-Library",
+    "use": "Parses Windows 11 Notepad tab files"
+  },
+  "Windows Phone Internals": {
+    "licence": "Open source",
+    "url": "https://github.com/ReneLergner/WPinternals",
+    "use": "Gives access to Lumia phone storage"
+  },
+  "WinPmem": {
+    "licence": "Open source",
+    "url": "https://github.com/Velocidex/WinPmem",
+    "use": "Captures Windows memory"
+  },
+  "WinPrefetchView": {
+    "licence": "Free",
+    "url": "https://www.nirsoft.net/utils/win_prefetch_view.html",
+    "use": "Shows prefetch files"
+  },
+  "WinSearchDBAnalyzer": {
+    "licence": "Open source",
+    "url": "https://github.com/moaistory/WinSearchDBAnalyzer",
+    "use": "Parses and recovers Windows Search records"
+  },
+  "WinUAE": {
+    "licence": "Open source",
+    "url": "https://www.winuae.net/",
+    "use": "Emulates the Amiga"
+  },
+  "Wireshark": {
+    "licence": "Open source",
+    "url": "https://www.wireshark.org/",
+    "use": "Analyses network captures"
+  },
+  "WxTCmd": {
+    "licence": "Free",
+    "url": "https://ericzimmerman.github.io/",
+    "use": "Parses Windows Timeline"
+  },
+  "X-Ways Forensics": {
+    "licence": "Commercial",
+    "url": "https://www.x-ways.net/forensics/",
+    "use": "Commercial forensic suite"
+  },
+  "YARA": {
+    "licence": "Open source",
+    "url": "https://virustotal.github.io/yara/",
+    "use": "Matches files and memory against rules"
+  },
+  "Zeek": {
+    "licence": "Open source",
+    "url": "https://zeek.org/",
+    "use": "Turns network traffic into logs"
+  },
+  "libfsrefs": {
+    "licence": "Open source",
+    "url": "https://github.com/libyal/libfsrefs",
+    "use": "Library and tools for ReFS volumes"
+  },
+  "Microsoft-Extractor-Suite": {
+    "licence": "Open source",
+    "url": "https://github.com/invictus-ir/Microsoft-Extractor-Suite",
+    "use": "Collects Microsoft 365, Entra ID and Azure logs"
+  },
+  "Microsoft-Analyzer-Suite": {
+    "licence": "Open source",
+    "url": "https://github.com/evild3ad/Microsoft-Analyzer-Suite",
+    "use": "Analyses output from Microsoft-Extractor-Suite"
+  },
+  "Azure CLI": {
+    "licence": "Open source",
+    "url": "https://learn.microsoft.com/cli/azure/",
+    "use": "Command-line access to Azure"
+  },
+  "AWS CLI": {
+    "licence": "Open source",
+    "url": "https://aws.amazon.com/cli/",
+    "use": "Command-line access to AWS"
+  },
+  "Google Cloud CLI": {
+    "licence": "Free",
+    "url": "https://cloud.google.com/sdk/gcloud",
+    "use": "Command-line access to Google Cloud"
+  },
+  "jq": {
+    "licence": "Open source",
+    "url": "https://jqlang.org/",
+    "use": "Filters and reshapes JSON"
+  },
+  "CHIPSEC": {
+    "licence": "Open source",
+    "url": "https://github.com/chipsec/chipsec",
+    "use": "Reads and checks PC firmware"
+  },
+  "UEFITool": {
+    "licence": "Open source",
+    "url": "https://github.com/LongSoft/UEFITool",
+    "use": "Views and unpacks UEFI firmware images; includes UEFIExtract"
+  },
+  "tpm2-tools": {
+    "licence": "Open source",
+    "url": "https://github.com/tpm2-software/tpm2-tools",
+    "use": "Reads TPM values and event logs"
+  },
+  "plptools": {
+    "licence": "Open source",
+    "url": "https://plptools.github.io/plptools",
+    "use": "Connects to Psion devices and copies files"
+  },
+  "SIMH": {
+    "licence": "Open source",
+    "url": "https://opensimh.org/",
+    "use": "Emulates PDP, VAX and other early computers"
+  },
+  "GPSBabel": {
+    "licence": "Open source",
+    "url": "https://www.gpsbabel.org/",
+    "use": "Converts GPS tracks between formats"
+  },
+  "Berla iVe": {
+    "licence": "Commercial",
+    "url": "https://berla.co/",
+    "use": "Extracts vehicle infotainment and telematics data"
+  },
+  "Bosch CDR": {
+    "licence": "Commercial",
+    "url": "https://www.boschdiagnostics.com/cdr/",
+    "use": "Reads vehicle crash data recorders"
+  },
+  "FATXplorer": {
+    "licence": "Commercial",
+    "url": "https://fatxplorer.eaton-works.com/",
+    "use": "Mounts Xbox and Xbox 360 disks"
+  },
+  "HDC": {
+    "licence": "Free",
+    "url": "https://gitcode.com/openharmony/docs/blob/master/en/application-dev/dfx/hdc.md",
+    "use": "Command-line access to HarmonyOS devices"
+  },
+  "kobackupdec": {
+    "licence": "Open source",
+    "url": "https://github.com/RealityNet/kobackupdec",
+    "use": "Decrypts Huawei phone backups"
+  },
+  "ADB": {
+    "licence": "Free",
+    "url": "https://developer.android.com/tools/adb",
+    "use": "Command-line access to Android devices"
+  },
+  "Text editor": {
+    "builtIn": true
+  },
+  "PowerShell": {
+    "builtIn": true
+  },
+  "strings": {
+    "builtIn": true
+  },
+  "last": {
+    "builtIn": true
+  },
+  "lastb": {
+    "builtIn": true
+  },
+  "plutil": {
+    "builtIn": true
+  },
+  "log": {
+    "builtIn": true
+  },
+  "grep": {
+    "builtIn": true
+  },
+  "system_profiler": {
+    "builtIn": true
+  },
+  "praudit": {
+    "builtIn": true
+  },
+  "auditreduce": {
+    "builtIn": true
+  },
+  "journalctl": {
+    "builtIn": true
+  },
+  "rpm": {
+    "builtIn": true
+  },
+  "dpkg": {
+    "builtIn": true
+  },
+  "lastcomm": {
+    "builtIn": true
+  },
+  "fwtmp": {
+    "builtIn": true
+  },
+  "find": {
+    "builtIn": true
+  },
+  "Built-in commands": {
+    "builtIn": true
+  },
+  "zfs": {
+    "builtIn": true
+  },
+  "xfs_db": {
+    "builtIn": true
+  },
+  "xattr": {
+    "builtIn": true
+  },
+  "wtmpdb": {
+    "builtIn": true
+  },
+  "lastlog2": {
+    "builtIn": true
+  },
+  "who": {
+    "builtIn": true
+  },
+  "vmc": {
+    "builtIn": true
+  },
+  "vm-support": {
+    "builtIn": true
+  },
+  "versions": {
+    "builtIn": true
+  },
+  "utmpdump": {
+    "builtIn": true
+  },
+  "unsquashfs": {
+    "builtIn": true
+  },
+  "ufw": {
+    "builtIn": true
+  },
+  "tracerpt": {
+    "builtIn": true
+  },
+  "tmutil": {
+    "builtIn": true
+  },
+  "tcpdump": {
+    "builtIn": true
+  },
+  "tar": {
+    "builtIn": true
+  },
+  "systemextensionsctl": {
+    "builtIn": true
+  },
+  "systemctl": {
+    "builtIn": true
+  },
+  "syslog": {
+    "builtIn": true
+  },
+  "swverify": {
+    "builtIn": true
+  },
+  "swlist": {
+    "builtIn": true
+  },
+  "sw_vers": {
+    "builtIn": true
+  },
+  "svcs": {
+    "builtIn": true
+  },
+  "stat": {
+    "builtIn": true
+  },
+  "ssh-keygen": {
+    "builtIn": true
+  },
+  "ss": {
+    "builtIn": true
+  },
+  "spctl": {
+    "builtIn": true
+  },
+  "sfltool": {
+    "builtIn": true
+  },
+  "security": {
+    "builtIn": true
+  },
+  "scutil": {
+    "builtIn": true
+  },
+  "sat_interpret": {
+    "builtIn": true
+  },
+  "sar": {
+    "builtIn": true
+  },
+  "qemu-nbd": {
+    "builtIn": true
+  },
+  "qemu-img": {
+    "builtIn": true
+  },
+  "profiles": {
+    "builtIn": true
+  },
+  "pkgutil": {
+    "builtIn": true
+  },
+  "pkgchk": {
+    "builtIn": true
+  },
+  "pkg": {
+    "builtIn": true
+  },
+  "ntdsutil": {
+    "builtIn": true
+  },
+  "novacom": {
+    "builtIn": true
+  },
+  "nmcli": {
+    "builtIn": true
+  },
+  "nidump": {
+    "builtIn": true
+  },
+  "nft": {
+    "builtIn": true
+  },
+  "networksetup": {
+    "builtIn": true
+  },
+  "netstat": {
+    "builtIn": true
+  },
+  "mdls": {
+    "builtIn": true
+  },
+  "mdfind": {
+    "builtIn": true
+  },
+  "manage-bde": {
+    "builtIn": true
+  },
+  "lsof": {
+    "builtIn": true
+  },
+  "lslpp": {
+    "builtIn": true
+  },
+  "locate": {
+    "builtIn": true
+  },
+  "launchctl": {
+    "builtIn": true
+  },
+  "kubectl": {
+    "builtIn": true
+  },
+  "kmutil": {
+    "builtIn": true
+  },
+  "iptables": {
+    "builtIn": true
+  },
+  "ifconfig": {
+    "builtIn": true
+  },
+  "getcap": {
+    "builtIn": true
+  },
+  "file": {
+    "builtIn": true
+  },
+  "fdesetup": {
+    "builtIn": true
+  },
+  "esxcli": {
+    "builtIn": true
+  },
+  "errpt": {
+    "builtIn": true
+  },
+  "dscl": {
+    "builtIn": true
+  },
+  "doskey": {
+    "builtIn": true
+  },
+  "docker": {
+    "builtIn": true
+  },
+  "diskutil": {
+    "builtIn": true
+  },
+  "debugfs": {
+    "builtIn": true
+  },
+  "ctr": {
+    "builtIn": true
+  },
+  "cryptsetup": {
+    "builtIn": true
+  },
+  "vgchange": {
+    "builtIn": true
+  },
+  "cryptohome": {
+    "builtIn": true
+  },
+  "crictl": {
+    "builtIn": true
+  },
+  "btrfs": {
+    "builtIn": true
+  },
+  "bpftool": {
+    "builtIn": true
+  },
+  "ausearch": {
+    "builtIn": true
+  },
+  "aureport": {
+    "builtIn": true
+  },
+  "auditpr": {
+    "builtIn": true
+  },
+  "atop": {
+    "builtIn": true
+  },
+  "alog": {
+    "builtIn": true
+  },
+  "Event Viewer": {
+    "builtIn": true
+  },
+  "MpCmdRun": {
+    "builtIn": true
+  },
+  "Finder": {
+    "builtIn": true
+  },
+  "Console": {
+    "builtIn": true
+  },
+  "Seahorse": {
+    "builtIn": true
+  },
+  "IFASMFDP": {
+    "builtIn": true
+  },
+  "IRRADU00": {
+    "builtIn": true
+  },
+  "IRRDBU00": {
+    "builtIn": true
+  },
+  "SDSF": {
+    "builtIn": true
+  },
+  "listattr": {
+    "builtIn": true
+  },
+  "sqlcmd": {
+    "builtIn": true
+  },
+  "certutil": {
+    "builtIn": true
+  },
+  "virsh": {
+    "builtIn": true
+  }
+}

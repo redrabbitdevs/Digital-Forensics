@@ -1,0 +1,43 @@
+---
+title: "OS/2, eComStation and ArcaOS"
+system: retro
+category: "IBM and Novell"
+order: 3
+versions: "OS/2 1 to 4.5, eComStation, ArcaOS"
+shows: "Desktop layout, installed programs, start-up programs and extended attributes."
+tools:
+  - "strings"
+  - "X-Ways Forensics"
+  - "QEMU"
+  - "VirtualBox"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `\OS2\OS2.INI and \OS2\OS2SYS.INI`
+- `\CONFIG.SYS and \STARTUP.CMD`
+- `\DESKTOP\` (Workplace Shell folders)
+- `\EA DATA. SF` (extended attributes on FAT)
+- `\OS2\ARCHIVES\` (desktop backups)
+- `\POPUPLOG.OS2` (program crashes)
+- `\OS2\SYSTEM\SWAPPER.DAT`
+
+## Commands
+
+<Command label="Mount HPFS on Linux">
+
+```sh
+mount -t hpfs -o ro /dev/sdb1 /mnt/evidence
+```
+
+</Command>
+
+<Command label="Read settings">
+
+```sh
+strings -a OS2.INI | less
+```
+
+</Command>

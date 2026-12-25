@@ -1,0 +1,26 @@
+---
+title: "Downloads"
+system: android
+category: "Media, files and web"
+order: 26
+versions: "All"
+shows: "Files downloaded, source address and time."
+tools:
+  - "ALEAPP"
+  - "Plaso"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `/data/data/com.android.providers.downloads/databases/downloads.db`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 downloads.db "SELECT datetime(lastmod/1000,'unixepoch'), uri, _data, title FROM downloads;"
+```
+
+</Command>

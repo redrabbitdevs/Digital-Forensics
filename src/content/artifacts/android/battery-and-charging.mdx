@@ -1,0 +1,35 @@
+---
+title: "Battery and charging"
+system: android
+category: "Activity"
+order: 15
+versions: "5 and later"
+shows: "Charging times and battery level, which help show when a device was in use."
+tools:
+  - "ALEAPP"
+  - "Plaso"
+  - "ADB"
+---
+
+## Where it is
+
+- `/data/data/com.google.android.apps.turbo/databases/turbo.db`
+- `/data/system/batterystats.bin`
+
+## Commands
+
+<Command label="Read live">
+
+```sh
+adb shell dumpsys batterystats --history > battery.txt
+```
+
+</Command>
+
+<Command label="Read">
+
+```sh
+sqlite3 turbo.db "SELECT datetime(timestamp_millis/1000,'unixepoch'), battery_level, charge_type FROM battery_event;"
+```
+
+</Command>

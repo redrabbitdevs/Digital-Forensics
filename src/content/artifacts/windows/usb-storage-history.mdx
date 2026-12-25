@@ -1,0 +1,56 @@
+---
+title: "USB storage history"
+system: windows
+category: "USB and external devices"
+order: 63
+versions: "98 to 11"
+shows: "Make, model, serial number, first and last connection times, drive letter and the user who mounted the device."
+tools:
+  - "USB Detective"
+  - "USBDeview"
+  - "RegRipper"
+  - "RECmd"
+  - "Dissect"
+questions:
+  - usb
+---
+
+## Where it is
+
+- `SYSTEM\CurrentControlSet\Enum\USBSTOR`
+- `SYSTEM\CurrentControlSet\Enum\USB`
+- `SYSTEM\CurrentControlSet\Enum\SWD\WPDBUSENUM`
+- `SYSTEM\MountedDevices`
+- `SOFTWARE\Microsoft\Windows Portable Devices\Devices`
+- `SOFTWARE\Microsoft\Windows Search\VolumeInfoCache`
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2`
+
+## Commands
+
+<Command label="List live">
+
+```powershell
+reg query HKLM\SYSTEM\CurrentControlSet\Enum\USBSTOR /s
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+rip.exe -r D:\case\SYSTEM -p usbstor
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f usb image.E01
+```
+
+</Command>
+
+## Caution
+
+Under Properties\\\{83da6326-97a6-4088-9453-a1923f573b29\}, 0064 is first install, 0066 last connected and 0067 last removed (Windows 8 and later).

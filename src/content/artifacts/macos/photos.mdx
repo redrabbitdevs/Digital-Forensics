@@ -1,0 +1,35 @@
+---
+title: "Photos"
+system: macos
+category: "Apple apps"
+order: 46
+versions: "Mac OS X 10.10 to 27"
+shows: "Images, location, faces, albums, import source and deletion state."
+tools:
+  - "osxphotos"
+  - "DB Browser for SQLite"
+  - "ExifTool"
+questions:
+  - location
+---
+
+## Where it is
+
+- `~/Pictures/Photos Library.photoslibrary/database/Photos.sqlite`
+- `~/Pictures/Photos Library.photoslibrary/originals/`
+- `~/Pictures/Photos Library.photoslibrary/database/search/psi.sqlite` (26 and earlier)
+- `~/Pictures/Photos Library.photoslibrary/database/search/leo.sqlite` (27)
+
+## Commands
+
+<Command label="Export metadata">
+
+```sh
+osxphotos query --library "Photos Library.photoslibrary" --json > photos.json
+```
+
+</Command>
+
+## Caution
+
+Album table names change between releases: Z\_34ASSETS in 27.0 and Z\_35ASSETS in 27.3. Update osxphotos before you use it on a macOS 27 library, and check any query you wrote by hand.

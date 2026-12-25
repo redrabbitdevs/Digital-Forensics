@@ -1,0 +1,29 @@
+---
+title: "Mail"
+system: ios
+category: "Communications"
+order: 9
+versions: "All (full file system only)"
+shows: "Email messages and headers."
+tools:
+  - "iLEAPP"
+  - "DB Browser for SQLite"
+  - "Cellebrite Physical Analyzer"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/Mail/Envelope Index`
+- `/private/var/mobile/Library/Mail/Protected Index`
+
+## Commands
+
+<Command label="List tables">
+
+```sh
+sqlite3 "Protected Index" .tables
+```
+
+</Command>

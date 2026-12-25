@@ -1,0 +1,30 @@
+---
+title: "Cell and Wi-Fi location cache"
+system: ios
+category: "Location"
+order: 24
+versions: "All"
+shows: "Cell towers and access points near the device, and apps that used location."
+tools:
+  - "iLEAPP"
+  - "APOLLO"
+  - "MVT"
+questions:
+  - location
+---
+
+## Where it is
+
+- `/private/var/root/Library/Caches/locationd/cache_encryptedB.db`
+- `/private/var/root/Library/Caches/locationd/consolidated.db` (iOS 4)
+- `/private/var/root/Library/Caches/locationd/clients.plist`
+
+## Commands
+
+<Command label="Apps using location">
+
+```sh
+plutil -p clients.plist
+```
+
+</Command>

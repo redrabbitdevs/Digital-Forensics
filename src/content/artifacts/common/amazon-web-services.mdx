@@ -1,0 +1,56 @@
+---
+title: "Amazon Web Services"
+system: common
+category: "Cloud audit logs"
+order: 30
+versions: "All AWS accounts"
+shows: "Calls made to AWS, with identity, access key, source address and time. Flow logs add network connections."
+tools:
+  - "AWS CLI"
+  - "Plaso"
+---
+
+## Where it is
+
+- CloudTrail event history (last 90 days, management events)
+- `s3://<bucket>/AWSLogs/<account>/CloudTrail/<region>/` (if a trail exists)
+- VPC flow logs, S3 access logs and GuardDuty findings
+- EBS snapshots (disk evidence)
+
+## Commands
+
+<Command label="Recent events for a key">
+
+```sh
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=AccessKeyId,AttributeValue=<key-id> --region us-east-1
+```
+
+</Command>
+
+<Command label="Copy trail logs">
+
+```sh
+aws s3 sync s3://<bucket>/AWSLogs/ ./cloudtrail/
+```
+
+</Command>
+
+<Command label="Snapshot a disk">
+
+```sh
+aws ec2 create-snapshot --volume-id <volume-id> --description "case evidence"
+```
+
+</Command>
+
+<Command label="Timeline">
+
+```sh
+log2timeline.py --parsers jsonl/aws_cloudtrail_log --storage-file aws.plaso ./cloudtrail_jsonl/
+```
+
+</Command>
+
+## Caution
+
+Event history covers one region at a time. Reads of S3 objects are missing unless data events were turned on.

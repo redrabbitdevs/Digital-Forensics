@@ -1,0 +1,53 @@
+---
+title: "$UsnJrnl (change journal)"
+system: windows
+category: "File system"
+order: 32
+versions: "2000 to 11 (NTFS, ReFS)"
+shows: "File creations, deletions, renames and writes in order, typically covering days to weeks. Finds files that no longer exist."
+tools:
+  - "MFTECmd"
+  - "usn.py"
+  - "NTFS Log Tracker"
+  - "Dissect"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `C:\$Extend\$UsnJrnl:$J`
+
+## Commands
+
+<Command label="Status live">
+
+```powershell
+fsutil usn queryjournal C:
+```
+
+</Command>
+
+<Command label="Read live">
+
+```powershell
+fsutil usn readjournal C: csv > D:\case\usn.csv
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+MFTECmd.exe -f D:\case\$J -m D:\case\$MFT --csv D:\case\out
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f usnjrnl image.E01
+```
+
+</Command>

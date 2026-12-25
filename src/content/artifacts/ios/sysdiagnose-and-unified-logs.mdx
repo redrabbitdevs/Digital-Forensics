@@ -1,0 +1,60 @@
+---
+title: "Sysdiagnose and unified logs"
+system: ios
+category: "Acquisition"
+order: 3
+versions: "iOS 9 and later (unified logs from iOS 10)"
+shows: "Recent system activity, processes, power, network and Wi-Fi state, without a jailbreak."
+tools:
+  - "pymobiledevice3"
+  - "libimobiledevice"
+  - "MVT"
+  - "macos-UnifiedLogs"
+  - "log"
+questions:
+  - location
+---
+
+## Where it is
+
+- Settings, Privacy and Security, Analytics and Improvements, Analytics Data
+- `/private/var/mobile/Library/Logs/CrashReporter/DiagnosticLogs/sysdiagnose/`
+- `/private/var/db/diagnostics/ and /private/var/db/uuidtext/`
+
+## Commands
+
+<Command label="Pull crash logs and sysdiagnose">
+
+```sh
+idevicecrashreport -k -e /mnt/case/crash
+```
+
+</Command>
+
+<Command label="Collect logs on a Mac">
+
+```sh
+sudo log collect --device --output device.logarchive
+```
+
+</Command>
+
+<Command label="Check for spyware">
+
+```sh
+mvt-ios check-sysdiagnose --output out sysdiagnose.tar.gz
+```
+
+</Command>
+
+<Command label="Parse unified logs">
+
+```sh
+unifiedlog_iterator --mode log-archive --input system_logs.logarchive --output out.csv --format csv
+```
+
+</Command>
+
+## Caution
+
+Start one by holding both volume buttons and the side button briefly. Unified logs age out quickly, so collect early.

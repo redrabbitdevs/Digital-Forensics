@@ -1,0 +1,47 @@
+---
+title: "Kernel and system extensions"
+system: macos
+category: "Persistence"
+order: 28
+versions: "Mac OS X 10.0 to 26"
+shows: "Drivers, security tools and possible rootkits."
+tools:
+  - "kmutil"
+  - "systemextensionsctl"
+  - "KnockKnock"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `/Library/Extensions/`
+- `/System/Library/Extensions/`
+- `/Library/SystemExtensions/db.plist`
+- `/private/var/db/SystemPolicyConfiguration/KextPolicy`
+
+## Commands
+
+<Command label="List live (11 and later)">
+
+```sh
+kmutil showloaded
+```
+
+</Command>
+
+<Command label="List live (10.15 and earlier)">
+
+```sh
+kextstat
+```
+
+</Command>
+
+<Command label="System extensions">
+
+```sh
+systemextensionsctl list
+```
+
+</Command>

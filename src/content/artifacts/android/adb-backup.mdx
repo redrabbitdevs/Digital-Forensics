@@ -1,0 +1,47 @@
+---
+title: "ADB backup"
+system: android
+category: "Acquisition"
+order: 2
+versions: "4.0 and later, of little use from 12"
+shows: "Data for apps that allow backup."
+tools:
+  - "ADB"
+  - "Android Backup Extractor"
+  - "ALEAPP"
+  - "MVT"
+---
+
+## Where it is
+
+- `backup.ab`
+
+## Commands
+
+<Command label="Create">
+
+```sh
+adb backup -all -apk -shared -f backup.ab
+```
+
+</Command>
+
+<Command label="Unpack">
+
+```sh
+java -jar abe.jar unpack backup.ab backup.tar <password>
+```
+
+</Command>
+
+<Command label="Check SMS links">
+
+```sh
+mvt-android check-backup --output out backup.ab
+```
+
+</Command>
+
+## Caution
+
+Apps that target Android 12 or later are left out unless they are debuggable.

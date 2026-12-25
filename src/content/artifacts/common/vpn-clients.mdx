@@ -1,0 +1,42 @@
+---
+title: "VPN clients"
+system: common
+category: "Cloud storage and remote access"
+order: 24
+versions: "OpenVPN and WireGuard on Windows, macOS and Linux"
+shows: "Servers, addresses and keys used for private tunnels, and which connections were set up."
+tools:
+  - "Dissect"
+  - "Text editor"
+  - "Built-in commands"
+---
+
+## Where it is
+
+- `OpenVPN: C:\Program Files\OpenVPN\config\ and C:\Users\*\OpenVPN\config\`
+- `OpenVPN: /etc/openvpn/`
+- `OpenVPN: ~/Library/Application Support/OpenVPN Connect/profiles/`
+- `WireGuard: C:\Program Files\WireGuard\Data\Configurations\*.dpapi`
+- `WireGuard: /etc/wireguard/*.conf`
+
+## Commands
+
+<Command label="Parse from image">
+
+```sh
+target-query -f openvpn.config,wireguard.config image.E01
+```
+
+</Command>
+
+<Command label="Live WireGuard peers">
+
+```sh
+wg show all
+```
+
+</Command>
+
+## Caution
+
+WireGuard keeps almost no logs, but a live system shows the last handshake for each peer. Configuration files hold private keys.

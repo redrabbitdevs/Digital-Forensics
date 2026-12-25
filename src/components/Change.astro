@@ -1,0 +1,10 @@
+---
+/* One line on the Changes page. The label is amber when the change can break an older collection script or tool. */
+import { loadArtifacts, link, shortName } from "../lib/artifacts";
+const { artifact, kind } = Astro.props;
+const kinds: Record<string, boolean> = { Moved: true, "New format": true, "Kept for less time": true, Removed: true, New: false, "Default changed": false, "Good to know": false };
+if (!(kind in kinds)) throw new Error(`Changes page: unknown kind "${kind}"`);
+const target = (await loadArtifacts()).find((a) => a.entry.id === artifact);
+if (!target) throw new Error(`Changes page: no such artifact: ${artifact}`);
+---
+<div class="change"><span class:list={["tag", kinds[kind] && "caution"]}>{kind}</span><div><h3><a href={link(artifact + "/")}>{shortName(target.entry.data.title)}</a></h3><slot /></div></div>

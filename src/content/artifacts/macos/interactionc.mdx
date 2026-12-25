@@ -1,0 +1,28 @@
+---
+title: "interactionC"
+system: macos
+category: "Program execution and user activity"
+order: 9
+versions: "macOS 10.12 to 26"
+shows: "Contacts the user interacted with by message, mail or call, with counts and times."
+tools:
+  - "APOLLO"
+  - "DB Browser for SQLite"
+questions:
+  - ran
+  - messages
+---
+
+## Where it is
+
+- `/private/var/db/CoreDuet/People/interactionC.db`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 interactionC.db "SELECT datetime(ZSTARTDATE+978307200,'unixepoch'), ZBUNDLEID, ZDIRECTION FROM ZINTERACTIONS ORDER BY 1 DESC;"
+```
+
+</Command>

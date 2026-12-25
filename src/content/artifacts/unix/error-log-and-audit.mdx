@@ -1,0 +1,53 @@
+---
+title: "Error log and audit"
+system: unix
+category: "AIX"
+order: 6
+versions: "AIX 4 to 7.3"
+shows: "Hardware and software errors, restarts and audited events."
+tools:
+  - "errpt"
+  - "alog"
+  - "auditpr"
+---
+
+## Where it is
+
+- `/var/adm/ras/errlog`
+- `/var/adm/ras/bootlog`
+- `/audit/trail, /audit/bin1 and /audit/bin2`
+- `/etc/security/audit/config`
+
+## Commands
+
+<Command label="Error log">
+
+```sh
+errpt -a
+```
+
+</Command>
+
+<Command label="Copied error log">
+
+```sh
+errpt -a -i /mnt/evidence/var/adm/ras/errlog
+```
+
+</Command>
+
+<Command label="Boot log">
+
+```sh
+alog -o -t boot
+```
+
+</Command>
+
+<Command label="Audit trail">
+
+```sh
+auditpr -v < /audit/trail
+```
+
+</Command>

@@ -1,0 +1,31 @@
+---
+title: "Start-up items and extensions"
+system: classicmac
+category: "User activity"
+order: 7
+versions: "System 7 to Mac OS 9"
+shows: "Programs loaded at start, including early Mac viruses and monitoring tools."
+tools:
+  - "HFSExplorer"
+  - "resource_dasm"
+  - "ClamAV"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- System Folder:Startup Items:
+- System Folder:Shutdown Items:
+- System Folder:Extensions:
+- System Folder:Control Panels:
+
+## Commands
+
+<Command label="List">
+
+```sh
+hls -al ":System Folder:Extensions"
+```
+
+</Command>

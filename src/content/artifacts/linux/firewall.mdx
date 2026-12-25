@@ -1,0 +1,37 @@
+---
+title: "Firewall"
+system: linux
+category: "System and network"
+order: 32
+versions: "All"
+shows: "Rules, including those opened by an attacker, and blocked traffic."
+tools:
+  - "iptables"
+  - "nft"
+  - "ufw"
+---
+
+## Where it is
+
+- `/etc/iptables/rules.v4 and /etc/sysconfig/iptables`
+- `/etc/nftables.conf`
+- `/etc/ufw/ and /var/log/ufw.log`
+- `/etc/firewalld/`
+
+## Commands
+
+<Command label="Rules live">
+
+```sh
+sudo nft list ruleset
+```
+
+</Command>
+
+<Command label="Rules live, older">
+
+```sh
+sudo iptables-save
+```
+
+</Command>

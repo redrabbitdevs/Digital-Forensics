@@ -1,0 +1,65 @@
+---
+title: "Palo Alto PAN-OS"
+system: network
+category: "Firewalls and VPN gateways"
+order: 5
+versions: "PAN-OS 8 and later"
+shows: "Administrator and GlobalProtect logons, traffic, threats, configuration changes and exploit attempts."
+tools:
+  - "Text editor"
+  - "Built-in commands"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- Tech support file (settings and system logs, but not traffic logs)
+- `Management logs such as mp-log authd.log and mp-log gpsvc.log`
+- Panorama or Strata Logging Service, if used
+
+## Commands
+
+<Command label="Make a support file">
+
+```sh
+request tech-support dump
+```
+
+</Command>
+
+<Command label="Check progress">
+
+```sh
+show jobs all
+```
+
+</Command>
+
+<Command label="Copy it off">
+
+```sh
+scp export tech-support to user@host:/path/
+```
+
+</Command>
+
+<Command label="System log">
+
+```sh
+show log system direction equal backward
+```
+
+</Command>
+
+<Command label="Read one log">
+
+```sh
+less mp-log authd.log
+```
+
+</Command>
+
+## Caution
+
+Make the support file before upgrading, because the upgrade can put older logs out of reach. Full analysis may need a disk image from the vendor.

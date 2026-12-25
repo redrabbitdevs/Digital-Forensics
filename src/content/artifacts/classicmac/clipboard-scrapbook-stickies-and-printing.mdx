@@ -1,0 +1,29 @@
+---
+title: "Clipboard, Scrapbook, Stickies and printing"
+system: classicmac
+category: "User activity"
+order: 8
+versions: "All"
+shows: "Copied content, saved clips, notes and queued print jobs."
+tools:
+  - "HFSExplorer"
+  - "resource_dasm"
+  - "strings"
+---
+
+## Where it is
+
+- System Folder:Clipboard
+- System Folder:Scrapbook File
+- System Folder:Preferences:Stickies file
+- System Folder:PrintMonitor Documents:
+
+## Commands
+
+<Command label="Unpack">
+
+```sh
+resource_dasm "Scrapbook File" out/
+```
+
+</Command>

@@ -1,0 +1,26 @@
+---
+title: "Files and Google Drive"
+system: chromeos
+category: "User data"
+order: 4
+versions: "All"
+shows: "Downloaded files and names of files kept in Google Drive."
+tools:
+  - "CLEAPP"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `/home/chronos/user/MyFiles/Downloads/`
+- `/home/chronos/user/GCache/v2/<id>/`
+
+## Commands
+
+<Command label="List">
+
+```sh
+ls -laR --time-style=full-iso /home/chronos/user/MyFiles
+```
+
+</Command>

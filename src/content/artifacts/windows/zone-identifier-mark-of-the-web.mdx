@@ -1,0 +1,49 @@
+---
+title: "Zone.Identifier (Mark of the Web)"
+system: windows
+category: "File and folder access"
+order: 27
+versions: "XP SP2 to 11 (NTFS)"
+shows: "Shows a file came from the internet or another zone, often with the download URL and referrer."
+tools:
+  - "Streams"
+  - "MFTECmd"
+  - "PowerShell"
+questions:
+  - opened
+  - web
+---
+
+## Where it is
+
+- `<file>:Zone.Identifier` (alternate data stream)
+
+## Commands
+
+<Command label="List streams">
+
+```powershell
+dir /r C:\Users\<user>\Downloads
+```
+
+</Command>
+
+<Command label="Read (PowerShell)">
+
+```powershell
+Get-Content -Path .\file.exe -Stream Zone.Identifier
+```
+
+</Command>
+
+<Command label="Find all (PowerShell)">
+
+```powershell
+Get-ChildItem C:\Users -Recurse -File -ErrorAction SilentlyContinue | Get-Item -Stream Zone.Identifier -ErrorAction SilentlyContinue | Select-Object FileName
+```
+
+</Command>
+
+## Caution
+
+Lost when the file is copied to FAT or exFAT.

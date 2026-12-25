@@ -1,0 +1,31 @@
+---
+title: "Open and Save dialog history"
+system: windows
+category: "File and folder access"
+order: 20
+versions: "XP to 11"
+shows: "Files opened or saved through the common dialog, and which program used which folder last."
+tools:
+  - "Registry Explorer"
+  - "RECmd"
+  - "RegRipper"
+  - "OpenSaveFilesView"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\OpenSavePidlMRU` (Vista and later)
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU` (Vista and later)
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\OpenSaveMRU` (XP)
+
+## Commands
+
+<Command label="Parse">
+
+```powershell
+rip.exe -r D:\case\NTUSER.DAT -p comdlg32
+```
+
+</Command>

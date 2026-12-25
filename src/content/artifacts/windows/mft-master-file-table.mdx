@@ -1,0 +1,59 @@
+---
+title: "$MFT (Master File Table)"
+system: windows
+category: "File system"
+order: 31
+versions: "NT 3.1 to 11 (NTFS)"
+shows: "A record for every file and folder: names, sizes, two sets of timestamps and small file contents. Records of deleted files remain until reused."
+tools:
+  - "MFTECmd"
+  - "analyzeMFT"
+  - "The Sleuth Kit"
+  - "RawCopy"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `C:\$MFT`
+
+## Commands
+
+<Command label="Collect live">
+
+```powershell
+RawCopy.exe /FileNamePath:C:0 /OutputPath:D:\case
+```
+
+</Command>
+
+<Command label="Collect from image">
+
+```powershell
+icat -o 2048 image.dd 0 > MFT
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+MFTECmd.exe -f D:\case\$MFT --csv D:\case\out
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f mft image.E01
+```
+
+</Command>
+
+## Caution
+
+Compare \$STANDARD\_INFORMATION with \$FILE\_NAME times to look for timestomping. Use mmls to find your own partition offset.

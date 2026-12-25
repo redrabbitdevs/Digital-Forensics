@@ -1,0 +1,35 @@
+---
+title: "OpenBSM audit trail"
+system: macos
+category: "Logs"
+order: 3
+versions: "Mac OS X 10.3 to 13 (off by default from 14)"
+shows: "Authentication, privilege use and process events."
+tools:
+  - "praudit"
+  - "auditreduce"
+  - "Plaso"
+---
+
+## Where it is
+
+- `/private/var/audit/`
+- `/etc/security/audit_control`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sudo praudit -xl /private/var/audit/<start>.<end>
+```
+
+</Command>
+
+<Command label="Filter by user">
+
+```sh
+sudo auditreduce -u <user> /private/var/audit/* | praudit -l
+```
+
+</Command>

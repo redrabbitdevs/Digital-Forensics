@@ -1,0 +1,68 @@
+---
+title: "Network captures"
+system: common
+category: "Virtual machines and network evidence"
+order: 26
+versions: "All systems"
+shows: "Connections, transferred files, DNS lookups and malware traffic."
+tools:
+  - "Wireshark"
+  - "Zeek"
+  - "Suricata"
+  - "NetworkMiner"
+  - "tcpdump"
+---
+
+## Where it is
+
+- `Capture files (*.pcap, *.pcapng) and NetFlow records`
+
+## Commands
+
+<Command label="Capture on Linux or macOS">
+
+```sh
+sudo tcpdump -i eth0 -s 0 -w case.pcap
+```
+
+</Command>
+
+<Command label="Capture on Windows">
+
+```sh
+pktmon start --capture --file-name D:\case\cap.etl
+```
+
+</Command>
+
+<Command label="Convert Windows capture">
+
+```sh
+pktmon etl2pcap D:\case\cap.etl --out D:\case\cap.pcapng
+```
+
+</Command>
+
+<Command label="Summarise conversations">
+
+```sh
+tshark -r case.pcap -q -z conv,ip
+```
+
+</Command>
+
+<Command label="Extract HTTP files">
+
+```sh
+tshark -r case.pcap --export-objects http,out
+```
+
+</Command>
+
+<Command label="Generate logs">
+
+```sh
+zeek -r case.pcap
+```
+
+</Command>

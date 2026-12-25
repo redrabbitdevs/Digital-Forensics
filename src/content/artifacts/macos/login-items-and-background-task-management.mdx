@@ -1,0 +1,36 @@
+---
+title: "Login items and Background Task Management"
+system: macos
+category: "Persistence"
+order: 26
+versions: "Mac OS X 10.0 to 27 (BTM from 13)"
+shows: "Items that open at logon, with developer, path and approval state."
+tools:
+  - "sfltool"
+  - "DumpBTM"
+  - "KnockKnock"
+  - "Plaso"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `/private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v*.btm` (13 and later)
+- `~/Library/Application Support/com.apple.backgroundtaskmanagementagent/backgrounditems.btm` (10.13 to 12)
+- `~/Library/Preferences/com.apple.loginitems.plist` (10.12 and earlier)
+- `/private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v18-<user UUID>.btm` (27, one per account)
+
+## Commands
+
+<Command label="List live">
+
+```sh
+sudo sfltool dumpbtm > btm.txt
+```
+
+</Command>
+
+## Caution
+
+The number in the BTM file name changes between releases, so collect with a wildcard. macOS 27 uses version 18 and moves the items into one file per account, so a tool that reads only BackgroundItems-v18.btm shows nothing. Plaso lists support for versions 3 to 9 only. Files from before an upgrade stay on disk.

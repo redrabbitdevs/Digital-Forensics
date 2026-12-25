@@ -1,0 +1,45 @@
+---
+title: "Device information and resets"
+system: android
+category: "System and security"
+order: 27
+versions: "All"
+shows: "Model, Android version, serial number, patch level, SIM and last factory reset."
+tools:
+  - "ADB"
+  - "ALEAPP"
+---
+
+## Where it is
+
+- `/system/build.prop`
+- `/data/data/com.google.android.gms/shared_prefs/Checkin.xml`
+- `/data/misc/bootstat/factory_reset`
+- `/data/user_de/0/com.android.providers.telephony/databases/telephony.db`
+- `/data/system/users/0/settings_secure.xml`
+
+## Commands
+
+<Command label="Read live">
+
+```sh
+adb shell getprop ro.build.fingerprint
+```
+
+</Command>
+
+<Command label="Settings live">
+
+```sh
+adb shell settings list secure
+```
+
+</Command>
+
+<Command label="Reset time with root">
+
+```sh
+adb shell "su -c 'stat /data/misc/bootstat/factory_reset'"
+```
+
+</Command>

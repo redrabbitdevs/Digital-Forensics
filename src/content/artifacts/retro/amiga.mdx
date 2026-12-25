@@ -1,0 +1,57 @@
+---
+title: "Amiga"
+system: retro
+category: "Home and hobby systems"
+order: 11
+versions: "AmigaOS 1 to 4"
+shows: "Start-up commands, programs, documents and boot block viruses."
+tools:
+  - "amitools"
+  - "unADF"
+  - "FS-UAE"
+  - "WinUAE"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- S:Startup-Sequence and S:User-Startup
+- `SYS:WBStartup/`
+- `SYS:Prefs/Env-Archive/` (ENVARC:)
+- `*.info` (icons, with program options)
+- Boot block (sectors 0 and 1)
+
+## Commands
+
+<Command label="List a disk image">
+
+```sh
+xdftool disk.adf list
+```
+
+</Command>
+
+<Command label="Unpack">
+
+```sh
+xdftool disk.adf unpack out/
+```
+
+</Command>
+
+<Command label="Boot block">
+
+```sh
+xdftool disk.adf boot show
+```
+
+</Command>
+
+<Command label="Hard disk layout">
+
+```sh
+rdbtool disk.hdf info
+```
+
+</Command>

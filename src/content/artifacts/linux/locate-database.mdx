@@ -1,0 +1,34 @@
+---
+title: "locate database"
+system: linux
+category: "User activity"
+order: 15
+versions: "Where mlocate or plocate is installed"
+shows: "A daily list of file names. Can show files that have since been deleted."
+tools:
+  - "locate"
+  - "Dissect"
+---
+
+## Where it is
+
+- `/var/lib/mlocate/mlocate.db`
+- `/var/lib/plocate/plocate.db`
+
+## Commands
+
+<Command label="Query">
+
+```sh
+locate -d /mnt/evidence/var/lib/plocate/plocate.db "*.php"
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f locate image.E01
+```
+
+</Command>

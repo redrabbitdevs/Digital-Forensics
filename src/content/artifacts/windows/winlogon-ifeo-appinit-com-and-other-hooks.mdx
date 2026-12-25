@@ -1,0 +1,41 @@
+---
+title: "Winlogon, IFEO, AppInit, COM and other hooks"
+system: windows
+category: "Persistence"
+order: 58
+versions: "NT to 11"
+shows: "Less obvious autostart points used by malware, including debugger hijacks and accessibility backdoors."
+tools:
+  - "Autoruns"
+  - "RECmd"
+  - "RegRipper"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon` (Shell, Userinit)
+- `SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\`
+- `SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows\AppInit_DLLs`
+- `SYSTEM\CurrentControlSet\Control\Session Manager\AppCertDLLs`
+- `SYSTEM\CurrentControlSet\Control\Lsa` (Security Packages, Notification Packages)
+- `UsrClass.dat\CLSID\{GUID}\InprocServer32`
+
+## Commands
+
+<Command label="Check live">
+
+```powershell
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"
+```
+
+</Command>
+
+<Command label="Check live">
+
+```powershell
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options" /s /v Debugger
+```
+
+</Command>

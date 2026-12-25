@@ -1,0 +1,40 @@
+---
+title: "Palm OS"
+system: oldmobile
+category: "Other phone and tablet systems"
+order: 8
+versions: "1 to 5"
+shows: "Contacts, calendar, memos, tasks, and records marked deleted."
+tools:
+  - "pilot-link"
+  - "pdd"
+  - "Palm OS Emulator"
+---
+
+## Where it is
+
+- `*.PDB and *.PRC on the device`
+- `Windows: C:\Program Files\Palm\<user>\` (HotSync copies and backup)
+- AddressDB, DatebookDB, MemoDB and ToDoDB
+
+## Commands
+
+<Command label="Back up">
+
+```sh
+pilot-xfer -p /dev/ttyUSB1 -b backup/
+```
+
+</Command>
+
+<Command label="Read">
+
+```sh
+pilot-file -d MemoDB.pdb
+```
+
+</Command>
+
+## Caution
+
+Data is held in battery-backed RAM on many models. A flat battery destroys it.

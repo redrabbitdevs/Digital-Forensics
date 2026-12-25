@@ -1,0 +1,45 @@
+---
+title: "Network configuration and DHCP"
+system: macos
+category: "System and network"
+order: 37
+versions: "Mac OS X 10.0 to 26"
+shows: "Interfaces, computer name, DNS and past DHCP leases with router address."
+tools:
+  - "ifconfig"
+  - "scutil"
+  - "plutil"
+  - "mac_apt"
+---
+
+## Where it is
+
+- `/Library/Preferences/SystemConfiguration/preferences.plist`
+- `/private/var/db/dhcpclient/leases/`
+- `/etc/hosts`
+
+## Commands
+
+<Command label="DNS">
+
+```sh
+scutil --dns
+```
+
+</Command>
+
+<Command label="Connections live">
+
+```sh
+sudo lsof -nP -i
+```
+
+</Command>
+
+<Command label="Leases">
+
+```sh
+sudo plutil -p /private/var/db/dhcpclient/leases/*
+```
+
+</Command>

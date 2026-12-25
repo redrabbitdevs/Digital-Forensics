@@ -1,0 +1,32 @@
+---
+title: "Shell history and sessions"
+system: macos
+category: "Program execution and user activity"
+order: 10
+versions: "Mac OS X 10.0 to 26"
+shows: "Commands typed in Terminal, by user."
+tools:
+  - "Text editor"
+  - "mac_apt"
+  - "Plaso"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `~/.zsh_history` (default shell from 10.15)
+- `~/.zsh_sessions/`
+- `~/.bash_history`
+- `~/.bash_sessions/`
+- `/private/var/root/.sh_history`
+
+## Commands
+
+<Command label="Collect">
+
+```sh
+sudo find /Users /private/var/root -maxdepth 2 -name '.*history' -exec ls -la {} +
+```
+
+</Command>

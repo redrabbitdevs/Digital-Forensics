@@ -1,0 +1,41 @@
+---
+title: "WhatsApp"
+system: android
+category: "Communications"
+order: 10
+versions: "All"
+shows: "Messages, calls, groups and media. Encrypted backups also sit in shared storage."
+tools:
+  - "ALEAPP"
+  - "wa-crypt-tools"
+  - "WhatsApp Chat Exporter"
+  - "DB Browser for SQLite"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/data/data/com.whatsapp/databases/msgstore.db`
+- `/data/data/com.whatsapp/databases/wa.db`
+- `/data/data/com.whatsapp/files/key`
+- `/sdcard/Android/media/com.whatsapp/WhatsApp/Databases/msgstore.db.crypt15` (also crypt14)
+- `/sdcard/Android/media/com.whatsapp/WhatsApp/Media/`
+
+## Commands
+
+<Command label="Decrypt">
+
+```sh
+wadecrypt key msgstore.db.crypt15 msgstore.db
+```
+
+</Command>
+
+<Command label="Read">
+
+```sh
+sqlite3 msgstore.db "SELECT datetime(timestamp/1000,'unixepoch'), from_me, text_data FROM message ORDER BY timestamp;"
+```
+
+</Command>

@@ -1,0 +1,27 @@
+---
+title: "Screen Time"
+system: ios
+category: "Activity"
+order: 16
+versions: "iOS 12 and later"
+shows: "App and website use, notifications and pickups, including linked family devices."
+tools:
+  - "iLEAPP"
+  - "Plaso"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/Application Support/com.apple.remotemanagementd/RMAdminStore-Local.sqlite`
+- `/private/var/mobile/Library/Application Support/com.apple.remotemanagementd/RMAdminStore-Cloud.sqlite`
+
+## Commands
+
+<Command label="Parse">
+
+```sh
+log2timeline.py --parsers sqlite/ios_screentime --storage-file out.plaso RMAdminStore-Local.sqlite
+```
+
+</Command>

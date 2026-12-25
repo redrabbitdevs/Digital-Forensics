@@ -1,0 +1,51 @@
+---
+title: "SQL Server"
+system: windows
+category: "Server roles"
+order: 90
+versions: "SQL Server 2005 and later"
+shows: "Failed logons, configuration changes such as turning on xp_cmdshell, restarts, and the data itself."
+tools:
+  - "Dissect"
+  - "EvtxECmd"
+  - "sqlcmd"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `C:\Program Files\Microsoft SQL Server\MSSQL*\MSSQL\Log\ERRORLOG*`
+- `C:\Program Files\Microsoft SQL Server\MSSQL*\MSSQL\Log\log_*.trc` (default trace)
+- `C:\Program Files\Microsoft SQL Server\MSSQL*\MSSQL\DATA\` (\*.mdf and \*.ldf)
+- `Application.evtx: 18456 failed logon, 15457 setting changed`
+
+## Commands
+
+<Command label="Failed logons (live)">
+
+```powershell
+sqlcmd -S localhost -E -Q "EXEC sp_readerrorlog 0, 1, N'Login failed'"
+```
+
+</Command>
+
+<Command label="Check xp_cmdshell (live)">
+
+```powershell
+sqlcmd -S localhost -E -Q "SELECT name, value_in_use FROM sys.configurations WHERE name = 'xp_cmdshell'"
+```
+
+</Command>
+
+<Command label="Error logs from image">
+
+```powershell
+target-query -f mssql.errorlog image.E01
+```
+
+</Command>
+
+## Caution
+
+By default only failed logons are logged, and a new error log starts at each restart, with six old ones kept.

@@ -1,0 +1,50 @@
+---
+title: "IBM i (AS/400)"
+system: retro
+category: "IBM and Novell"
+order: 5
+versions: "OS/400 to IBM i 7.6"
+shows: "Logons, object access, commands and jobs."
+tools:
+  - "Built-in commands"
+---
+
+## Where it is
+
+- `Security audit journal QSYS/QAUDJRN`
+- History log QHST\*
+- Job logs in spooled files (QPJOBLOG)
+
+## Commands
+
+<Command label="Failed logons">
+
+```sh
+DSPJRN JRN(QAUDJRN) ENTTYP(PW)
+```
+
+</Command>
+
+<Command label="Copy audit entries">
+
+```sh
+CPYAUDJRNE ENTTYP(PW CP DO)
+```
+
+</Command>
+
+<Command label="History log">
+
+```sh
+DSPLOG LOG(QHST) PERIOD((*AVAIL *BEGIN))
+```
+
+</Command>
+
+<Command label="User profiles">
+
+```sh
+DSPUSRPRF USRPRF(*ALL) TYPE(*BASIC) OUTPUT(*OUTFILE) OUTFILE(QTEMP/USERS)
+```
+
+</Command>

@@ -1,0 +1,31 @@
+---
+title: "Compressed drives"
+system: dos9x
+category: "MS-DOS, PC DOS and DR DOS"
+order: 3
+versions: "DOS 6 to 6.22, Windows 95 and 98"
+shows: "A whole drive held inside one hidden file."
+tools:
+  - "DOSBox-X"
+  - "QEMU"
+---
+
+## Where it is
+
+- `C:\DBLSPACE.000`
+- `C:\DRVSPACE.000`
+- `C:\STACVOL.DSK` (Stacker)
+
+## Commands
+
+<Command label="Boot a copy">
+
+```sh
+qemu-system-i386 -m 32 -hda copy.dd -boot c -snapshot
+```
+
+</Command>
+
+## Caution
+
+Work on a copy in a virtual machine with the right DOS version.

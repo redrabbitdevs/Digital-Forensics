@@ -1,0 +1,32 @@
+---
+title: "Application history files"
+system: linux
+category: "User activity"
+order: 11
+versions: "All"
+shows: "Files edited, database queries and searches."
+tools:
+  - "Text editor"
+  - "Plaso"
+  - "Dissect"
+---
+
+## Where it is
+
+- `~/.viminfo and ~/.local/state/nvim/shada/`
+- `~/.lesshst`
+- `~/.python_history`
+- `~/.mysql_history, ~/.psql_history, ~/.sqlite_history and ~/.rediscli_history`
+- `~/.wget-hsts`
+- `~/.local/share/nano/search_history`
+- `~/.gitconfig and .git/logs/HEAD`
+
+## Commands
+
+<Command label="Read all">
+
+```sh
+for f in /mnt/evidence/home/*/.{viminfo,lesshst,python_history,mysql_history,wget-hsts}; do [ -f "$f" ] && echo "== $f" && cat "$f"; done
+```
+
+</Command>

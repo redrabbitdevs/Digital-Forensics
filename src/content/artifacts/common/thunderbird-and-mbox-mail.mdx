@@ -1,0 +1,40 @@
+---
+title: "Thunderbird and mbox mail"
+system: common
+category: "Email and messaging"
+order: 19
+versions: "Windows, macOS, Linux"
+shows: "Email and attachments, and a search index that may hold deleted messages."
+tools:
+  - "DB Browser for SQLite"
+  - "Aid4Mail"
+  - "Text editor"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `Windows: %APPDATA%\Thunderbird\Profiles\<profile>\`
+- `macOS: ~/Library/Thunderbird/Profiles/<profile>/`
+- `Linux: ~/.thunderbird/<profile>/`
+- `Files: Mail/, ImapMail/, global-messages-db.sqlite`
+- `/var/mail/<user> and ~/Maildir/` (Unix)
+
+## Commands
+
+<Command label="Search the index">
+
+```sh
+sqlite3 global-messages-db.sqlite "SELECT c1subject, c3author, c0body FROM messagesText_content LIMIT 50;"
+```
+
+</Command>
+
+<Command label="Count messages">
+
+```sh
+grep -c "^From " Inbox
+```
+
+</Command>

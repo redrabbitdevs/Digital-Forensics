@@ -1,0 +1,28 @@
+---
+title: "Voicemail and voice memos"
+system: ios
+category: "Communications"
+order: 10
+versions: "All"
+shows: "Recordings, caller, times and transcripts."
+tools:
+  - "iLEAPP"
+  - "FFmpeg"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/Voicemail/voicemail.db and *.amr`
+- `/private/var/mobile/Containers/Shared/AppGroup/<GUID>/Recordings/CloudRecordings.db`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 voicemail.db "SELECT datetime(date,'unixepoch'), sender, duration FROM voicemail;"
+```
+
+</Command>

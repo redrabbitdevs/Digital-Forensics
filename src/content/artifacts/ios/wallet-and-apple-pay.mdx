@@ -1,0 +1,40 @@
+---
+title: "Wallet and Apple Pay"
+system: ios
+category: "Activity"
+order: 22
+versions: "iOS 8 and later"
+shows: "Cards by their last digits, transactions with merchant, amount, time and sometimes place, boarding passes and tickets."
+tools:
+  - "iLEAPP"
+  - "Cellebrite Physical Analyzer"
+  - "Magnet AXIOM"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/Passes/passes23.sqlite`
+- `/private/var/mobile/Library/Passes/Cards/`
+
+## Commands
+
+<Command label="Parse extraction">
+
+```sh
+python3 ileapp.py -t fs -i extraction/ -o report/
+```
+
+</Command>
+
+<Command label="List tables">
+
+```sh
+sqlite3 -readonly passes23.sqlite ".tables"
+```
+
+</Command>
+
+## Caution
+
+Full card numbers are not stored.

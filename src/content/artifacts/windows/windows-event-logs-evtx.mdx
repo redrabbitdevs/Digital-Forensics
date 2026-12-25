@@ -1,0 +1,76 @@
+---
+title: "Windows event logs (EVTX)"
+system: windows
+category: "Event logs"
+order: 46
+versions: "Vista to 11, Server 2008 and later"
+shows: "Logons, process creation, service installs, account changes, errors and application events."
+tools:
+  - "EvtxECmd"
+  - "Event Log Explorer"
+  - "Hayabusa"
+  - "Chainsaw"
+  - "Event Viewer"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\Windows\System32\winevt\Logs\*.evtx`
+
+## Commands
+
+<Command label="Collect">
+
+```powershell
+wevtutil epl Security D:\case\Security.evtx
+```
+
+</Command>
+
+<Command label="Collect all">
+
+```powershell
+robocopy C:\Windows\System32\winevt\Logs D:\case\evtx *.evtx /B
+```
+
+</Command>
+
+<Command label="Query (PowerShell)">
+
+```powershell
+Get-WinEvent -FilterHashtable @{Path='D:\case\Security.evtx'; Id=4624,4625}
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+EvtxECmd.exe -d D:\case\evtx --csv D:\case\out
+```
+
+</Command>
+
+<Command label="Hunt with Sigma (Hayabusa 4)">
+
+```powershell
+hayabusa.exe dfir-timeline -d D:\case\evtx -t csv -o timeline.csv
+```
+
+</Command>
+
+<Command label="Hunt with Sigma (Chainsaw)">
+
+```powershell
+chainsaw hunt D:\case\evtx -s sigma\ --mapping mappings\sigma-event-logs-all.yml
+```
+
+</Command>
+
+## Caution
+
+Hayabusa 4 merged csv-timeline and json-timeline into dfir-timeline; use the old names on version 3 and earlier.

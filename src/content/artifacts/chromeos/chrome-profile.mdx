@@ -1,0 +1,30 @@
+---
+title: "Chrome profile"
+system: chromeos
+category: "User data"
+order: 3
+versions: "All"
+shows: "History, downloads, cookies, extensions, sessions and sync data."
+tools:
+  - "Hindsight"
+  - "CLEAPP"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `/home/chronos/user/History`
+- `/home/chronos/user/Extensions/`
+- `/home/chronos/user/Preferences`
+- `/home/chronos/user/Login Data`
+- `/home/chronos/Local State`
+
+## Commands
+
+<Command label="Parse">
+
+```sh
+hindsight.py -i /mnt/case/user -o chromebook
+```
+
+</Command>

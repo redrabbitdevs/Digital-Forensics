@@ -1,0 +1,47 @@
+---
+title: "Recycle Bin"
+system: windows
+category: "File and folder access"
+order: 26
+versions: "95 to 11"
+shows: "Original path, size and deletion time of deleted files, by user SID, and the file content itself."
+tools:
+  - "RBCmd"
+  - "Rifiuti2"
+  - "Dissect"
+questions:
+  - opened
+  - deleted
+---
+
+## Where it is
+
+- `C:\$Recycle.Bin\<SID>\$I* and $R*` (Vista and later)
+- `C:\RECYCLER\<SID>\INFO2` (2000 and XP on NTFS)
+- `C:\RECYCLED\INFO2` (98, Me and FAT volumes)
+
+## Commands
+
+<Command label="List live">
+
+```powershell
+dir /a /s C:\$Recycle.Bin
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+RBCmd.exe -d D:\case\Recycle.Bin --csv D:\case\out
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f recyclebin image.E01
+```
+
+</Command>

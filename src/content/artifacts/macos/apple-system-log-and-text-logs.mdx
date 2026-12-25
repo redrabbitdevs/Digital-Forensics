@@ -1,0 +1,40 @@
+---
+title: "Apple System Log and text logs"
+system: macos
+category: "Logs"
+order: 2
+versions: "Mac OS X 10.4 to 26 (ASL mostly before 10.12)"
+shows: "Logons, software installs, Wi-Fi changes and daemon messages on older systems. install.log is still used today."
+tools:
+  - "syslog"
+  - "mac_apt"
+  - "Plaso"
+  - "Text editor"
+---
+
+## Where it is
+
+- `/private/var/log/asl/*.asl`
+- `/private/var/log/system.log`
+- `/private/var/log/install.log`
+- `/private/var/log/wifi.log`
+- `/Library/Logs/`
+- `~/Library/Logs/`
+
+## Commands
+
+<Command label="Read ASL">
+
+```sh
+syslog -d /path/to/asl
+```
+
+</Command>
+
+<Command label="Software installs">
+
+```sh
+grep "Installed" /private/var/log/install.log
+```
+
+</Command>

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "common",
+    "name": "Any system",
+    "from": 0,
+    "to": 0,
+    "group": "-",
+    "note": "Imaging, memory, browsers, email, cloud logs, AI assistants, firmware and network evidence that applies across systems"
+  },
+  {
+    "id": "windows",
+    "name": "Windows NT to 11",
+    "from": 1993,
+    "to": 0,
+    "group": "Desktop and server",
+    "note": "NT, 2000, XP, Vista, 7, 8, 10, 11 and Server"
+  },
+  {
+    "id": "macos",
+    "name": "macOS and Mac OS X",
+    "from": 2001,
+    "to": 0,
+    "group": "Desktop and server",
+    "note": "10.0 Cheetah to macOS 27 Golden Gate"
+  },
+  {
+    "id": "linux",
+    "name": "Linux",
+    "from": 1991,
+    "to": 0,
+    "group": "Desktop and server",
+    "note": "Debian, Red Hat and SUSE families, Arch, containers and embedded"
+  },
+  {
+    "id": "unix",
+    "name": "Unix and BSD",
+    "from": 1971,
+    "to": 0,
+    "group": "Desktop and server",
+    "note": "Solaris, AIX, HP-UX, IRIX, Tru64, FreeBSD, OpenBSD, NetBSD and appliances"
+  },
+  {
+    "id": "chromeos",
+    "name": "ChromeOS",
+    "from": 2011,
+    "to": 0,
+    "group": "Desktop and server",
+    "note": "Chromebooks, with Android and Linux environments"
+  },
+  {
+    "id": "esxi",
+    "name": "VMware ESXi",
+    "from": 2001,
+    "to": 0,
+    "group": "Desktop and server",
+    "note": "ESX, ESXi and vCenter"
+  },
+  {
+    "id": "network",
+    "name": "Network devices",
+    "from": 1987,
+    "to": 0,
+    "group": "Desktop and server",
+    "note": "Cisco, MikroTik, Fortinet, Palo Alto and Ivanti"
+  },
+  {
+    "id": "ios",
+    "name": "iOS and iPadOS",
+    "from": 2007,
+    "to": 0,
+    "group": "Mobile",
+    "note": "iPhone, iPad and iPod touch"
+  },
+  {
+    "id": "android",
+    "name": "Android",
+    "from": 2008,
+    "to": 0,
+    "group": "Mobile",
+    "note": "Google, Samsung and other makers"
+  },
+  {
+    "id": "harmonyos",
+    "name": "HarmonyOS",
+    "from": 2019,
+    "to": 0,
+    "group": "Mobile",
+    "note": "Huawei phones, tablets and watches"
+  },
+  {
+    "id": "devices",
+    "name": "Watches, TV, cars, games",
+    "from": 1994,
+    "to": 0,
+    "group": "Mobile",
+    "note": "Apple Watch, Wear OS, Apple TV, Fire TV, cars, Xbox, PlayStation and Nintendo"
+  },
+  {
+    "id": "oldmobile",
+    "name": "Older phones",
+    "from": 1996,
+    "to": 0,
+    "group": "Mobile",
+    "note": "SIM cards, BlackBerry, Windows Phone, Symbian, Palm, webOS, Tizen and KaiOS"
+  },
+  {
+    "id": "dos9x",
+    "name": "DOS and Windows 1 to Me",
+    "from": 1981,
+    "to": 2006,
+    "group": "Retired",
+    "note": "MS-DOS, Windows 3.x, 95, 98 and Me"
+  },
+  {
+    "id": "classicmac",
+    "name": "Classic Mac OS",
+    "from": 1984,
+    "to": 2002,
+    "group": "Retired",
+    "note": "System 1 to Mac OS 9.2.2"
+  },
+  {
+    "id": "retro",
+    "name": "Other older systems",
+    "from": 1964,
+    "to": 0,
+    "group": "Retired",
+    "note": "OS/2, NetWare, OpenVMS, IBM i, z/OS, NeXTSTEP, Amiga, BeOS, CP/M and floppies"
+  }
+]

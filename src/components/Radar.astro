@@ -1,0 +1,48 @@
+---
+/* Front page display. Each line is one system: the centre is 1964, the edge is this year. Dot size shows how many artifacts it has. */
+import systems from "../data/systems.json";
+import { loadArtifacts, link } from "../lib/artifacts";
+const all = await loadArtifacts();
+const [cx, cy, inner, outer] = [460, 290, 50, 212];
+const start = 1964, end = new Date().getFullYear();
+const radius = (year: number) => inner + ((year - start) / (end - start)) * (outer - inner);
+const old = ["oldmobile", "dos9x", "classicmac", "retro"];
+const facts = (id: string) => {
+  const mine = all.filter((a) => a.entry.data.system === id);
+  return { count: mine.length, paths: mine.reduce((n, a) => n + a.loc.length, 0), commands: mine.reduce((n, a) => n + a.cli.length, 0) };
+};
+const dated = systems.filter((s) => s.from);
+const lines = dated.map((s, i) => {
+  const t = ((i * 360) / dated.length - 90) * Math.PI / 180;
+  const p = (r: number) => [cx + r * Math.cos(t), cy + r * Math.sin(t)].map((n) => +n.toFixed(1));
+  const f = facts(s.id), [x1, y1] = p(radius(s.from)), [x2, y2] = p(radius(s.to || end)), [lx, ly] = p(outer + 26);
+  const side = Math.cos(t);
+  return { ...s, ...f, x1, y1, x2, y2, lx, ly: ly + (Math.sin(t) < -0.9 ? -14 : Math.sin(t) > 0.9 ? 12 : 0), dot: +(3 + Math.sqrt(f.count) * 1.1).toFixed(1),
+    anchor: Math.abs(side) < 0.1 ? "middle" : side > 0 ? "start" : "end", old: old.includes(s.id), years: `${s.from} to ${s.to || "now"}` };
+});
+const any = { name: "Any system", ...facts("common") };
+const total = { count: all.length, paths: all.reduce((n, a) => n + a.loc.length, 0), commands: all.reduce((n, a) => n + a.cli.length, 0) };
+const data = (s: any) => ({ "data-name": s.name, "data-years": s.years ?? "All years", "data-count": s.count, "data-paths": s.paths, "data-commands": s.commands });
+---
+<section class="hero"><div class="wide">
+<div class="say">
+<h1>Forensic artifact reference</h1>
+<p class="lead">Where evidence is stored on each operating system, what it shows, and the commands that collect and read it.</p>
+<p class="go"><a class="cta" href={link("questions/")}>Start an investigation</a><a class="cta quiet" href="#quick">Browse the artifacts</a></p>
+<div class="readout" id="readout" data-count={total.count} data-paths={total.paths} data-commands={total.commands}>
+<p><strong>All systems</strong> <span>{start} to now</span></p>
+<dl><div><dt>Artifacts</dt><dd>{total.count}</dd></div><div><dt>Locations</dt><dd>{total.paths.toLocaleString("en")}</dd></div><div><dt>Commands</dt><dd>{total.commands}</dd></div></dl>
+</div>
+</div>
+<div class="radar">
+<div class="scope"><i class="sweep" aria-hidden="true"></i>
+<svg viewBox="0 0 920 580" role="group" aria-label="Operating systems by years in use">
+<g class="rings" aria-hidden="true"><circle cx={cx} cy={cy} r={outer} />{[1974, 1984, 1994, 2004, 2014].map((y) => <circle cx={cx} cy={cy} r={radius(y).toFixed(1)} />)}</g>
+{lines.map((s) => <a href={link(s.id + "/")} class={s.old ? "old" : undefined} aria-label={`${s.name}, ${s.years}, ${s.count} artifacts`} {...data(s)}>
+<line class="hit" x1={cx} y1={cy} x2={s.lx} y2={s.ly} /><line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} /><circle cx={s.x2} cy={s.y2} r={s.dot} />
+<text x={s.lx} y={s.ly} text-anchor={s.anchor}>{s.name}<tspan x={s.lx} dy="19">{s.count}</tspan></text></a>)}
+<a href={link("common/")} class="hub" aria-label={`Any system, ${any.count} artifacts`} {...data(any)}><circle cx={cx} cy={cy} r="40" /><text x={cx} y={cy - 2} text-anchor="middle">Any<tspan x={cx} dy="17">system</tspan></text></a>
+</svg></div>
+<p class="key">Lines run from {start} at the centre to now at the edge. Red systems are current, grey ones are retired or mostly legacy. Larger dots have more artifacts.</p>
+</div>
+</div></section>

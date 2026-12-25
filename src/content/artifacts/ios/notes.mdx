@@ -1,0 +1,26 @@
+---
+title: "Notes"
+system: ios
+category: "Media and web"
+order: 29
+versions: "iOS 9 and later"
+shows: "Notes, attachments and recently deleted notes. Locked notes need their password."
+tools:
+  - "Apple Cloud Notes Parser"
+  - "iLEAPP"
+---
+
+## Where it is
+
+- `/private/var/mobile/Containers/Shared/AppGroup/<GUID>/NoteStore.sqlite`
+- `/private/var/mobile/Library/Notes/notes.sqlite` (iOS 8 and earlier)
+
+## Commands
+
+<Command label="Parse a backup">
+
+```sh
+ruby notes_cloud_ripper.rb --itunes-dir /mnt/case/backup/<UDID>
+```
+
+</Command>

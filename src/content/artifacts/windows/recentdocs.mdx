@@ -1,0 +1,37 @@
+---
+title: "RecentDocs"
+system: windows
+category: "File and folder access"
+order: 19
+versions: "95 to 11"
+shows: "Last files opened, grouped by extension, in most-recently-used order. The key's last write time dates the newest entry."
+tools:
+  - "Registry Explorer"
+  - "RECmd"
+  - "RegRipper"
+  - "Dissect"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs`
+
+## Commands
+
+<Command label="Parse">
+
+```powershell
+rip.exe -r D:\case\NTUSER.DAT -p recentdocs
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f mru image.E01
+```
+
+</Command>

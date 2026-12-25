@@ -1,0 +1,29 @@
+---
+title: "Digital Wellbeing"
+system: android
+category: "Activity"
+order: 14
+versions: "9 and later"
+shows: "App use by event, with precise times."
+tools:
+  - "ALEAPP"
+  - "Plaso"
+  - "DB Browser for SQLite"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `/data/data/com.google.android.apps.wellbeing/databases/app_usage`
+- `/data/data/com.samsung.android.forest/databases/dwbCommon.db` (Samsung)
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 app_usage "SELECT datetime(e.timestamp/1000,'unixepoch'), p.package_name, e.type FROM events e JOIN packages p ON e.package_id=p._id ORDER BY 1;"
+```
+
+</Command>

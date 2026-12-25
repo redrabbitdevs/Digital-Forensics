@@ -1,0 +1,31 @@
+---
+title: "Google account data"
+system: android
+category: "Acquisition"
+order: 6
+versions: "All with a Google account"
+shows: "Location, searches, app activity, photos, mail, backups and devices."
+tools:
+  - "Magnet AXIOM"
+  - "Cellebrite UFED"
+  - "ALEAPP"
+  - "RLEAPP"
+questions:
+  - messages
+  - location
+---
+
+## Where it is
+
+- `takeout.google.com` (user export)
+- Google legal process
+
+## Commands
+
+<Command label="Parse a return">
+
+```sh
+python3 rleapp.py -t zip -i return.zip -o out
+```
+
+</Command>

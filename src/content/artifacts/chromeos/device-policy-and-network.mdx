@@ -1,0 +1,36 @@
+---
+title: "Device policy and network"
+system: chromeos
+category: "System"
+order: 8
+versions: "All"
+shows: "Whether the device is managed, who owns it, and saved networks."
+tools:
+  - "Text editor"
+  - "CLEAPP"
+---
+
+## Where it is
+
+- `/var/lib/devicesettings/`
+- `/home/chronos/.oobe_completed`
+- `/var/cache/shill/default.profile`
+- `chrome://policy and chrome://system`
+
+## Commands
+
+<Command label="Read enrolment">
+
+```sh
+vpd -l
+```
+
+</Command>
+
+<Command label="Read saved networks">
+
+```sh
+cat /var/cache/shill/default.profile
+```
+
+</Command>

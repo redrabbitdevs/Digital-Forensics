@@ -1,0 +1,37 @@
+---
+title: "MUICache"
+system: windows
+category: "Program execution"
+order: 9
+versions: "2000 to 11"
+shows: "Executable paths and their display names for programs run from the shell. No run time is stored."
+tools:
+  - "MUICacheView"
+  - "RegRipper"
+  - "Dissect"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `UsrClass.dat\Local Settings\Software\Microsoft\Windows\Shell\MuiCache` (Vista and later)
+- `NTUSER.DAT\Software\Microsoft\Windows\ShellNoRoam\MUICache` (XP)
+
+## Commands
+
+<Command label="View live">
+
+```powershell
+reg query "HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache"
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f muicache image.E01
+```
+
+</Command>

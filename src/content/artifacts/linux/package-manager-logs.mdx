@@ -1,0 +1,56 @@
+---
+title: "Package manager logs"
+system: linux
+category: "Logs"
+order: 7
+versions: "All"
+shows: "Software installed, updated or removed, and when."
+tools:
+  - "dpkg"
+  - "rpm"
+  - "grep"
+  - "Dissect"
+---
+
+## Where it is
+
+- `/var/log/dpkg.log* and /var/log/apt/history.log*` (Debian family)
+- `/var/log/dnf.log, /var/log/dnf.rpm.log and /var/log/yum.log` (Red Hat family)
+- `/var/log/zypp/history` (SUSE)
+- `/var/log/pacman.log` (Arch)
+- `/var/lib/dpkg/status, /var/lib/rpm/ or /usr/lib/sysimage/rpm/`
+- `/var/lib/snapd/state.json`
+
+## Commands
+
+<Command label="Debian history">
+
+```sh
+zgrep -h " install " /var/log/dpkg.log*
+```
+
+</Command>
+
+<Command label="Red Hat by install date">
+
+```sh
+rpm -qa --last --root /mnt/evidence
+```
+
+</Command>
+
+<Command label="Verify files, Debian">
+
+```sh
+dpkg --root=/mnt/evidence --verify
+```
+
+</Command>
+
+<Command label="Verify files, Red Hat">
+
+```sh
+rpm -Va --root /mnt/evidence
+```
+
+</Command>

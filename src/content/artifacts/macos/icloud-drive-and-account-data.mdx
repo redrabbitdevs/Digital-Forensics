@@ -1,0 +1,36 @@
+---
+title: "iCloud Drive and account data"
+system: macos
+category: "Apple apps"
+order: 48
+versions: "Mac OS X 10.7 to 26"
+shows: "Synchronised files, account identity and which devices share the account."
+tools:
+  - "DB Browser for SQLite"
+  - "mac_apt"
+---
+
+## Where it is
+
+- `~/Library/Mobile Documents/`
+- `~/Library/Application Support/CloudDocs/session/db/client.db`
+- `~/Library/Accounts/Accounts*.sqlite`
+- `~/Library/Preferences/MobileMeAccounts.plist`
+
+## Commands
+
+<Command label="Read account">
+
+```sh
+plutil -p ~/Library/Preferences/MobileMeAccounts.plist
+```
+
+</Command>
+
+<Command label="Sync state live">
+
+```sh
+brctl status
+```
+
+</Command>

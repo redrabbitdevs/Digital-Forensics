@@ -1,0 +1,64 @@
+---
+title: "Chrome, Edge, Brave, Opera and other Chromium browsers"
+system: common
+category: "Web browsers"
+order: 14
+versions: "Windows, macOS, Linux"
+shows: "History, downloads, searches, cookies, saved logins, form data, extensions, sessions and cached pages."
+tools:
+  - "Hindsight"
+  - "SQLECmd"
+  - "DB Browser for SQLite"
+  - "ChromeCacheView"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - web
+---
+
+## Where it is
+
+- `Windows: %LOCALAPPDATA%\Google\Chrome\User Data\<profile>\`
+- `Windows: %LOCALAPPDATA%\Microsoft\Edge\User Data\<profile>\`
+- `Windows: %LOCALAPPDATA%\BraveSoftware\Brave-Browser\User Data\<profile>\`
+- `macOS: ~/Library/Application Support/Google/Chrome/<profile>/`
+- `Linux: ~/.config/google-chrome/<profile>/ and ~/.config/chromium/<profile>/`
+- `Files: History, Network/Cookies, Login Data, Web Data, Preferences, Bookmarks, Sessions/, Local Storage/, IndexedDB/, Extensions/`
+
+## Commands
+
+<Command label="Parse a profile">
+
+```sh
+hindsight.py -i "User Data/Default" -o case01
+```
+
+</Command>
+
+<Command label="Read history">
+
+```sh
+sqlite3 History "SELECT datetime(last_visit_time/1000000-11644473600,'unixepoch'), url, title, visit_count FROM urls ORDER BY last_visit_time DESC;"
+```
+
+</Command>
+
+<Command label="Read downloads">
+
+```sh
+sqlite3 History "SELECT datetime(start_time/1000000-11644473600,'unixepoch'), target_path, tab_url FROM downloads;"
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f chrome.history,edge.history image.E01
+```
+
+</Command>
+
+## Caution
+
+Cookies and passwords are encrypted with an operating system key. Chrome on Windows adds app-bound encryption from version 127. History keeps about 90 days.

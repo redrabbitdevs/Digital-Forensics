@@ -1,0 +1,47 @@
+---
+title: "Spotlight metadata"
+system: macos
+category: "File system"
+order: 17
+versions: "Mac OS X 10.4 to 26"
+shows: "Metadata for indexed files, such as last used date, use count, download source and authors, and some extracted text."
+tools:
+  - "mdls"
+  - "mdfind"
+  - "spotlight_parser"
+  - "mac_apt"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `/.Spotlight-V100/Store-V2/<GUID>/store.db`
+- `/System/Volumes/Data/.Spotlight-V100/`
+- `~/Library/Metadata/CoreSpotlight/`
+
+## Commands
+
+<Command label="One file live">
+
+```sh
+mdls -name kMDItemWhereFroms -name kMDItemLastUsedDate -name kMDItemUseCount file.dmg
+```
+
+</Command>
+
+<Command label="Search live">
+
+```sh
+mdfind 'kMDItemWhereFroms == "*example.com*"c'
+```
+
+</Command>
+
+<Command label="Parse offline">
+
+```sh
+python3 spotlight_parser.py store.db out/
+```
+
+</Command>

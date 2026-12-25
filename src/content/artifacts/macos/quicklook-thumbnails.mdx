@@ -1,0 +1,28 @@
+---
+title: "QuickLook thumbnails"
+system: macos
+category: "File system"
+order: 24
+versions: "Mac OS X 10.5 to 26"
+shows: "Thumbnails and paths of previewed files, including from removed or encrypted volumes."
+tools:
+  - "mac_apt"
+  - "DB Browser for SQLite"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `/private/var/folders/<xx>/<hash>/C/com.apple.QuickLook.thumbnailcache/index.sqlite`
+- `/private/var/folders/<xx>/<hash>/C/com.apple.QuickLook.thumbnailcache/thumbnails.data`
+
+## Commands
+
+<Command label="Locate">
+
+```sh
+sudo find /private/var/folders -path '*QuickLook.thumbnailcache*'
+```
+
+</Command>

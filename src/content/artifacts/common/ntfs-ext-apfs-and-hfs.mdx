@@ -1,0 +1,62 @@
+---
+title: "NTFS, ext, APFS and HFS+"
+system: common
+category: "File systems and media"
+order: 11
+versions: "Windows, Linux, macOS"
+shows: "File timelines and deleted file recovery."
+tools:
+  - "The Sleuth Kit"
+  - "Autopsy"
+  - "X-Ways Forensics"
+  - "Plaso"
+  - "libfsapfs"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- File system metadata
+
+## Commands
+
+<Command label="Volume details">
+
+```sh
+fsstat -o 2048 image.dd
+```
+
+</Command>
+
+<Command label="Timeline of the file system">
+
+```sh
+fls -r -m C: -o 2048 image.dd > body.txt && mactime -b body.txt -d -z UTC > timeline.csv
+```
+
+</Command>
+
+<Command label="Full timeline of all artifacts">
+
+```sh
+log2timeline.py --storage-file case.plaso image.E01
+```
+
+</Command>
+
+<Command label="Export timeline">
+
+```sh
+psort.py -o l2tcsv -w timeline.csv case.plaso
+```
+
+</Command>
+
+<Command label="APFS containers">
+
+```sh
+pstat image.dd
+```
+
+</Command>

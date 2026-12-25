@@ -1,0 +1,32 @@
+---
+title: "Email and chat of the period"
+system: dos9x
+category: "Windows 95, 98 and Me"
+order: 13
+versions: "95, 98, Me"
+shows: "Mail, news and instant messages."
+tools:
+  - "undbx"
+  - "Aid4Mail"
+  - "strings"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `Outlook Express: C:\WINDOWS\APPLICATION DATA\IDENTITIES\{GUID}\MICROSOFT\OUTLOOK EXPRESS\*.DBX`
+- `Outlook Express 4: *.MBX and *.IDX`
+- `ICQ: C:\PROGRAM FILES\ICQ\<version>DB\*.DAT and *.IDX`
+- `AOL: C:\AMERICA ONLINE*\ORGANIZE\`
+- `Netscape: C:\PROGRAM FILES\NETSCAPE\USERS\<user>\`
+
+## Commands
+
+<Command label="Extract mail">
+
+```sh
+undbx Inbox.dbx out/
+```
+
+</Command>

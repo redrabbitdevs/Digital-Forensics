@@ -1,0 +1,27 @@
+---
+title: "Call history and FaceTime"
+system: macos
+category: "Apple apps"
+order: 47
+versions: "Mac OS X 10.10 to 26"
+shows: "Calls relayed from an iPhone and FaceTime calls."
+tools:
+  - "DB Browser for SQLite"
+  - "mac_apt"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `~/Library/Application Support/CallHistoryDB/CallHistory.storedata`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 CallHistory.storedata "SELECT datetime(ZDATE+978307200,'unixepoch'), ZDURATION, ZORIGINATED FROM ZCALLRECORD;"
+```
+
+</Command>

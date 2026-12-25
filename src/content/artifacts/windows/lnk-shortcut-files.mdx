@@ -1,0 +1,39 @@
+---
+title: "LNK shortcut files"
+system: windows
+category: "File and folder access"
+order: 16
+versions: "95 to 11"
+shows: "Files and folders a user opened: target path, size, timestamps, volume serial number, network share and often the MAC address of the source machine. Survives deletion of the target."
+tools:
+  - "LECmd"
+  - "LNK Parser"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `%APPDATA%\Microsoft\Windows\Recent\*.lnk`
+- `%APPDATA%\Microsoft\Office\Recent\*.lnk`
+- `C:\Documents and Settings\<user>\Recent\` (XP)
+
+## Commands
+
+<Command label="Parse">
+
+```powershell
+LECmd.exe -d "D:\case\Recent" --all --csv D:\case\out
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f lnk image.E01
+```
+
+</Command>

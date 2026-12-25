@@ -1,0 +1,36 @@
+---
+title: "iOS device backups on a Mac"
+system: macos
+category: "Apple apps"
+order: 49
+versions: "Mac OS X 10.4 to 26"
+shows: "Full logical copies of iPhones and iPads, and pairing records that may allow access to a device."
+tools:
+  - "iLEAPP"
+  - "MVT"
+  - "libimobiledevice"
+---
+
+## Where it is
+
+- `~/Library/Application Support/MobileSync/Backup/`
+- `/private/var/db/lockdown/*.plist`
+- `~/Library/Preferences/com.apple.iPod.plist`
+
+## Commands
+
+<Command label="List">
+
+```sh
+ls -la ~/Library/Application\ Support/MobileSync/Backup
+```
+
+</Command>
+
+<Command label="Parse">
+
+```sh
+python3 ileapp.py -t itunes -i <backup-folder> -o out
+```
+
+</Command>

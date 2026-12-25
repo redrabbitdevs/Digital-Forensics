@@ -1,0 +1,31 @@
+---
+/* The left menu: every system or, inside a system, its categories and the artifacts of the open category. */
+import systems from "../data/systems.json";
+import { loadArtifacts, link, filter, shortName } from "../lib/artifacts";
+
+const { system = "", category = "", artifact = "" } = Astro.props;
+const all = await loadArtifacts();
+const here = systems.find((s) => s.id === system);
+const mine = all.filter((a) => a.entry.data.system === system);
+const categories = [...new Set(mine.map((a) => a.entry.data.category))];
+const count = (id: string) => all.filter((a) => a.entry.data.system === id).length;
+const groups = [...new Set(systems.map((s) => s.group))];
+---
+<div class="side">
+<button type="button" class="menu" aria-expanded="false" aria-controls="side">{here ? `Browse ${here.name}` : "Browse systems"}</button>
+<nav id="side" aria-label={here ? here.name : "Systems"}>
+{here && <>
+<p class="head"><a href={link(system + "/")}>{here.name}</a></p>
+<ul>{categories.map((c) => {
+  const items = mine.filter((a) => a.entry.data.category === c);
+  return <li><a class="row" href={link(system + "/") + filter({ cat: c })} data-cat={c} aria-current={c === category ? "true" : undefined}><span>{c}</span><span>{items.length}</span></a>
+  {c === category && <ul class="in">{items.map((a) => <li><a href={link(a.entry.id + "/")} aria-current={a.id === artifact ? "page" : undefined}>{shortName(a.entry.data.title)}</a></li>)}</ul>}</li>;
+})}</ul>
+<p class="head small">Other systems</p>
+</>}
+{groups.map((g) => <>
+{!here && g !== "-" && <p class="group">{g}</p>}
+<ul>{systems.filter((s) => s.group === g && s.id !== system).map((s) => <li><a class="row" href={link(s.id + "/")} title={s.note}><span>{s.name}</span><span>{count(s.id)}</span></a></li>)}</ul>
+</>)}
+</nav>
+</div>

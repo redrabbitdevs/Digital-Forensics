@@ -1,0 +1,37 @@
+---
+title: "Shares and SMB"
+system: windows
+category: "Network and remote access"
+order: 71
+versions: "NT to 11"
+shows: "Shares offered, drives mapped and files accessed over the network."
+tools:
+  - "RECmd"
+  - "RegRipper"
+  - "EvtxECmd"
+---
+
+## Where it is
+
+- `SYSTEM\CurrentControlSet\Services\LanmanServer\Shares`
+- `NTUSER.DAT\Network`
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\Map Network Drive MRU`
+- `Security.evtx: 5140, 5145` (needs audit policy)
+
+## Commands
+
+<Command label="List live">
+
+```powershell
+net share
+```
+
+</Command>
+
+<Command label="List live (PowerShell)">
+
+```powershell
+Get-SmbConnection; Get-SmbSession; Get-SmbOpenFile
+```
+
+</Command>

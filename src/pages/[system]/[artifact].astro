@@ -1,0 +1,52 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import Command from "../../components/Command.astro";
+import systems from "../../data/systems.json";
+import tools from "../../data/tools.json";
+import { loadArtifacts, loadQuestions, link } from "../../lib/artifacts";
+
+export async function getStaticPaths() {
+  const all = await loadArtifacts();
+  const questions = (await loadQuestions()).map(({ q }) => ({ id: q.id, question: q.data.question }));
+  return all.map((a, i) => {
+    const near = (n: number) => all[n]?.entry.data.system === a.entry.data.system ? { id: all[n].entry.id, title: all[n].entry.data.title } : null;
+    return {
+      params: { system: a.entry.data.system, artifact: a.entry.id.split("/")[1] },
+      props: { a, prev: near(i - 1), next: near(i + 1), asked: questions.filter((q) => a.entry.data.questions.includes(q.id)) },
+    };
+  });
+}
+const { a, prev, next, asked } = Astro.props;
+const { Content } = await render(a.entry);
+const d = a.entry.data;
+const system = systems.find((s) => s.id === d.system)!;
+const info = (name: string) => (tools as Record<string, any>)[name];
+---
+<Base title={`${d.title} (${system.name}) - Forensic artifact reference`} description={d.shows}>
+<div class="wide page"><Sidebar system={d.system} category={d.category} artifact={a.id} />
+<main id="main" class="artifact">
+<h1>{d.title}</h1>
+<p class="tags">{a.note && <a class="tag caution" href="#caution">Read the caution</a>}<span class="tag">{a.src.length ? "Cross-checked by name" : "Not cross-checked"}</span></p>
+<p class="lead">{d.shows}</p>
+<table class="facts"><tbody>
+<tr><th scope="row">System</th><td>{system.name} / {d.category}</td></tr>
+<tr><th scope="row">Versions</th><td>{d.versions}</td></tr>
+<tr><th scope="row">Main location</th><td class="path">{a.loc[0]}</td></tr>
+{asked.length > 0 && <tr><th scope="row">Helps answer</th><td>{asked.map((q, i) => <>{i > 0 && " "}<a href={link("questions/") + "#" + q.id}>{q.question}</a></>)}</td></tr>}
+<tr><th scope="row">Cross-check</th><td class="chk">{a.src.length ? `A name in this entry also appears in the source of ${a.src.join(", ")}.` : "Not matched to a reference project. Confirm on a test system."}</td></tr>
+</tbody></table>
+<Content components={{ Command }} />
+<h2>Tools</h2>
+<table class="stack"><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Licence</th></tr></thead>
+<tbody>{d.tools.map((name) => {
+  const t = info(name);
+  return <tr><th scope="row">{t.url ? <a href={t.url} rel="noopener noreferrer" target="_blank">{name}</a> : name}</th><td>{t.use ?? "Comes with the system"}</td><td data-l="Licence">{t.licence ?? "Built in"}</td></tr>;
+})}</tbody></table>
+<nav class="pager" aria-label="Next and previous artifacts">
+{prev && <a href={link(prev.id + "/")}>Previous: {prev.title}</a>}
+{next && <a class="next" href={link(next.id + "/")}>Next: {next.title}</a>}
+</nav>
+</main></div>
+</Base>

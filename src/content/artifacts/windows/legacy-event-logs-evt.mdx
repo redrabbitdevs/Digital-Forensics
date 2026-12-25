@@ -1,0 +1,49 @@
+---
+title: "Legacy event logs (EVT)"
+system: windows
+category: "Event logs"
+order: 47
+versions: "NT 3.1 to XP, Server 2003"
+shows: "Security, System and Application events in the older binary format."
+tools:
+  - "Event Log Explorer"
+  - "Log Parser"
+  - "Plaso"
+  - "Dissect"
+---
+
+## Where it is
+
+- `C:\Windows\System32\config\SecEvent.Evt`
+- `C:\Windows\System32\config\SysEvent.Evt`
+- `C:\Windows\System32\config\AppEvent.Evt`
+
+## Commands
+
+<Command label="Convert to EVTX">
+
+```powershell
+wevtutil epl D:\case\SecEvent.Evt D:\case\SecEvent.evtx /lf:true
+```
+
+</Command>
+
+<Command label="Query">
+
+```powershell
+LogParser.exe -i:EVT "SELECT TimeGenerated,EventID,Strings FROM D:\case\SecEvent.Evt WHERE EventID=528"
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f evt image.E01
+```
+
+</Command>
+
+## Caution
+
+XP logon events use older IDs, such as 528 (logon) and 529 (failed logon), rather than 4624 and 4625. Files copied from a live system can be marked corrupt and need repair first.

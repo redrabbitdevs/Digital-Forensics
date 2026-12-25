@@ -1,0 +1,30 @@
+---
+title: "Trash and temporary items"
+system: classicmac
+category: "Disks and files"
+order: 3
+versions: "System 7 to Mac OS 9"
+shows: "Deleted files not yet removed, and work files left after a crash."
+tools:
+  - "hfsutils"
+  - "HFSExplorer"
+  - "PhotoRec"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- Trash (invisible, volume root)
+- Temporary Items (invisible, volume root)
+- Network Trash Folder (file sharing)
+
+## Commands
+
+<Command label="List">
+
+```sh
+hls -al ":Trash"
+```
+
+</Command>

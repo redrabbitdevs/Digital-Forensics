@@ -1,0 +1,33 @@
+---
+title: "Acorn RISC OS"
+system: retro
+category: "Home and hobby systems"
+order: 14
+versions: "Arthur and RISC OS 2 to 5"
+shows: "Files with type and date stamps, application settings and mail."
+tools:
+  - "Built-in commands"
+  - "Greaseweazle"
+questions:
+  - messages
+---
+
+## Where it is
+
+- ADFS and FileCore disks
+- `!Boot.Choices` (settings from RISC OS 3.5)
+- !Scrap (temporary files)
+
+## Commands
+
+<Command label="Mount an image (Linux)">
+
+```sh
+mount -t adfs -o ro,loop disc.img /mnt/adfs
+```
+
+</Command>
+
+## Caution
+
+A file's type and date are stored in its load and execution addresses, which a plain copy to another system loses.

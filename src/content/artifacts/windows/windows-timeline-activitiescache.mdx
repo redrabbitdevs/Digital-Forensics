@@ -1,0 +1,42 @@
+---
+title: "Windows Timeline (ActivitiesCache)"
+system: windows
+category: "File and folder access"
+order: 23
+versions: "10 1803 and later"
+shows: "Application focus sessions and opened files by user, with start, end and duration. May include clipboard text."
+tools:
+  - "WxTCmd"
+  - "DB Browser for SQLite"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `%LOCALAPPDATA%\ConnectedDevicesPlatform\L.<user>\ActivitiesCache.db`
+- `%LOCALAPPDATA%\ConnectedDevicesPlatform\<id>\ActivitiesCache.db`
+
+## Commands
+
+<Command label="Parse">
+
+```powershell
+WxTCmd.exe -f D:\case\ActivitiesCache.db --csv D:\case\out
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f activitiescache image.E01
+```
+
+</Command>
+
+## Caution
+
+The Timeline view was dropped in Windows 11, so expect less data there. Collect the -wal and -shm files too.

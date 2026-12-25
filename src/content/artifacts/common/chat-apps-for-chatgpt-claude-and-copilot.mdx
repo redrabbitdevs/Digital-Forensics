@@ -1,0 +1,38 @@
+---
+title: "Chat apps for ChatGPT, Claude and Copilot"
+system: common
+category: "AI assistants"
+order: 32
+versions: "Windows and macOS"
+shows: "Prompts, replies, file names and account details. Much of the history is held only on the provider's servers."
+tools:
+  - "ccl_chromium_reader"
+  - "Hindsight"
+  - "strings"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `ChatGPT (older Windows builds): %LOCALAPPDATA%\Packages\OpenAI.ChatGPT-Desktop_2p2nqsd0c76g0\LocalCache\Roaming\ChatGPT\IndexedDB\`
+- `ChatGPT (newer Windows builds): %LOCALAPPDATA%\Packages\OpenAI.Codex_*\`
+- `ChatGPT (macOS): ~/Library/Application Support/com.openai.chat/`
+- `Claude: %APPDATA%\Claude\ and ~/Library/Application Support/Claude/`
+- Used in a browser: history, cache and IndexedDB of that browser
+
+## Commands
+
+<Command label="Search a copied store">
+
+```sh
+strings -el -n 8 IndexedDB/https_chatgpt.com_0.indexeddb.leveldb/*.log
+```
+
+</Command>
+
+For structured parsing, open the IndexedDB folder with ccl\_chromium\_reader from Python.
+
+## Caution
+
+Locations change often. One 2025 test found the ChatGPT store was erased at log-off, and newer Mac versions encrypt conversations. The account's data export, or legal process to the provider, is the fuller source.

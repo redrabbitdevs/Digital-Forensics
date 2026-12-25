@@ -1,0 +1,28 @@
+---
+title: "Thumbnails and file indexers"
+system: linux
+category: "User activity"
+order: 14
+versions: "Desktop systems"
+shows: "Images viewed, and names and content of indexed files, including deleted ones."
+tools:
+  - "ExifTool"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `~/.cache/thumbnails/`
+- `~/.thumbnails/` (older)
+- `~/.cache/tracker3/files/` (GNOME)
+- `~/.local/share/baloo/index` (KDE)
+
+## Commands
+
+<Command label="Read original paths">
+
+```sh
+exiftool -r -ThumbURI -ThumbMTime ~/.cache/thumbnails
+```
+
+</Command>

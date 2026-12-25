@@ -1,0 +1,44 @@
+---
+title: "Active Directory database"
+system: windows
+category: "Registry and accounts"
+order: 45
+versions: "Server 2000 and later (domain controllers)"
+shows: "All domain accounts, groups, password hashes and object metadata, including deleted objects."
+tools:
+  - "Impacket"
+  - "DSInternals"
+  - "ntdsutil"
+  - "Dissect"
+---
+
+## Where it is
+
+- `C:\Windows\NTDS\ntds.dit`
+- `C:\Windows\SYSVOL\sysvol\` (group policy and scripts)
+
+## Commands
+
+<Command label="Collect">
+
+```powershell
+ntdsutil "ac i ntds" "ifm" "create full D:\case\ntds" q q
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+impacket-secretsdump -ntds ntds.dit -system SYSTEM LOCAL
+```
+
+</Command>
+
+<Command label="Object change history">
+
+```powershell
+repadmin /showobjmeta . "CN=User,CN=Users,DC=example,DC=com"
+```
+
+</Command>

@@ -1,0 +1,51 @@
+---
+title: "ext2, ext3 and ext4 metadata"
+system: linux
+category: "File system"
+order: 26
+versions: "All"
+shows: "Timestamps for each file, deleted inodes and journal contents. ext4 adds creation time."
+tools:
+  - "The Sleuth Kit"
+  - "debugfs"
+  - "ext4magic"
+  - "extundelete"
+---
+
+## Where it is
+
+- Inode tables and the journal (inode 8)
+
+## Commands
+
+<Command label="Timestamps of one file">
+
+```sh
+sudo debugfs -R 'stat /etc/passwd' /dev/sda1
+```
+
+</Command>
+
+<Command label="Deleted inodes">
+
+```sh
+sudo debugfs -R 'lsdel' /dev/sda1
+```
+
+</Command>
+
+<Command label="Full timeline">
+
+```sh
+fls -r -m / -o 2048 image.dd > body.txt && mactime -b body.txt -d -z UTC > timeline.csv
+```
+
+</Command>
+
+<Command label="Journal">
+
+```sh
+jls -o 2048 image.dd
+```
+
+</Command>

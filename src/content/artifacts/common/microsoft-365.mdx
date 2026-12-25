@@ -1,0 +1,58 @@
+---
+title: "Microsoft 365"
+system: common
+category: "Cloud audit logs"
+order: 28
+versions: "Exchange Online, SharePoint, OneDrive and Teams"
+shows: "Mail access, file downloads and sharing, mailbox rules, administrator changes and app consent."
+tools:
+  - "Microsoft-Extractor-Suite"
+  - "Microsoft-Analyzer-Suite"
+  - "Plaso"
+  - "PowerShell"
+questions:
+  - messages
+---
+
+## Where it is
+
+- Purview portal: Audit (unified audit log)
+- Exchange Online: mailbox audit log, message trace and inbox rules
+
+## Commands
+
+<Command label="Connect">
+
+```sh
+Connect-M365
+```
+
+</Command>
+
+<Command label="Export audit log">
+
+```sh
+Get-UAL -StartDate 2026-01-01 -EndDate 2026-01-31
+```
+
+</Command>
+
+<Command label="Search (Exchange Online shell)">
+
+```sh
+Search-UnifiedAuditLog -StartDate 2026-01-01 -EndDate 2026-01-02 -UserIds user@example.com -ResultSize 5000
+```
+
+</Command>
+
+<Command label="Mailbox rules">
+
+```sh
+Get-InboxRule -Mailbox user@example.com | Format-List Name,Description
+```
+
+</Command>
+
+## Caution
+
+Standard audit records are kept for 180 days. Premium licences keep some for a year. Check that auditing is on for the tenant.

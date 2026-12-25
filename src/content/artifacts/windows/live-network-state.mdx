@@ -1,0 +1,59 @@
+---
+title: "Live network state"
+system: windows
+category: "Network and remote access"
+order: 68
+versions: "NT to 11"
+shows: "Open connections, listening ports, DNS cache and ARP table. Lost at power-off."
+tools:
+  - "netstat"
+  - "TCPView"
+  - "Volatility 3"
+  - "PowerShell"
+---
+
+## Where it is
+
+- Kernel memory
+
+## Commands
+
+<Command label="Connections">
+
+```powershell
+netstat -anob > D:\case\netstat.txt
+```
+
+</Command>
+
+<Command label="DNS cache">
+
+```powershell
+ipconfig /displaydns > D:\case\dns.txt
+```
+
+</Command>
+
+<Command label="ARP and routes">
+
+```powershell
+arp -a & route print
+```
+
+</Command>
+
+<Command label="SMB sessions">
+
+```powershell
+net session & net use
+```
+
+</Command>
+
+<Command label="From memory">
+
+```powershell
+vol -f mem.raw windows.netscan
+```
+
+</Command>

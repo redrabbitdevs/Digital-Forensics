@@ -1,0 +1,32 @@
+---
+title: "Signal, Telegram and other chat apps"
+system: android
+category: "Communications"
+order: 11
+versions: "All"
+shows: "Messages, contacts and media."
+tools:
+  - "ALEAPP"
+  - "Cellebrite Physical Analyzer"
+  - "Magnet AXIOM"
+  - "Oxygen Forensic Detective"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `Signal: /data/data/org.thoughtcrime.securesms/databases/signal.db` (encrypted, key in Android Keystore)
+- `Telegram: /data/data/org.telegram.messenger/files/cache4.db`
+- `Messenger: /data/data/com.facebook.orca/databases/`
+- `Snapchat: /data/data/com.snapchat.android/databases/`
+
+## Commands
+
+<Command label="Parse">
+
+```sh
+python3 aleapp.py -t fs -i /mnt/ffs -o out
+```
+
+</Command>

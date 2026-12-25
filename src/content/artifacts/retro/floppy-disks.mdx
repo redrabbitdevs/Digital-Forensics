@@ -1,0 +1,48 @@
+---
+title: "Floppy disks"
+system: retro
+category: "Reading old media"
+order: 1
+versions: "All systems, 1970s to 2000s"
+shows: "A low-level copy that also captures copy protection, damaged sectors and unusual formats."
+tools:
+  - "Greaseweazle"
+  - "KryoFlux"
+  - "FluxEngine"
+  - "Applesauce"
+  - "HxC Floppy Emulator software"
+---
+
+## Where it is
+
+- `8, 5.25, 3.5 and 3 inch disks`
+
+## Commands
+
+<Command label="Raw flux copy">
+
+```sh
+gw read --revs=3 disk.scp
+```
+
+</Command>
+
+<Command label="PC 1.44 MB image">
+
+```sh
+gw read --format=ibm.1440 disk.img
+```
+
+</Command>
+
+<Command label="Identify an image">
+
+```sh
+file disk.img && disktype disk.img
+```
+
+</Command>
+
+## Caution
+
+Set the write-protect tab first. Clean mouldy disks before reading. Keep the flux file as the master copy.

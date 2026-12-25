@@ -1,0 +1,44 @@
+---
+title: "eBPF programs"
+system: linux
+category: "Persistence"
+order: 24
+versions: "Kernel 4.x and later"
+shows: "Programs attached to kernel events, used by both security tools and rootkits."
+tools:
+  - "bpftool"
+  - "Volatility 3"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- Kernel memory
+- `/sys/fs/bpf/` (pinned objects)
+
+## Commands
+
+<Command label="List live">
+
+```sh
+sudo bpftool prog show
+```
+
+</Command>
+
+<Command label="Attachments live">
+
+```sh
+sudo bpftool perf show
+```
+
+</Command>
+
+<Command label="From memory">
+
+```sh
+vol -f mem.lime linux.ebpf
+```
+
+</Command>

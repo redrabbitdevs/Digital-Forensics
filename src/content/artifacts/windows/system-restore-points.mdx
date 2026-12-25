@@ -1,0 +1,30 @@
+---
+title: "System Restore points"
+system: windows
+category: "File system"
+order: 36
+versions: "Me, XP"
+shows: "Snapshots of registry hives and monitored files, with creation time and reason."
+tools:
+  - "RegRipper"
+  - "Plaso"
+  - "FTK Imager"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `C:\System Volume Information\_restore{GUID}\RP*\` (XP)
+- `C:\_RESTORE\` (Me)
+- `C:\System Volume Information\_restore{GUID}\RP*\rp.log`
+
+## Commands
+
+<Command label="Parse a snapshot hive">
+
+```powershell
+rip.exe -r "RP45\snapshot\_REGISTRY_MACHINE_SYSTEM" -p usbstor
+```
+
+</Command>

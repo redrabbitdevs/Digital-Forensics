@@ -1,0 +1,49 @@
+---
+title: "Desktop chat apps"
+system: common
+category: "Email and messaging"
+order: 20
+versions: "Windows, macOS, Linux"
+shows: "Messages, contacts, shared files and sign-in times. Some databases are encrypted."
+tools:
+  - "ccl_chromium_reader"
+  - "ms_teams_parser"
+  - "DB Browser for SQLite"
+  - "Magnet AXIOM"
+  - "SkypeLogView"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `Teams (new): %LOCALAPPDATA%\Packages\MSTeams_8wekyb3d8bbwe\LocalCache\Microsoft\MSTeams\EBWebView\`
+- `Teams (classic): %APPDATA%\Microsoft\Teams\IndexedDB\`
+- `Slack: %APPDATA%\Slack\IndexedDB\ and ~/Library/Application Support/Slack/`
+- `Discord: %APPDATA%\discord\Cache\ and Local Storage\leveldb\`
+- `Signal: %APPDATA%\Signal\sql\db.sqlite and config.json`
+- `Telegram: %APPDATA%\Telegram Desktop\tdata\`
+- `WhatsApp: %LOCALAPPDATA%\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\`
+- `Skype (classic): %APPDATA%\Skype\<user>\main.db`
+
+## Commands
+
+<Command label="Old Skype messages">
+
+```sh
+sqlite3 main.db "SELECT datetime(timestamp,'unixepoch'), author, body_xml FROM Messages;"
+```
+
+</Command>
+
+<Command label="Teams">
+
+```sh
+ms_teams_parser.exe -f <leveldb-folder> -o teams.json
+```
+
+</Command>
+
+## Caution
+
+Electron and WebView2 apps store data in LevelDB, which keeps deleted records until compaction.

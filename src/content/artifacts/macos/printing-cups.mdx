@@ -1,0 +1,27 @@
+---
+title: "Printing (CUPS)"
+system: macos
+category: "System and network"
+order: 40
+versions: "Mac OS X 10.2 to 26"
+shows: "Print jobs, with user, file title and time."
+tools:
+  - "Text editor"
+  - "mac_apt"
+  - "Plaso"
+---
+
+## Where it is
+
+- `/private/var/spool/cups/`
+- `/private/var/log/cups/access_log`
+
+## Commands
+
+<Command label="List live">
+
+```sh
+sudo ls -la /private/var/spool/cups
+```
+
+</Command>

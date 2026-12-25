@@ -1,0 +1,28 @@
+---
+title: "Phone Link"
+system: windows
+category: "Windows apps and features"
+order: 84
+versions: "10 and 11"
+shows: "Texts, call history, contacts and photo thumbnails synchronised from a linked phone."
+tools:
+  - "DB Browser for SQLite"
+  - "SQLECmd"
+  - "Magnet AXIOM"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `%LOCALAPPDATA%\Packages\Microsoft.YourPhone_8wekyb3d8bbwe\LocalCache\Indexed\{GUID}\System\Database\*.db`
+
+## Commands
+
+<Command label="Find databases (PowerShell)">
+
+```powershell
+Get-ChildItem "$env:LOCALAPPDATA\Packages\Microsoft.YourPhone_8wekyb3d8bbwe" -Recurse -Filter *.db
+```
+
+</Command>

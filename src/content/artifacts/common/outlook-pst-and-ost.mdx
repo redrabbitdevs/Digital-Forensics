@@ -1,0 +1,45 @@
+---
+title: "Outlook PST and OST"
+system: common
+category: "Email and messaging"
+order: 18
+versions: "Windows, macOS"
+shows: "Email, attachments, calendar and contacts, including recoverable deleted items."
+tools:
+  - "libpff"
+  - "readpst"
+  - "Kernel OST Viewer"
+  - "Aid4Mail"
+  - "Magnet AXIOM"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `%USERPROFILE%\Documents\Outlook Files\*.pst`
+- `%LOCALAPPDATA%\Microsoft\Outlook\*.ost and *.pst`
+- `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook\` (opened attachments)
+- `macOS: ~/Library/Group Containers/UBF8T346G9.Office/Outlook/`
+
+## Commands
+
+<Command label="Export all with recovered items">
+
+```sh
+pffexport -m all -t outlook mailbox.ost
+```
+
+</Command>
+
+<Command label="Convert to mbox">
+
+```sh
+readpst -r -D -o out mailbox.pst
+```
+
+</Command>
+
+## Caution
+
+The new Outlook for Windows keeps data mainly in the cloud, with a local cache under %LOCALAPPDATA%\\Microsoft\\Olk.

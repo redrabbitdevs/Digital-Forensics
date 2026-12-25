@@ -1,0 +1,43 @@
+---
+title: "Windows Phone and Windows 10 Mobile"
+system: oldmobile
+category: "Microsoft mobile"
+order: 6
+versions: "7 to 10"
+shows: "Texts, contacts, calls, browsing and app data."
+tools:
+  - "ESEDatabaseView"
+  - "libesedb"
+  - "Cellebrite UFED"
+  - "Windows Phone Internals"
+---
+
+## Where it is
+
+- `\Users\WPCOMMSERVICES\APPDATA\Local\Unistore\store.vol` (8 to 10)
+- `\Users\WPCOMMSERVICES\APPDATA\Local\UserData\Phone` (8 to 10, call history)
+- `\SharedData\Comms\Unistore\data\` (message attachments)
+- `\Application Data\Microsoft\Outlook\Stores\DeviceStore\store.vol` (7)
+- `\Users\DefApps\APPDATA\` (app data)
+
+## Commands
+
+<Command label="Export">
+
+```sh
+esedbexport -t store store.vol
+```
+
+</Command>
+
+<Command label="List tables">
+
+```sh
+esedbinfo store.vol
+```
+
+</Command>
+
+## Caution
+
+Both databases are in ESE format. Published sources also spell the account folder WPCOMMSSERVICES, so check both.
