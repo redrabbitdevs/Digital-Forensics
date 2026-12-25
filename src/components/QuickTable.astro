@@ -2,6 +2,8 @@
 /* The quick table. Each row opens in place to show every location and command (public/table.js). */
 import systems from "../data/systems.json";
 import tools from "../data/tools.json";
+import versions from "../data/versions.json";
+import Pick from "./Pick.astro";
 import { loadArtifacts, loadQuestions, link } from "../lib/artifacts";
 
 const { system = "" } = Astro.props;
@@ -10,15 +12,25 @@ const questions = (await loadQuestions()).filter(({ q }) => list.some((a) => a.e
 const groupOf = (a: any) => system ? a.entry.data.category : a.entry.data.system;
 const groups = [...new Set(list.map(groupOf))];
 const name = (g: string) => system ? g : systems.find((s) => s.id === g)!.name;
+const editions = (versions as Record<string, { id: string; label: string }[]>)[system];
 const reader = (names: string[]) => (names.find((n) => !("builtIn" in (tools as any)[n])) ?? names[0]);
 ---
 <div class="bar">
 <div class="grow"><label for="q">{system ? "Filter this list" : "Search every system"}</label><input id="q" type="search" placeholder="name, path, tool or event ID" autocomplete="off" spellcheck="false"></div>
+{editions && <Pick id="ver" label="Version" any="All versions" options={editions} />}
+{!system && <Pick id="sys" label="System" any="All systems" options={groups.map((g) => ({ id: g, label: name(g) }))} />}
 {questions.length > 0 && <div><label for="ask">Question</label><select id="ask"><option value="">Any</option>{questions.map(({ q }) => <option value={q.id}>{q.data.label}</option>)}</select></div>}
 {system && groups.length > 1 && <div><label for="cat">Category</label><select id="cat"><option value="">All</option>{groups.map((g) => <option>{g}</option>)}</select></div>}
 <button type="button" id="csv">Download CSV</button>
 </div>
 <p class="count"><output id="count" aria-live="polite">{list.length} artifacts</output> <button type="button" id="clear" hidden>Clear filters</button></p>
+{system === "windows" && <div class="moved" id="moved" hidden>
+<h2>Folders before Vista</h2>
+<ul>
+<li>NT and 2000 normally use <code>C:\WINNT</code> instead of <code>C:\Windows</code>.</li>
+<li>User profiles are in <code>C:\WINNT\Profiles</code> on NT 4, and in <code>C:\Documents and Settings</code> on 2000 and XP. A computer upgraded from NT 4 keeps the old folder.</li>
+<li>Event logs are <code>.Evt</code> files with older event IDs. For most Security events, the later ID is the old one plus 4096.</li>
+</ul></div>}
 <table class="quick" id="quick" data-system={system}>
 <thead><tr><th scope="col">Artifact</th><th scope="col">What it shows</th><th scope="col">Main location</th><th scope="col">Read with</th><th scope="col"><span class="vh">Open</span></th></tr></thead>
 {groups.map((g) => <tbody>

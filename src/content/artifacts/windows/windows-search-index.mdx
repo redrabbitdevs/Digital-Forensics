@@ -4,6 +4,7 @@ system: windows
 category: "File and folder access"
 order: 25
 versions: "Vista to 11 (add-on for XP)"
+runsOn: "XP to 11"
 shows: "Names, paths, dates and extracted text of indexed files, email and browser history, including items since deleted."
 tools:
   - "SIDR"
@@ -18,10 +19,11 @@ questions:
 
 ## Where it is
 
-- `C:\ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.edb` (up to 10)
+- `C:\ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.edb` (Vista to 10)
 - `C:\ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.db` (11)
 - `C:\ProgramData\Microsoft\Search\Data\Applications\Windows\Windows-gather.db` (11)
-- `%APPDATA%\Microsoft\Search\Data\Applications\S-1-*\` (roaming profiles)
+- `%APPDATA%\Microsoft\Search\Data\Applications\S-1-*\` (Vista and later; roaming profiles)
+- `C:\Documents and Settings\All Users\Application Data\Microsoft\Search\Data\Applications\Windows\Windows.edb` (XP; add-on)
 
 ## Commands
 

@@ -64,6 +64,7 @@ What to check before you rely on it.
 - Tools must be listed in `src/data/tools.json` and systems in `src/data/systems.json`.
 - Each question on the Investigate page is one MDX file in `src/content/questions/`. It lists the artifacts to start with on each system, and the rows of its comparison table.
 
+- A note such as `(XP)`, `(Vista and later)` or `(2000 and XP; NTFS volumes)` after a Windows or DOS location sets which versions it is shown for. Put the version first. If `versions` names a program instead of a system, add `runsOn: "XP to 11"`. The build stops if a version has no location, or if a Vista folder is listed for XP or earlier.
 - Notes on new system releases and site updates go in `src/pages/changes.mdx`. The build stops if a note names an artifact that does not exist.
 
 The build stops, and names the file, if something is missing or not listed.

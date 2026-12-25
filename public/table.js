@@ -8,9 +8,50 @@
   const nameOf = id => platforms.find(p => p.id === id).name;
   const rows = [...table.querySelectorAll("tr[data-id]")].map(tr => {
     const e = byId.get(tr.dataset.id);
-    return {tr, e, key: [nameOf(e.os), e.cat, e.name, e.ev, e.ver, e.loc.join(" "), e.tool.join(" "), e.cli.join(" "), e.gui, e.note].join(" ").toLowerCase()};
+    return {tr, e, path: tr.querySelector(".path"), at: e.loc, key: [nameOf(e.os), e.cat, e.name, e.ev, e.ver, e.tool.join(" "), e.cli.join(" "), e.gui, e.note].join(" ").toLowerCase()};
   });
-  const state = {q: "", ask: "", cat: ""};
+  const state = {q: "", ask: "", cat: "", ver: "", sys: ""};
+
+  /* Menus with several choices: versions on a system page, systems on the front page */
+  const picks = ["ver", "sys"].filter($).map(id => {
+    const box = $(id), ticks = [...box.querySelectorAll("input")], clear = box.querySelector("button"), now = $(id + "-now");
+    const set = value => {
+      const want = value.split(",");
+      ticks.forEach(t => { t.checked = want.includes(t.value); });
+      const names = ticks.filter(t => t.checked).map(t => t.nextElementSibling.textContent);
+      now.textContent = !names.length ? box.dataset.any : names.length === 1 ? names[0] : names.length + " selected";
+      box.classList.toggle("on", names.length > 0);
+      clear.disabled = !names.length;
+      return ticks.filter(t => t.checked).map(t => t.value).join(",");
+    };
+    ticks.forEach(t => t.addEventListener("change", () => change({[id]: set(ticks.filter(x => x.checked).map(x => x.value).join(","))})));
+    clear.addEventListener("click", () => { change({[id]: set("")}); ticks[0].focus(); });
+    box.addEventListener("keydown", ev => { if (ev.key === "Escape" && box.open) { box.open = false; box.querySelector("summary").focus(); } });
+    document.addEventListener("click", ev => { if (!box.contains(ev.target)) box.open = false; });
+    box.addEventListener("focusout", ev => { if (ev.relatedTarget && !box.contains(ev.relatedTarget)) box.open = false; });
+    return {id, set};
+  });
+
+  /* The locations that apply to the chosen versions. NT and 2000 keep Windows in C:\WINNT. */
+  const chosen = () => state.ver ? state.ver.split(",") : [];
+  const places = e => {
+    const v = chosen();
+    if (!v.length || !e.at) return e.loc;
+    const old = v.every(x => x === "nt" || x === "2000");
+    return e.loc.filter((l, i) => e.at[i].some(x => v.includes(x))).map(l => old ? l.replace(/^C:\\Windows\\/, "C:\\WINNT\\") : l);
+  };
+  let last = "";
+  const relocate = () => {
+    if (state.ver === last) return;
+    last = state.ver;
+    for (const r of rows) {
+      r.at = places(r.e);
+      r.path.textContent = r.at[0] || "";
+      if (r.at.length > 1) r.path.append(el("small", "", `and ${r.at.length - 1} more`));
+      if (r.tr.nextElementSibling?.classList.contains("open")) { toggle(r.tr, false); toggle(r.tr, true); }
+    }
+    if ($("moved")) $("moved").hidden = !chosen().some(x => ["nt", "2000", "xp"].includes(x));
+  };
   let shown = [];
 
   /* Links from the first version of this site: #tools, #windows-amcache, #os=windows&cat=..&ask=0 */
@@ -30,8 +71,10 @@
     const tr = el("tr", "open"), td = tr.insertCell();
     td.colSpan = 5;
     const box = el("div", "detail"), left = el("div"), right = el("div"), ul = el("ul");
-    e.loc.forEach(l => ul.append(el("li", "path", l)));
+    const here = places(e), others = e.loc.length - here.length;
+    here.forEach(l => ul.append(el("li", "path", l)));
     left.append(el("h3", "", "Where it is"), ul);
+    if (others) left.append(el("p", "", others === 1 ? "1 location for other versions is not shown." : `${others} locations for other versions are not shown.`));
     if (e.note) left.append(el("h3", "warn", "Caution"), el("p", "", e.note));
     right.append(el("h3", "", "Commands"));
     e.cli.forEach(([label, code]) => {
@@ -56,9 +99,13 @@
 
   const draw = () => {
     const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const v = chosen(), systems = state.sys ? state.sys.split(",") : [];
+    relocate();
     shown = [];
-    for (const {tr, e, key} of rows) {
-      const ok = (!state.cat || e.cat === state.cat) && (!state.ask || e.ask.includes(state.ask)) && words.every(w => key.includes(w));
+    for (const {tr, e, key, at} of rows) {
+      const text = words.length ? key + " " + at.join(" ").toLowerCase() : "";
+      const ok = (!state.cat || e.cat === state.cat) && (!state.ask || e.ask.includes(state.ask)) && words.every(w => text.includes(w))
+        && (!v.length || e.on.some(x => v.includes(x))) && (!systems.length || systems.includes(e.os));
       if (!ok && !tr.hidden) toggle(tr, false);
       tr.hidden = !ok;
       if (ok) shown.push(e);
@@ -66,7 +113,7 @@
     for (const body of table.tBodies) body.hidden = !body.querySelector("tr[data-id]:not([hidden])");
     $("count").textContent = shown.length + (shown.length === 1 ? " artifact" : " artifacts");
     table.hidden = !shown.length; $("empty").hidden = shown.length > 0;
-    $("clear").hidden = !(state.q || state.ask || state.cat);
+    $("clear").hidden = !Object.values(state).some(Boolean);
     if ($("wider")) $("wider").href = base + (state.q ? "#" + new URLSearchParams({q: state.q}) : "");
     document.querySelectorAll(".side a[data-cat]").forEach(a => a.dataset.cat === state.cat ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   };
@@ -82,6 +129,7 @@
     $("q").value = state.q;
     if ($("ask")) { $("ask").value = state.ask; if ($("ask").selectedIndex < 0) $("ask").value = state.ask = ""; }
     if ($("cat")) $("cat").value = state.cat;
+    picks.forEach(({id, set}) => { state[id] = set(p.get(id) || ""); });
     draw();
   };
   const change = o => {
@@ -96,13 +144,14 @@
   $("cat")?.addEventListener("change", ev => change({cat: ev.target.value}));
   $("clear").addEventListener("click", () => {
     $("q").value = ""; if ($("ask")) $("ask").value = ""; if ($("cat")) $("cat").value = "";
-    change({q: "", ask: "", cat: ""}); $("q").focus();
+    picks.forEach(({set}) => set(""));
+    change({q: "", ask: "", cat: "", ver: "", sys: ""}); $("q").focus();
   });
   $("csv").addEventListener("click", () => {
     /* A leading = + - or @ would run as a formula in a spreadsheet, so those cells get a leading apostrophe. */
     const cell = s => `"${String(s).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
     const out = [["System", "Category", "Artifact", "Versions", "Evidence", "Locations", "Programs", "Commands", "Caution"]].concat(
-      shown.map(e => [nameOf(e.os), e.cat, e.name, e.ver, e.ev, e.loc.join("\n"), e.tool.join(", "), e.cli.map(c => c.join(": ")).join("\n") || e.gui, e.note]));
+      shown.map(e => [nameOf(e.os), e.cat, e.name, e.ver, e.ev, places(e).join("\n"), e.tool.join(", "), e.cli.map(c => c.join(": ")).join("\n") || e.gui, e.note]));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\ufeff" + out.map(r => r.map(cell).join(",")).join("\r\n")], {type: "text/csv"}));
     a.download = "forensic-artifacts.csv"; a.click();

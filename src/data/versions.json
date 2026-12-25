@@ -1,0 +1,19 @@
+{
+  "windows": [
+    { "id": "nt", "label": "NT 3.1 to 4.0" },
+    { "id": "2000", "label": "2000" },
+    { "id": "xp", "label": "XP, Server 2003" },
+    { "id": "vista", "label": "Vista, Server 2008" },
+    { "id": "7", "label": "7, Server 2008 R2" },
+    { "id": "8", "label": "8, Server 2012" },
+    { "id": "10", "label": "10, Server 2016 to 2022" },
+    { "id": "11", "label": "11, Server 2025" }
+  ],
+  "dos9x": [
+    { "id": "dos", "label": "DOS" },
+    { "id": "win3", "label": "Windows 1 to 3.11" },
+    { "id": "95", "label": "95" },
+    { "id": "98", "label": "98" },
+    { "id": "me", "label": "Me" }
+  ]
+}

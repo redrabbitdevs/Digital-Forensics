@@ -4,6 +4,7 @@ system: windows
 category: "Program execution"
 order: 15
 versions: "Computers managed with Configuration Manager (SCCM) or Intune"
+runsOn: "XP to 11"
 shows: "Recently used programs with last user, launch count and last run time, plus software, scripts and commands pushed to the computer."
 tools:
   - "python-cim"
@@ -19,8 +20,8 @@ questions:
 - `C:\Windows\System32\wbem\Repository\OBJECTS.DATA` (CCM\_RecentlyUsedApps)
 - `C:\Windows\CCM\Logs\*.log`
 - `C:\Windows\ccmcache\` (downloaded packages)
-- `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\IntuneManagementExtension*.log`
-- `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AgentExecutor.log`
+- `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\IntuneManagementExtension*.log` (10 and later)
+- `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AgentExecutor.log` (10 and later)
 
 ## Commands
 

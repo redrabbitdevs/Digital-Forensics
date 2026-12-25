@@ -3,7 +3,7 @@ title: "DNS Server"
 system: windows
 category: "Server roles"
 order: 92
-versions: "Server 2003 and later"
+versions: "Server 2000 and later"
 shows: "Names that computers looked up, and changes to zones and records."
 tools:
   - "PowerShell"
@@ -14,8 +14,9 @@ tools:
 ## Where it is
 
 - `C:\Windows\System32\dns\` (zone files and dns.log, if debug logging is on)
-- `C:\Windows\System32\winevt\Logs\Microsoft-Windows-DNSServer%4Audit.evtx`
-- `C:\Windows\System32\winevt\Logs\Microsoft-Windows-DNSServer%4Analytical.etl` (off by default)
+- `C:\Windows\System32\winevt\Logs\Microsoft-Windows-DNSServer%4Audit.evtx` (Server 2012 R2 and later)
+- `C:\Windows\System32\winevt\Logs\Microsoft-Windows-DNSServer%4Analytical.etl` (Server 2012 R2 and later; off by default)
+- `C:\Windows\System32\config\DnsEvent.Evt` (2000 and Server 2003)
 
 ## Commands
 

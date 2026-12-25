@@ -496,6 +496,9 @@
 "ForensicArtifacts",
 "Dissect"
 ],
+"windows-scheduled-tasks": [
+"Dissect"
+],
 "windows-setupapi-device-logs": [
 "ForensicArtifacts"
 ],

@@ -4,6 +4,7 @@ system: windows
 category: "File and folder access"
 order: 22
 versions: "Office 2007 and later"
+runsOn: "XP to 11"
 shows: "Documents opened in each Office application, last reading position, and files where the user enabled editing or macros."
 tools:
   - "Registry Explorer"
@@ -19,7 +20,7 @@ questions:
 - `NTUSER.DAT\Software\Microsoft\Office\<version>\<app>\File MRU`
 - `NTUSER.DAT\Software\Microsoft\Office\<version>\<app>\User MRU\*\File MRU`
 - `NTUSER.DAT\Software\Microsoft\Office\<version>\<app>\Security\Trusted Documents\TrustRecords`
-- `C:\Windows\System32\winevt\Logs\OAlerts.evtx`
+- `C:\Windows\System32\winevt\Logs\OAlerts.evtx` (Vista and later)
 
 ## Commands
 
