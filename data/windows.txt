@@ -32,11 +32,14 @@ e: Path, SHA-1, size, publisher and link date for executables, plus installed pr
 l: C:\Windows\AppCompat\Programs\Amcache.hve
 l: C:\Windows\AppCompat\Programs\Amcache.hve.LOG1
 l: C:\Windows\AppCompat\Programs\Amcache.hve.LOG2
-t: AmcacheParser, RegRipper, Volatility 3, Dissect
+l: C:\Windows\AppCompat\Programs\Inventory*.db (SQLite, 26H1 and later)
+t: AmcacheParser, RegRipper, Volatility 3, Dissect, DB Browser for SQLite
 c: Collect (locked file) | esentutl.exe /y /vss C:\Windows\AppCompat\Programs\Amcache.hve /d D:\case\Amcache.hve
 c: Parse | AmcacheParser.exe -f D:\case\Amcache.hve -i --csv D:\case\out
 c: Parse from image | target-query -f amcache image.E01
-n: Shows presence rather than proving execution. The SHA-1 covers only the first 31,457,280 bytes, so it will not match the full hash of larger files.
+c: List the SQLite files (PowerShell) | Get-ChildItem C:\Windows\AppCompat\Programs\Inventory*.db*
+c: List tables | sqlite3 -readonly <copied Inventory file>.db ".tables"
+n: Shows presence rather than proving execution. The SHA-1 covers only the first 31,457,280 bytes, so it will not match the full hash of larger files. From Windows 11 26H1, most of the inventory is in SQLite files beside the hive, and one report found them on 25H2 as well. Collect the whole folder, with any -wal files, and use AmcacheParser 2026.10 or later. Tools that read only the hive, including Dissect 3.25.1, miss most entries.
 ### RecentFileCache.bcf
 v: 7, Server 2008 R2
 e: Paths of executables recently seen by the Application Experience service. Predecessor of Amcache.
@@ -267,7 +270,7 @@ l: <backup drive>\WindowsImageBackup\ (system image, .vhdx)
 t: ESEDatabaseView, libesedb, Plaso
 c: Export tables | esedbexport -t filehistory Catalog1.edb
 c: Timeline | log2timeline.py --parsers esedb/file_history --storage-file fh.plaso Catalog1.edb
-n: Off by default. The backup drive is often a USB disk or network share, so ask for it. Records can hold the USN of the source file, which links them to $UsnJrnl.
+n: File History is off by default. The backup drive is often a USB disk or network share, so ask for it. Records can hold the USN of the source file, which links them to $UsnJrnl. Windows settings backup, a separate feature, is on by default for eligible work computers from 26H2.
 ### Everything search index
 v: Computers with voidtools Everything
 e: Names, paths, sizes and dates of every file on indexed drives when the index was last saved, including drives no longer attached.
@@ -385,6 +388,7 @@ t: RegRipper, RECmd, Dissect
 c: View live | systeminfo
 c: View live | reg query HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation
 c: Summarise image | target-info image.E01
+n: ProductName still reads Windows 10 on Windows 11, so go by CurrentBuild. Build 22000 or higher is Windows 11.
 ### Local accounts (SAM)
 v: NT to 11
 e: Local users, group membership, last logon, password change and failed logon times, and password hashes.
@@ -397,6 +401,17 @@ c: Parse accounts | rip.exe -r D:\case\SAM -p samparse
 c: Extract hashes offline | impacket-secretsdump -sam SAM -system SYSTEM -security SECURITY LOCAL
 c: Parse from memory | vol -f mem.raw windows.registry.hashdump
 n: Handle hashes only under your legal authority.
+### Administrator protection
+v: 11 24H2 and later, where turned on
+e: Which programs a user ran with administrator rights, whether the request was approved, and the hidden administrator account used.
+l: ETW provider Microsoft-Windows-LUA {93c05d69-51a3-485e-877f-1806a8731346}: 15031 approved, 15032 denied or failed
+l: SAM\Domains\Account\Users (hidden account, linked by ShadowAccountBackLinkSid)
+l: SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList
+t: RECmd, RegRipper, Built-in commands
+c: Record elevations from now on | logman start AdminProtectionTrace -p {93c05d69-51a3-485e-877f-1806a8731346} -ets
+c: Stop recording | logman stop AdminProtectionTrace -ets
+c: List profiles | reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList" /s /v ProfileImagePath
+n: The two events are kept only if a trace was already collecting them. Elevated programs run under a separate account with its own profile, so check every profile on the computer, not only the person's own. The hidden account and registry value come from secondary sources. Reports differ on which releases have the feature, so check the computer itself.
 ### DPAPI, Credential Manager and LSA secrets
 v: 2000 to 11
 e: Saved Wi-Fi, browser, RDP and web credentials, and service account passwords.
@@ -461,7 +476,8 @@ l: Microsoft-Windows-Sysmon%4Operational.evtx: 1 process, 3 network, 11 file, 13
 t: EvtxECmd, Sysmon, Hayabusa, Chainsaw
 c: Query (PowerShell) | Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=1} -MaxEvents 50 | Format-List TimeCreated,Message
 c: Check audit policy | auditpol /get /category:*
-n: Sysmon records nothing unless it was installed and set up before the event. Recent Windows 11 versions offer it as a built-in optional feature.
+c: Check for built-in Sysmon (PowerShell) | Get-WindowsOptionalFeature -Online -FeatureName Sysmon
+n: Sysmon records nothing unless it was installed and set up before the event. Windows 11 25H2 and later include it as an optional feature that is off by default, and it writes to the same log.
 ### Log clearing and tampering
 v: Vista to 11
 e: Evidence that someone cleared logs or changed audit settings.
@@ -476,6 +492,7 @@ e: When the machine was on, slept, crashed or was restarted, and by whom.
 l: System.evtx: 6005 log start, 6006 clean stop, 6008 unexpected stop, 1074 user restart, 41 kernel power, 42 sleep, 107 resume
 t: EvtxECmd, TurnedOnTimesView
 c: Query live | wevtutil qe System /q:"*[System[(EventID=1074 or EventID=6005 or EventID=6006 or EventID=6008)]]" /rd:true /f:text
+n: Do not date the 26H2 update from System event 12. In one test it still gave build 26100 after the update.
 ### Windows Error Reporting and crash dumps
 v: XP to 11
 e: Programs that crashed, with path, modules, SHA-1 and time. Can reveal malware or exploited services.
@@ -581,7 +598,7 @@ l: %USERPROFILE%\Documents\PowerShell_transcript.*.txt or the folder set by poli
 t: EvtxECmd, block-parser, Hayabusa, Chainsaw, Plaso
 c: Query (PowerShell) | Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-PowerShell/Operational'; Id=4104} | Select-Object TimeCreated,Message
 c: Decode Base64 found in events | hayabusa.exe extract-base64 -d D:\case\evtx -o base64.csv
-n: Suspicious script blocks are logged even when script block logging is not enabled.
+n: Suspicious script blocks are logged even when script block logging is not enabled. Attackers used PowerShell 2.0 to avoid these logs. Windows 11 25H2 and later no longer include it.
 ### Command Prompt history in memory
 v: NT to 11
 e: Commands typed in cmd.exe and their output. Not saved to disk by default.
@@ -833,6 +850,17 @@ t: RECmd, RegRipper, ESEDatabaseView, Dissect
 c: List live | reg query HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall /s /v DisplayName
 c: Updates live (PowerShell) | Get-HotFix | Sort-Object InstalledOn
 c: Parse from image | target-query -f wua_history image.E01
+### Windows.old and feature updates
+v: 10 and 11
+e: The state of the system before a large update, including old event logs, Prefetch, registry hives and Amcache.
+l: C:\Windows.old\
+l: C:\$WINDOWS.~BT\
+l: C:\Windows\Panther\ (setup logs)
+l: SYSTEM\Setup\Source OS (Updated on ...) keys (earlier versions and install dates)
+t: RECmd, RegRipper, Text editor, Built-in commands
+c: Past upgrades | reg query HKLM\SYSTEM\Setup /s /f "Source OS" /k
+c: Days before Windows.old can be removed | dism /Online /Get-OSUninstallWindow
+n: An upgrade from installation media starts Prefetch, BAM, PCA and most event logs again, so a short history may be the update and not tampering. Windows.old is normally removed after 10 days; collect it early. The small 26H2 update for 24H2 and 25H2 left these files in place in one test.
 
 ## Memory and paging
 ### Page, swap and hibernation files

@@ -1,6 +1,6 @@
 ## Logs
 ### Unified logs
-v: macOS 10.12 to 26
+v: macOS 10.12 to 27
 e: System-wide log of process activity, logons, network changes, USB devices, app launches and more.
 l: /private/var/db/diagnostics/Persist/*.tracev3
 l: /private/var/db/diagnostics/Special/*.tracev3
@@ -11,7 +11,7 @@ c: Collect live | sudo log collect --output /Volumes/case/system.logarchive
 c: Query | log show --archive system.logarchive --info --debug --style ndjson --predicate 'process == "sudo"'
 c: Query live | log show --last 1d --predicate 'eventMessage CONTAINS "USBMSC"'
 c: Parse on any platform | unifiedlog_iterator --mode log-archive --input system.logarchive --output out.csv --format csv
-n: Retention ranges from hours to about 30 days, depending on volume and log type. Private values are masked as <private>.
+n: Collect this first. The space for the log has not grown, and one macOS 27 test Mac kept under a day of entries where it once kept about 20 days. Time Machine backups and local snapshots can hold older copies. Private values are masked as <private>.
 ### Apple System Log and text logs
 v: Mac OS X 10.4 to 26 (ASL mostly before 10.12)
 e: Logons, software installs, Wi-Fi changes and daemon messages on older systems. install.log is still used today.
@@ -56,24 +56,25 @@ l: ~/Library/Application Support/Knowledge/knowledgeC.db
 l: /private/var/db/CoreDuet/Knowledge/knowledgeC.db
 t: APOLLO, mac_apt, DB Browser for SQLite, Plaso
 c: App usage | sqlite3 knowledgeC.db "SELECT datetime(ZSTARTDATE+978307200,'unixepoch') s, datetime(ZENDDATE+978307200,'unixepoch') e, ZVALUESTRING FROM ZOBJECT WHERE ZSTREAMNAME='/app/usage' ORDER BY s;"
-n: Much of this moved to Biome from macOS 13, so parse both.
+n: Much of this moved to Biome from macOS 13, so parse both. Tools written for macOS 27 still read both.
 ### Biome streams
-v: macOS 12 to 26
-e: App launches, focus, notifications, Safari activity, media, device connections and, on macOS 26, menu selections.
+v: macOS 12 to 27
+e: App launches, focus, notifications, Safari activity, media, device connections and, from macOS 26, menu selections.
 l: ~/Library/Biome/streams/public/
 l: ~/Library/Biome/streams/restricted/
 l: /private/var/db/biome/streams/
-l: ~/Library/Biome/streams/restricted/App.MenuItem/local/ (26)
+l: ~/Library/Biome/streams/restricted/App.MenuItem/local/ (26 and later)
 t: ccl_segb, mac_apt, iLEAPP, Magnet AXIOM
 c: List streams | sudo find ~/Library/Biome /private/var/db/biome -type f -path '*local*'
 c: Quick look | strings -a <segb-file> | less
 n: Files use Apple's SEGB container with protobuf data. The format changed between releases, so check that your tool supports the version.
 ### Screen Time
-v: macOS 10.15 to 26
+v: macOS 10.15 to 27
 e: App and website use by hour, notifications and device pickups.
 l: /private/var/folders/<xx>/<hash>/0/com.apple.ScreenTimeAgent/Store/RMAdminStore-Local.sqlite
 t: mac_apt, DB Browser for SQLite, APOLLO
 c: Locate | sudo find /private/var/folders -name 'RMAdminStore-*.sqlite'
+n: On macOS 27, open-source tools also read a Biome stream named ScreenTime.AppUsage, which one of them found closest to the totals Apple shows.
 ### interactionC
 v: macOS 10.12 to 26
 e: Contacts the user interacted with by message, mail or call, with counts and times.
@@ -185,7 +186,7 @@ l: ~/Library/Mobile Documents/com~apple~CloudDocs/.Trash/
 t: Finder, mac_apt
 c: List | ls -laT ~/.Trash
 ### APFS snapshots and Time Machine
-v: Mac OS X 10.5 to 26 (local APFS snapshots from 10.13)
+v: Mac OS X 10.5 to 27 (local APFS snapshots from 10.13)
 e: Earlier versions of files and databases, going back hours to years.
 l: APFS volume snapshots
 l: /Library/Preferences/com.apple.TimeMachine.plist
@@ -195,6 +196,7 @@ c: List live | tmutil listlocalsnapshots /
 c: List backups | tmutil listbackups
 c: Mount a snapshot | mount_apfs -o ro -s <snapshot-name> /System/Volumes/Data /tmp/snap
 c: Inspect image | fsapfsinfo -o <offset> image.dd
+n: macOS 27 cannot connect to AFP shares, so it no longer backs up to a Time Capsule. An old Time Capsule or NAS can still hold backups from earlier versions.
 ### Document versions
 v: Mac OS X 10.7 to 26
 e: Earlier saved versions of documents from apps such as TextEdit and Pages.
@@ -223,14 +225,15 @@ c: List live | sudo launchctl print system
 c: Read | plutil -p /Library/LaunchDaemons/com.example.plist
 c: Parse from image | python3 mac_apt.py -o out -c E01 image.E01 AUTOSTART
 ### Login items and Background Task Management
-v: Mac OS X 10.0 to 26 (BTM from 13)
+v: Mac OS X 10.0 to 27 (BTM from 13)
 e: Items that open at logon, with developer, path and approval state.
 l: /private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v*.btm (13 and later)
 l: ~/Library/Application Support/com.apple.backgroundtaskmanagementagent/backgrounditems.btm (10.13 to 12)
 l: ~/Library/Preferences/com.apple.loginitems.plist (10.12 and earlier)
+l: /private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v18-<user UUID>.btm (27, one per account)
 t: sfltool, DumpBTM, KnockKnock, Plaso
 c: List live | sudo sfltool dumpbtm > btm.txt
-n: The number in the BTM file name changes between releases, so collect with a wildcard.
+n: The number in the BTM file name changes between releases, so collect with a wildcard. macOS 27 uses version 18 and moves the items into one file per account, so a tool that reads only BackgroundItems-v18.btm shows nothing. Plaso lists support for versions 3 to 9 only. Files from before an upgrade stay on disk.
 ### Cron, at, periodic and emond
 v: Mac OS X 10.0 to 26 (emond removed in 13)
 e: Scheduled jobs and event rules.
@@ -262,13 +265,15 @@ c: Enrolment | profiles status -type enrollment
 
 ## Accounts, security and permissions
 ### TCC privacy database
-v: Mac OS X 10.8 to 26
+v: Mac OS X 10.8 to 27
 e: Which apps were allowed or denied access to the camera, microphone, files, screen recording and accessibility.
 l: /Library/Application Support/com.apple.TCC/TCC.db
-l: ~/Library/Application Support/com.apple.TCC/TCC.db
+l: ~/Library/Application Support/com.apple.TCC/TCC.db (26 and earlier)
+l: /private/var/containers/Data/ProtectedSystem/<UUID>/Data/Library/Application Support/com.apple.TCC/TCC.db (27, per user)
 t: DB Browser for SQLite, mac_apt, Plaso
 c: Read (11 and later) | sqlite3 TCC.db "SELECT service, client, auth_value, datetime(last_modified,'unixepoch') FROM access ORDER BY last_modified DESC;"
-n: auth_value 0 is denied and 2 is allowed. Terminal needs Full Disk Access to read this live.
+c: Find user databases in a mounted image (27) | sudo find /Volumes/image/private/var/containers/Data/ProtectedSystem -name TCC.db
+n: auth_value 0 is denied and 2 is allowed. Terminal needs Full Disk Access to read the system database live. On macOS 27, researchers report that even Full Disk Access does not open the user database, so a missing file in the old place is normal. macOS 27 also protects the Application Support folders of some other apps, so check live copies for gaps.
 ### Keychains
 v: Mac OS X 10.0 to 26
 e: Saved passwords, Wi-Fi keys, certificates and app tokens.
@@ -309,11 +314,11 @@ t: fdesetup, diskutil, libfsapfs, Passware Kit, Elcomsoft Forensic Disk Decrypto
 c: Status live | fdesetup status
 c: Users who can unlock | sudo fdesetup list
 c: APFS layout | diskutil apfs list
-n: Macs with a T2 chip or Apple silicon encrypt storage in hardware. Removing the storage does not give readable data; image the Mac while running or through share disk mode.
+n: Macs with a T2 chip or Apple silicon encrypt storage in hardware. Removing the storage does not give readable data; image the Mac while running or through share disk mode. Setup turns FileVault on by default from macOS 26.4. The recovery key may be saved in the Passwords app, so look on the owner's other Apple devices too.
 
 ## System and network
 ### System version and installs
-v: Mac OS X 10.0 to 26
+v: Mac OS X 10.0 to 27
 e: macOS version, install dates, and software installed by package or update.
 l: /System/Library/CoreServices/SystemVersion.plist
 l: /Library/Receipts/InstallHistory.plist
@@ -323,6 +328,7 @@ t: sw_vers, pkgutil, system_profiler, mac_apt
 c: Version | sw_vers
 c: Install history | plutil -p /Library/Receipts/InstallHistory.plist
 c: Installed apps | system_profiler SPApplicationsDataType -xml > apps.plist
+n: macOS 27 runs only on Apple silicon. An Intel Mac cannot be running anything later than macOS 26.
 ### Wi-Fi networks
 v: Mac OS X 10.0 to 26
 e: Known networks, when they were added and last joined, and channel or BSSID data.
@@ -390,13 +396,13 @@ n: Homebrew installs do not appear in InstallHistory.plist.
 
 ## Apple apps
 ### Messages
-v: Mac OS X 10.8 to 26
+v: Mac OS X 10.8 to 27
 e: iMessage and SMS conversations and attachments.
 l: ~/Library/Messages/chat.db
 l: ~/Library/Messages/Attachments/
 t: DB Browser for SQLite, mac_apt, Plaso
 c: Read | sqlite3 chat.db "SELECT datetime(m.date/1000000000+978307200,'unixepoch'), h.id, m.is_from_me, m.text FROM message m LEFT JOIN handle h ON m.handle_id=h.ROWID ORDER BY m.date;"
-n: On newer releases the text column is often empty and the content is in attributedBody. Collect chat.db-wal as well.
+n: On newer releases the text column is often empty and the content is in attributedBody. Collect chat.db-wal as well. In tests on macOS 27.2.1 and 27.3, unsent messages were marked in message_summary_info while date_retracted stayed at 0.
 ### Mail
 v: Mac OS X 10.0 to 26
 e: Messages, attachments and accounts.
@@ -416,12 +422,15 @@ l: ~/Library/Application Support/AddressBook/AddressBook-v22.abcddb
 t: Apple Cloud Notes Parser, mac_apt, DB Browser for SQLite
 c: Parse notes | ruby notes_cloud_ripper.rb --file NoteStore.sqlite
 ### Photos
-v: Mac OS X 10.10 to 26
+v: Mac OS X 10.10 to 27
 e: Images, location, faces, albums, import source and deletion state.
 l: ~/Pictures/Photos Library.photoslibrary/database/Photos.sqlite
 l: ~/Pictures/Photos Library.photoslibrary/originals/
+l: ~/Pictures/Photos Library.photoslibrary/database/search/psi.sqlite (26 and earlier)
+l: ~/Pictures/Photos Library.photoslibrary/database/search/leo.sqlite (27)
 t: osxphotos, DB Browser for SQLite, ExifTool
 c: Export metadata | osxphotos query --library "Photos Library.photoslibrary" --json > photos.json
+n: Album table names change between releases: Z_34ASSETS in 27.0 and Z_35ASSETS in 27.3. Update osxphotos before you use it on a macOS 27 library, and check any query you wrote by hand.
 ### Call history and FaceTime
 v: Mac OS X 10.10 to 26
 e: Calls relayed from an iPhone and FaceTime calls.

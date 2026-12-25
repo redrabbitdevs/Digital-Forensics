@@ -2,7 +2,7 @@
 7-Zip | Open source | https://www.7-zip.org/ | Opens archives and disk images such as VHDX
 Aid4Mail | Commercial | https://www.aid4mail.com/ | Converts and searches mail from many formats
 ALEAPP | Open source | https://github.com/abrignoni/ALEAPP | Parses Android logs, databases and app data into a report
-AmcacheParser | Free | https://ericzimmerman.github.io/ | Parses Amcache.hve
+AmcacheParser | Free | https://ericzimmerman.github.io/ | Parses Amcache.hve and the newer Inventory databases
 amitools | Open source | https://github.com/cnvogelg/amitools | Reads Amiga floppy and hard disk images
 analyzeMFT | Open source | https://github.com/rowingdude/analyzeMFT | Parses the NTFS $MFT
 Android Backup Extractor | Open source | https://github.com/nelenkov/android-backup-extractor | Unpacks ADB backup files

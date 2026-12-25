@@ -373,8 +373,13 @@
 "ForensicArtifacts",
 "Dissect"
 ],
+"windows-administrator-protection": [
+"ForensicArtifacts",
+"Dissect"
+],
 "windows-amcache": [
 "ForensicArtifacts",
+"Plaso",
 "Dissect"
 ],
 "windows-bam-and-dam": [

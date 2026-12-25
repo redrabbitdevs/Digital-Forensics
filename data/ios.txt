@@ -21,7 +21,7 @@ t: Magnet GrayKey, Cellebrite UFED, Elcomsoft iOS Forensic Toolkit, UFADE, iLEAP
 c: Parse | python3 ileapp.py -t zip -i ffs.zip -o out
 c: Check for spyware | mvt-ios check-fs --output out /mnt/ffs
 g: Extraction is run from the vendor's own interface or toolkit. Supported models and versions change monthly, so check the vendor list.
-n: Boot-ROM flaws cannot be patched on devices already sold. checkm8 covers A5 to A11 chips. usbliter8, published in June 2026, covers A12 and A13 (iPhone XS, XR and 11 families). Neither gives the passcode by itself.
+n: Boot-ROM flaws cannot be patched on devices already sold. checkm8 covers A5 to A11 chips. usbliter8, published in June 2026, covers A12 and A13 (iPhone XS, XR and 11 families). Neither gives the passcode by itself. On iOS 27.0 to 27.3, Elcomsoft's agent gets app data and some system databases, not the full file system. It needs the passcode, and messages, call logs and the keychain still come from a backup. The iOS 27 recovery menu has its own Wi-Fi support, so keep the device shielded there too.
 ### Sysdiagnose and unified logs
 v: iOS 9 and later (unified logs from iOS 10)
 e: Recent system activity, processes, power, network and Wi-Fi state, without a jailbreak.
@@ -41,7 +41,7 @@ l: Apple servers (legal process or user consent)
 l: privacy.apple.com (user export)
 t: Elcomsoft Phone Breaker, Cellebrite UFED, Magnet AXIOM
 g: No standard command-line route. Use legal process, the user's own export, or a vendor tool with credentials.
-n: Advanced Data Protection encrypts most iCloud content end to end, so Apple cannot supply it.
+n: Advanced Data Protection encrypts most iCloud content end to end, so Apple cannot supply it. Apple uses a new storage format for backups when every device on the account runs iOS 26 or 27, so use a current tool version (Phone Breaker 11.05 or later).
 
 ## Communications
 ### SMS, iMessage and RCS
@@ -109,7 +109,7 @@ l: /private/var/mobile/Library/Biome/streams/restricted/
 l: /private/var/db/biome/streams/
 t: iLEAPP, ccl_segb, Magnet AXIOM, Cellebrite Physical Analyzer
 c: Parse | python3 ileapp.py -t fs -i /mnt/ffs -o out
-n: Files use the SEGB format, which changed in iOS 17. Recent devices can hold hundreds of streams and most tools read only some of them.
+n: Files use the SEGB format, which changed in iOS 17. Recent devices can hold hundreds of streams and most tools read only some of them. iOS 27 adds App.ExtensionUsage, which records app extensions in use.
 ### PowerLog
 v: iOS 8 and later
 e: Battery, app use, screen, camera, audio and process activity for about a week, plus older archives.
@@ -236,7 +236,7 @@ l: /private/var/mobile/Media/PhotoData/Thumbnails/
 t: iLEAPP, ExifTool, DB Browser for SQLite
 c: Read | sqlite3 Photos.sqlite "SELECT datetime(ZDATECREATED+978307200,'unixepoch'), ZDIRECTORY, ZFILENAME, ZLATITUDE, ZLONGITUDE, ZTRASHEDSTATE FROM ZASSET;"
 c: Pull live | idevicepair validate && ifuse /mnt/iphone
-n: The table was named ZGENERICASSET before iOS 14. Deleted items stay for about 30 days.
+n: The table was named ZGENERICASSET before iOS 14. Deleted items stay for about 30 days. iOS 27 renumbered the join tables, so older album and sharing queries fail or read the wrong table. Use a current iLEAPP.
 ### Safari and WebKit
 v: All
 e: History, open tabs, searches and website data, including pages opened inside other apps.
