@@ -1,0 +1,496 @@
+## Logs
+### Unified logs
+v: macOS 10.12 to 27
+e: System-wide log of process activity, logons, network changes, USB devices, app launches and more.
+l: /private/var/db/diagnostics/Persist/*.tracev3
+l: /private/var/db/diagnostics/Special/*.tracev3
+l: /private/var/db/diagnostics/Signpost/*.tracev3
+l: /private/var/db/uuidtext/
+t: log, macos-UnifiedLogs, mac_apt, Plaso
+c: Collect live | sudo log collect --output /Volumes/case/system.logarchive
+c: Query | log show --archive system.logarchive --info --debug --style ndjson --predicate 'process == "sudo"'
+c: Query live | log show --last 1d --predicate 'eventMessage CONTAINS "USBMSC"'
+c: Parse on any platform | unifiedlog_iterator --mode log-archive --input system.logarchive --output out.csv --format csv
+n: Collect this first. The space for the log has not grown, and one macOS 27 test Mac kept under a day of entries where it once kept about 20 days. Time Machine backups and local snapshots can hold older copies. Private values are masked as <private>.
+### Apple System Log and text logs
+v: Mac OS X 10.4 to 26 (ASL mostly before 10.12)
+e: Logons, software installs, Wi-Fi changes and daemon messages on older systems. install.log is still used today.
+l: /private/var/log/asl/*.asl
+l: /private/var/log/system.log
+l: /private/var/log/install.log
+l: /private/var/log/wifi.log
+l: /Library/Logs/
+l: ~/Library/Logs/
+t: syslog, mac_apt, Plaso, Text editor
+c: Read ASL | syslog -d /path/to/asl
+c: Software installs | grep "Installed" /private/var/log/install.log
+### OpenBSM audit trail
+v: Mac OS X 10.3 to 13 (off by default from 14)
+e: Authentication, privilege use and process events.
+l: /private/var/audit/
+l: /etc/security/audit_control
+t: praudit, auditreduce, Plaso
+c: Read | sudo praudit -xl /private/var/audit/<start>.<end>
+c: Filter by user | sudo auditreduce -u <user> /private/var/audit/* | praudit -l
+### Logon history (utmpx)
+v: Mac OS X 10.5 to 26
+e: Logons, terminals, reboots and shutdowns.
+l: /private/var/run/utmpx
+t: last, mac_apt, Plaso
+c: View live | last
+c: Reboots | last reboot
+### Crash and diagnostic reports
+v: Mac OS X 10.4 to 26
+e: Applications that crashed or hung, with path, parent process and time.
+l: /Library/Logs/DiagnosticReports/
+l: ~/Library/Logs/DiagnosticReports/
+l: /private/var/db/analyticsd/
+t: Text editor, Console, mac_apt
+c: List | ls -lat /Library/Logs/DiagnosticReports ~/Library/Logs/DiagnosticReports
+
+## Program execution and user activity
+### KnowledgeC
+v: macOS 10.13 to 12, reduced after 13
+e: App focus time, device lock state, web visits and media use. Around four weeks of history.
+l: ~/Library/Application Support/Knowledge/knowledgeC.db
+l: /private/var/db/CoreDuet/Knowledge/knowledgeC.db
+t: APOLLO, mac_apt, DB Browser for SQLite, Plaso
+c: App usage | sqlite3 knowledgeC.db "SELECT datetime(ZSTARTDATE+978307200,'unixepoch') s, datetime(ZENDDATE+978307200,'unixepoch') e, ZVALUESTRING FROM ZOBJECT WHERE ZSTREAMNAME='/app/usage' ORDER BY s;"
+n: Much of this moved to Biome from macOS 13, so parse both. Tools written for macOS 27 still read both.
+### Biome streams
+v: macOS 12 to 27
+e: App launches, focus, notifications, Safari activity, media, device connections and, from macOS 26, menu selections.
+l: ~/Library/Biome/streams/public/
+l: ~/Library/Biome/streams/restricted/
+l: /private/var/db/biome/streams/
+l: ~/Library/Biome/streams/restricted/App.MenuItem/local/ (26 and later)
+t: ccl_segb, mac_apt, iLEAPP, Magnet AXIOM
+c: List streams | sudo find ~/Library/Biome /private/var/db/biome -type f -path '*local*'
+c: Quick look | strings -a <segb-file> | less
+n: Files use Apple's SEGB container with protobuf data. The format changed between releases, so check that your tool supports the version.
+### Screen Time
+v: macOS 10.15 to 27
+e: App and website use by hour, notifications and device pickups.
+l: /private/var/folders/<xx>/<hash>/0/com.apple.ScreenTimeAgent/Store/RMAdminStore-Local.sqlite
+t: mac_apt, DB Browser for SQLite, APOLLO
+c: Locate | sudo find /private/var/folders -name 'RMAdminStore-*.sqlite'
+n: On macOS 27, open-source tools also read a Biome stream named ScreenTime.AppUsage, which one of them found closest to the totals Apple shows.
+### interactionC
+v: macOS 10.12 to 26
+e: Contacts the user interacted with by message, mail or call, with counts and times.
+l: /private/var/db/CoreDuet/People/interactionC.db
+t: APOLLO, DB Browser for SQLite
+c: Read | sqlite3 interactionC.db "SELECT datetime(ZSTARTDATE+978307200,'unixepoch'), ZBUNDLEID, ZDIRECTION FROM ZINTERACTIONS ORDER BY 1 DESC;"
+### Shell history and sessions
+v: Mac OS X 10.0 to 26
+e: Commands typed in Terminal, by user.
+l: ~/.zsh_history (default shell from 10.15)
+l: ~/.zsh_sessions/
+l: ~/.bash_history
+l: ~/.bash_sessions/
+l: /private/var/root/.sh_history
+t: Text editor, mac_apt, Plaso
+c: Collect | sudo find /Users /private/var/root -maxdepth 2 -name '.*history' -exec ls -la {} +
+### Recent items
+v: Mac OS X 10.5 to 26
+e: Recently opened applications, documents, servers and folders.
+l: ~/Library/Application Support/com.apple.sharedfilelist/*.sfl, *.sfl2, *.sfl3, *.sfl4
+l: ~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/
+l: ~/Library/Preferences/com.apple.recentitems.plist (10.10 and earlier)
+l: ~/Library/Preferences/com.apple.finder.plist (FXRecentFolders, GoToField)
+t: mac_apt, plutil, macMRU
+c: Read Finder history | plutil -p ~/Library/Preferences/com.apple.finder.plist
+c: Parse | python3 macMRU.py ~/Library/Application\ Support/com.apple.sharedfilelist
+### Saved application state
+v: Mac OS X 10.7 to 26
+e: Windows open when an app last closed, sometimes with Terminal contents.
+l: ~/Library/Saved Application State/<bundle-id>.savedState/
+l: ~/Library/Daemon Containers/ (newer releases)
+t: mac_apt
+c: List | ls -lat ~/Library/Saved\ Application\ State
+### Dock
+v: Mac OS X 10.0 to 26
+e: Applications and folders kept in the Dock, including recent apps.
+l: ~/Library/Preferences/com.apple.dock.plist
+t: plutil, mac_apt
+c: Read | plutil -p ~/Library/Preferences/com.apple.dock.plist
+### Core Analytics
+v: macOS 10.13 to 26
+e: Daily counts of program launches and foreground time.
+l: /Library/Logs/DiagnosticReports/*.core_analytics
+l: /private/var/db/analyticsd/aggregates/
+t: CoreAnalyticsParser, Text editor
+c: Find a program | grep -h "Terminal" /Library/Logs/DiagnosticReports/*.core_analytics
+n: Shorter coverage on recent releases; confirm the files exist on the target version.
+### Shortcuts, Automator and AppleScript
+v: Mac OS X 10.4 and later (Shortcuts from 12)
+e: Automations made or run by the user, which can also be used to hide malicious steps.
+l: ~/Library/Shortcuts/Shortcuts.sqlite
+l: ~/Library/Services/ and ~/Library/Workflows/
+l: ~/Library/Scripts/ and /Library/Scripts/
+t: DB Browser for SQLite, Built-in commands
+c: List shortcuts (live) | shortcuts list
+c: List tables | sqlite3 -readonly Shortcuts.sqlite ".tables"
+c: Read a compiled script | osadecompile script.scpt
+
+## File system
+### FSEvents
+v: Mac OS X 10.5 to 26
+e: Creation, change, rename, move and deletion of files and folders, and volume mounts. Can show files that no longer exist.
+l: /.fseventsd/
+l: /System/Volumes/Data/.fseventsd/ (10.15 and later)
+l: /Volumes/<name>/.fseventsd/ (external drives)
+t: FSEventsParser, mac_apt, Plaso
+c: Collect | sudo cp -Rp /System/Volumes/Data/.fseventsd /Volumes/case/
+c: Parse from image | python3 mac_apt.py -o out -c E01 image.E01 FSEVENTS
+n: Individual events carry no timestamps. Estimate times from the log file dates and nearby events.
+### Spotlight metadata
+v: Mac OS X 10.4 to 26
+e: Metadata for indexed files, such as last used date, use count, download source and authors, and some extracted text.
+l: /.Spotlight-V100/Store-V2/<GUID>/store.db
+l: /System/Volumes/Data/.Spotlight-V100/
+l: ~/Library/Metadata/CoreSpotlight/
+t: mdls, mdfind, spotlight_parser, mac_apt
+c: One file live | mdls -name kMDItemWhereFroms -name kMDItemLastUsedDate -name kMDItemUseCount file.dmg
+c: Search live | mdfind 'kMDItemWhereFroms == "*example.com*"c'
+c: Parse offline | python3 spotlight_parser.py store.db out/
+### Extended attributes and quarantine flags
+v: Mac OS X 10.5 to 26
+e: Download source URL, downloading application and time for a file.
+l: com.apple.quarantine attribute on the file
+l: com.apple.metadata:kMDItemWhereFroms attribute on the file
+l: com.apple.provenance attribute on the file (13 and later)
+t: xattr, mac_apt, The Sleuth Kit
+c: List | xattr -l file.dmg
+c: Read source | xattr -px com.apple.metadata:kMDItemWhereFroms file.dmg | xxd -r -p | plutil -p -
+### Quarantine events database
+v: Mac OS X 10.5 to 26
+e: History of downloaded files, with URL, app and time, kept after the file is deleted.
+l: ~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2
+l: ~/Library/Preferences/com.apple.LaunchServices.QuarantineEvents (10.6 and earlier)
+t: DB Browser for SQLite, mac_apt, Plaso
+c: Read | sqlite3 com.apple.LaunchServices.QuarantineEventsV2 "SELECT datetime(LSQuarantineTimeStamp+978307200,'unixepoch'), LSQuarantineAgentName, LSQuarantineDataURLString, LSQuarantineOriginURLString FROM LSQuarantineEvent ORDER BY 1;"
+### .DS_Store files
+v: Mac OS X 10.0 to 26
+e: Shows a folder was viewed in Finder, and names of items in it, including deleted ones. Trash copies hold original paths.
+l: .DS_Store in any folder opened in Finder
+l: ~/.Trash/.DS_Store
+t: DSStoreParser, ds_store
+c: Find | sudo find /Users -name .DS_Store -ls
+### Trash
+v: Mac OS X 10.0 to 26
+e: Deleted files still recoverable, by user and volume.
+l: ~/.Trash/
+l: /Volumes/<name>/.Trashes/<uid>/
+l: ~/Library/Mobile Documents/com~apple~CloudDocs/.Trash/
+t: Finder, mac_apt
+c: List | ls -laT ~/.Trash
+### APFS snapshots and Time Machine
+v: Mac OS X 10.5 to 27 (local APFS snapshots from 10.13)
+e: Earlier versions of files and databases, going back hours to years.
+l: APFS volume snapshots
+l: /Library/Preferences/com.apple.TimeMachine.plist
+l: /Volumes/<backup>/Backups.backupdb/ (HFS+ backups)
+t: tmutil, mac_apt, libfsapfs, Arsenal Image Mounter
+c: List live | tmutil listlocalsnapshots /
+c: List backups | tmutil listbackups
+c: Mount a snapshot | mount_apfs -o ro -s <snapshot-name> /System/Volumes/Data /tmp/snap
+c: Inspect image | fsapfsinfo -o <offset> image.dd
+n: macOS 27 cannot connect to AFP shares, so it no longer backs up to a Time Capsule. An old Time Capsule or NAS can still hold backups from earlier versions.
+### Document versions
+v: Mac OS X 10.7 to 26
+e: Earlier saved versions of documents from apps such as TextEdit and Pages.
+l: /.DocumentRevisions-V100/db-V1/db.sqlite
+l: /System/Volumes/Data/.DocumentRevisions-V100/
+t: DB Browser for SQLite, mac_apt, Plaso
+c: List | sudo sqlite3 /System/Volumes/Data/.DocumentRevisions-V100/db-V1/db.sqlite "SELECT file_name, file_path, datetime(file_last_seen,'unixepoch') FROM files;"
+### QuickLook thumbnails
+v: Mac OS X 10.5 to 26
+e: Thumbnails and paths of previewed files, including from removed or encrypted volumes.
+l: /private/var/folders/<xx>/<hash>/C/com.apple.QuickLook.thumbnailcache/index.sqlite
+l: /private/var/folders/<xx>/<hash>/C/com.apple.QuickLook.thumbnailcache/thumbnails.data
+t: mac_apt, DB Browser for SQLite
+c: Locate | sudo find /private/var/folders -path '*QuickLook.thumbnailcache*'
+
+## Persistence
+### Launch agents and daemons
+v: Mac OS X 10.4 to 26
+e: Programs started at boot or logon. The most common persistence method on macOS.
+l: /Library/LaunchDaemons/*.plist
+l: /Library/LaunchAgents/*.plist
+l: ~/Library/LaunchAgents/*.plist
+l: /System/Library/LaunchDaemons/ and /System/Library/LaunchAgents/
+t: KnockKnock, launchctl, plutil, mac_apt
+c: List live | sudo launchctl print system
+c: Read | plutil -p /Library/LaunchDaemons/com.example.plist
+c: Parse from image | python3 mac_apt.py -o out -c E01 image.E01 AUTOSTART
+### Login items and Background Task Management
+v: Mac OS X 10.0 to 27 (BTM from 13)
+e: Items that open at logon, with developer, path and approval state.
+l: /private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v*.btm (13 and later)
+l: ~/Library/Application Support/com.apple.backgroundtaskmanagementagent/backgrounditems.btm (10.13 to 12)
+l: ~/Library/Preferences/com.apple.loginitems.plist (10.12 and earlier)
+l: /private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v18-<user UUID>.btm (27, one per account)
+t: sfltool, DumpBTM, KnockKnock, Plaso
+c: List live | sudo sfltool dumpbtm > btm.txt
+n: The number in the BTM file name changes between releases, so collect with a wildcard. macOS 27 uses version 18 and moves the items into one file per account, so a tool that reads only BackgroundItems-v18.btm shows nothing. Plaso lists support for versions 3 to 9 only. Files from before an upgrade stay on disk.
+### Cron, at, periodic and emond
+v: Mac OS X 10.0 to 26 (emond removed in 13)
+e: Scheduled jobs and event rules.
+l: /private/var/at/tabs/
+l: /private/var/at/jobs/
+l: /etc/periodic/daily/, weekly/ and monthly/
+l: /etc/emond.d/rules/
+t: KnockKnock, mac_apt
+c: List live | sudo ls -la /private/var/at/tabs /private/var/at/jobs
+### Kernel and system extensions
+v: Mac OS X 10.0 to 26
+e: Drivers, security tools and possible rootkits.
+l: /Library/Extensions/
+l: /System/Library/Extensions/
+l: /Library/SystemExtensions/db.plist
+l: /private/var/db/SystemPolicyConfiguration/KextPolicy
+t: kmutil, systemextensionsctl, KnockKnock
+c: List live (11 and later) | kmutil showloaded
+c: List live (10.15 and earlier) | kextstat
+c: System extensions | systemextensionsctl list
+### Configuration profiles and MDM
+v: Mac OS X 10.7 to 26
+e: Management enrolment and settings, which may be abused to install certificates or proxies.
+l: /private/var/db/ConfigurationProfiles/
+l: /Library/Managed Preferences/
+t: profiles, system_profiler
+c: List live | sudo profiles show -all
+c: Enrolment | profiles status -type enrollment
+
+## Accounts, security and permissions
+### TCC privacy database
+v: Mac OS X 10.8 to 27
+e: Which apps were allowed or denied access to the camera, microphone, files, screen recording and accessibility.
+l: /Library/Application Support/com.apple.TCC/TCC.db
+l: ~/Library/Application Support/com.apple.TCC/TCC.db (26 and earlier)
+l: /private/var/containers/Data/ProtectedSystem/<UUID>/Data/Library/Application Support/com.apple.TCC/TCC.db (27, per user)
+t: DB Browser for SQLite, mac_apt, Plaso
+c: Read (11 and later) | sqlite3 TCC.db "SELECT service, client, auth_value, datetime(last_modified,'unixepoch') FROM access ORDER BY last_modified DESC;"
+c: Find user databases in a mounted image (27) | sudo find /Volumes/image/private/var/containers/Data/ProtectedSystem -name TCC.db
+n: auth_value 0 is denied and 2 is allowed. Terminal needs Full Disk Access to read the system database live. On macOS 27, researchers report that even Full Disk Access does not open the user database, so a missing file in the old place is normal. macOS 27 also protects the Application Support folders of some other apps, so check live copies for gaps.
+### Keychains
+v: Mac OS X 10.0 to 26
+e: Saved passwords, Wi-Fi keys, certificates and app tokens.
+l: ~/Library/Keychains/login.keychain-db
+l: ~/Library/Keychains/<UUID>/keychain-2.db
+l: /Library/Keychains/System.keychain
+l: /private/var/db/SystemKey
+t: security, chainbreaker, Elcomsoft Password Digger, Volatility 3
+c: List items without secrets | security dump-keychain ~/Library/Keychains/login.keychain-db
+c: Decrypt offline with password | python3 -m chainbreaker --dump-all --password=<pw> login.keychain-db
+n: The iCloud or data-protection keychain (keychain-2.db) is tied to the Secure Enclave on newer Macs and cannot be decrypted off the device by file copy alone.
+### Local user accounts
+v: Mac OS X 10.5 to 26
+e: Accounts, UID, creation time, password hint and hash, and failed logon count.
+l: /private/var/db/dslocal/nodes/Default/users/*.plist
+l: /private/var/db/.AppleSetupDone (time first setup finished)
+l: /Library/Preferences/com.apple.loginwindow.plist
+t: dscl, plutil, mac_apt
+c: List live | dscl . -list /Users UniqueID
+c: Read one user | sudo dscl . -read /Users/<user>
+c: Last user | defaults read /Library/Preferences/com.apple.loginwindow lastUserName
+### Gatekeeper and XProtect
+v: Mac OS X 10.6 to 26
+e: Apps the user chose to open despite warnings, and malware detections or removals.
+l: /private/var/db/SystemPolicyConfiguration/ExecPolicy
+l: /private/var/db/SystemPolicy
+l: /private/var/protected/xprotect/
+l: /Library/Apple/System/Library/CoreServices/XProtect.app
+t: spctl, DB Browser for SQLite, log
+c: Status live | spctl --status
+c: XProtect activity | log show --last 7d --predicate 'subsystem BEGINSWITH "com.apple.XProtect"'
+### FileVault
+v: Mac OS X 10.3 to 26
+e: Whether the disk is encrypted, and who can unlock it.
+l: APFS volume keybag
+l: /Library/Preferences/com.apple.fdesetup.plist
+t: fdesetup, diskutil, libfsapfs, Passware Kit, Elcomsoft Forensic Disk Decryptor
+c: Status live | fdesetup status
+c: Users who can unlock | sudo fdesetup list
+c: APFS layout | diskutil apfs list
+n: Macs with a T2 chip or Apple silicon encrypt storage in hardware. Removing the storage does not give readable data; image the Mac while running or through share disk mode. Setup turns FileVault on by default from macOS 26.4. The recovery key may be saved in the Passwords app, so look on the owner's other Apple devices too.
+
+## System and network
+### System version and installs
+v: Mac OS X 10.0 to 27
+e: macOS version, install dates, and software installed by package or update.
+l: /System/Library/CoreServices/SystemVersion.plist
+l: /Library/Receipts/InstallHistory.plist
+l: /private/var/db/receipts/
+l: /Applications/
+t: sw_vers, pkgutil, system_profiler, mac_apt
+c: Version | sw_vers
+c: Install history | plutil -p /Library/Receipts/InstallHistory.plist
+c: Installed apps | system_profiler SPApplicationsDataType -xml > apps.plist
+n: macOS 27 runs only on Apple silicon. An Intel Mac cannot be running anything later than macOS 26.
+### Wi-Fi networks
+v: Mac OS X 10.0 to 26
+e: Known networks, when they were added and last joined, and channel or BSSID data.
+l: /Library/Preferences/com.apple.wifi.known-networks.plist (11 and later)
+l: /Library/Preferences/SystemConfiguration/com.apple.airport.preferences.plist
+l: /Library/Preferences/SystemConfiguration/NetworkInterfaces.plist
+t: plutil, networksetup, mac_apt, Plaso
+c: List live | networksetup -listpreferredwirelessnetworks en0
+c: Read | sudo plutil -p /Library/Preferences/com.apple.wifi.known-networks.plist
+### Network configuration and DHCP
+v: Mac OS X 10.0 to 26
+e: Interfaces, computer name, DNS and past DHCP leases with router address.
+l: /Library/Preferences/SystemConfiguration/preferences.plist
+l: /private/var/db/dhcpclient/leases/
+l: /etc/hosts
+t: ifconfig, scutil, plutil, mac_apt
+c: DNS | scutil --dns
+c: Connections live | sudo lsof -nP -i
+c: Leases | sudo plutil -p /private/var/db/dhcpclient/leases/*
+### Network usage
+v: Mac OS X 10.7 to 26
+e: Bytes in and out for each process, with first and last seen times.
+l: /private/var/networkd/netusage.sqlite
+l: /private/var/networkd/db/netusage.sqlite
+t: DB Browser for SQLite, mac_apt
+c: Live view | nettop -P -L 1
+c: Read | sqlite3 netusage.sqlite "SELECT datetime(ZFIRSTTIMESTAMP+978307200,'unixepoch'), datetime(ZTIMESTAMP+978307200,'unixepoch'), ZPROCNAME FROM ZPROCESS;"
+### Bluetooth and USB devices
+v: Mac OS X 10.0 to 26
+e: Paired devices and connected storage.
+l: /Library/Preferences/com.apple.Bluetooth.plist
+l: /Library/Bluetooth/com.apple.MobileBluetooth.ledevices.paired.db (12 and later)
+l: Unified logs, USBMSC messages (serial, vendor and product ID)
+t: system_profiler, log, mac_apt
+c: List live | system_profiler SPUSBDataType SPBluetoothDataType
+c: USB storage history | log show --predicate 'eventMessage CONTAINS "USBMSC Identifier"'
+### Printing (CUPS)
+v: Mac OS X 10.2 to 26
+e: Print jobs, with user, file title and time.
+l: /private/var/spool/cups/
+l: /private/var/log/cups/access_log
+t: Text editor, mac_apt, Plaso
+c: List live | sudo ls -la /private/var/spool/cups
+### Remote access
+v: Mac OS X 10.2 to 26
+e: Remote Desktop, Screen Sharing and SSH use.
+l: /private/var/db/RemoteManagement/
+l: /Library/Preferences/com.apple.RemoteManagement.plist
+l: ~/.ssh/known_hosts and authorized_keys
+l: ~/Library/Containers/com.apple.ScreenSharing/Data/Library/Preferences/com.apple.ScreenSharing.plist
+t: log, mac_apt
+c: SSH status | sudo systemsetup -getremotelogin
+c: Session activity | log show --last 7d --predicate 'process == "sshd" OR process == "screensharingd"'
+### Homebrew and developer tools
+v: Macs with Homebrew
+e: Software installed outside the App Store, with install time and whether the user asked for it.
+l: /opt/homebrew/Cellar/*/*/INSTALL_RECEIPT.json (Apple silicon)
+l: /usr/local/Cellar/*/*/INSTALL_RECEIPT.json (Intel)
+l: ~/Library/Logs/Homebrew/
+l: ~/Library/Caches/Homebrew/
+t: jq, Built-in commands
+c: Install times | jq -r '[.time, .installed_on_request, input_filename] | @tsv' /opt/homebrew/Cellar/*/*/INSTALL_RECEIPT.json
+c: List packages (live) | brew list --versions
+n: Homebrew installs do not appear in InstallHistory.plist.
+
+## Apple apps
+### Messages
+v: Mac OS X 10.8 to 27
+e: iMessage and SMS conversations and attachments.
+l: ~/Library/Messages/chat.db
+l: ~/Library/Messages/Attachments/
+t: DB Browser for SQLite, mac_apt, Plaso
+c: Read | sqlite3 chat.db "SELECT datetime(m.date/1000000000+978307200,'unixepoch'), h.id, m.is_from_me, m.text FROM message m LEFT JOIN handle h ON m.handle_id=h.ROWID ORDER BY m.date;"
+n: On newer releases the text column is often empty and the content is in attributedBody. Collect chat.db-wal as well. In tests on macOS 27.2.1 and 27.3, unsent messages were marked in message_summary_info while date_retracted stayed at 0.
+### Mail
+v: Mac OS X 10.0 to 26
+e: Messages, attachments and accounts.
+l: ~/Library/Mail/V*/MailData/Envelope Index
+l: ~/Library/Mail/V*/
+l: ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads/
+t: DB Browser for SQLite, Aid4Mail, Magnet AXIOM
+c: List messages | find ~/Library/Mail -name '*.emlx' | head
+### Notes, Calendar, Contacts and Reminders
+v: Mac OS X 10.8 to 26
+e: Personal content, including deleted notes kept for about 30 days.
+l: ~/Library/Group Containers/group.com.apple.notes/NoteStore.sqlite
+l: ~/Library/Containers/com.apple.Notes/Data/Library/Notes/NotesV*.storedata (older)
+l: ~/Library/Calendars/
+l: ~/Library/Group Containers/group.com.apple.calendar/Calendar.sqlitedb (14 and later)
+l: ~/Library/Application Support/AddressBook/AddressBook-v22.abcddb
+t: Apple Cloud Notes Parser, mac_apt, DB Browser for SQLite
+c: Parse notes | ruby notes_cloud_ripper.rb --file NoteStore.sqlite
+### Photos
+v: Mac OS X 10.10 to 27
+e: Images, location, faces, albums, import source and deletion state.
+l: ~/Pictures/Photos Library.photoslibrary/database/Photos.sqlite
+l: ~/Pictures/Photos Library.photoslibrary/originals/
+l: ~/Pictures/Photos Library.photoslibrary/database/search/psi.sqlite (26 and earlier)
+l: ~/Pictures/Photos Library.photoslibrary/database/search/leo.sqlite (27)
+t: osxphotos, DB Browser for SQLite, ExifTool
+c: Export metadata | osxphotos query --library "Photos Library.photoslibrary" --json > photos.json
+n: Album table names change between releases: Z_34ASSETS in 27.0 and Z_35ASSETS in 27.3. Update osxphotos before you use it on a macOS 27 library, and check any query you wrote by hand.
+### Call history and FaceTime
+v: Mac OS X 10.10 to 26
+e: Calls relayed from an iPhone and FaceTime calls.
+l: ~/Library/Application Support/CallHistoryDB/CallHistory.storedata
+t: DB Browser for SQLite, mac_apt
+c: Read | sqlite3 CallHistory.storedata "SELECT datetime(ZDATE+978307200,'unixepoch'), ZDURATION, ZORIGINATED FROM ZCALLRECORD;"
+### iCloud Drive and account data
+v: Mac OS X 10.7 to 26
+e: Synchronised files, account identity and which devices share the account.
+l: ~/Library/Mobile Documents/
+l: ~/Library/Application Support/CloudDocs/session/db/client.db
+l: ~/Library/Accounts/Accounts*.sqlite
+l: ~/Library/Preferences/MobileMeAccounts.plist
+t: DB Browser for SQLite, mac_apt
+c: Read account | plutil -p ~/Library/Preferences/MobileMeAccounts.plist
+c: Sync state live | brctl status
+### iOS device backups on a Mac
+v: Mac OS X 10.4 to 26
+e: Full logical copies of iPhones and iPads, and pairing records that may allow access to a device.
+l: ~/Library/Application Support/MobileSync/Backup/
+l: /private/var/db/lockdown/*.plist
+l: ~/Library/Preferences/com.apple.iPod.plist
+t: iLEAPP, MVT, libimobiledevice
+c: List | ls -la ~/Library/Application\ Support/MobileSync/Backup
+c: Parse | python3 ileapp.py -t itunes -i <backup-folder> -o out
+### Notifications
+v: Mac OS X 10.8 to 26
+e: Notification text and app, which can include message previews.
+l: /private/var/folders/<xx>/<hash>/0/com.apple.notificationcenter/db2/db
+l: ~/Library/Group Containers/group.com.apple.usernoted/db2/db (15 and later)
+l: ~/Library/Application Support/NotificationCenter/*.db (10.8 and 10.9)
+t: DB Browser for SQLite, mac_apt, Plaso
+c: Locate | sudo find /private/var/folders -path '*notificationcenter/db*'
+### Siri conversations and suggestions
+v: Conversations: macOS 27. Suggestions and analytics: earlier versions.
+e: Chats with Siri, with times, roles and text, and names and contacts that Siri picked out of mail and messages.
+l: ~/Library/Daemon Containers/<UUID>/Data/AgentSessionKit/AgentSessionStore.sqlite
+l: ~/Library/Assistant/SiriAnalytics.db
+l: ~/Library/Suggestions/entities.db
+l: ~/Library/Suggestions/snippets.db
+t: mac_apt, DB Browser for SQLite
+c: Session records | sqlite3 -readonly AgentSessionStore.sqlite "SELECT * FROM ZAGENTSESSIONRECORDENTITY"
+c: Events | sqlite3 -readonly AgentSessionStore.sqlite "SELECT * FROM ZAGENTSESSIONEVENTENTITY"
+n: Documented by Yogesh Khatri in November 2026. The history setting was Forever on the tested Mac, with 30 days and one year as the other choices. Times count from 1 January 2001.
+### Wallet and Apple Pay
+v: macOS versions with Wallet
+e: Passes, cards by their last digits, and transactions with merchant and amount.
+l: ~/Library/Passes/passes23.sqlite
+t: DB Browser for SQLite, mac_apt
+c: List tables | sqlite3 -readonly passes23.sqlite ".tables"
+n: Full card numbers are not stored. Tables change between versions.
+
+## Memory
+### Sleep image and swap
+v: Mac OS X 10.0 to 26
+e: Memory fragments on disk.
+l: /private/var/vm/sleepimage
+l: /private/var/vm/swapfile*
+l: /System/Volumes/VM/
+t: bulk_extractor, YARA
+c: Check hibernation mode | pmset -g | grep hibernate
+c: Carve | bulk_extractor -o out sleepimage
+n: Encrypted since 10.7 in most setups. Full memory capture is not generally possible on Apple silicon with standard security settings.

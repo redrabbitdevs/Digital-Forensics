@@ -1,0 +1,103 @@
+## Watches
+### Apple Watch
+v: watchOS 1 and later
+e: Heart rate, workouts, location routes, sleep, messages and notifications shown on the wrist, and when the watch was worn.
+l: On the paired iPhone: /private/var/mobile/Library/Health/healthdb_secure.sqlite
+l: On the paired iPhone: /private/var/mobile/Library/Health/healthdb.sqlite (source_devices table names the watch)
+l: On the watch: media files, sysdiagnose and shared app files
+t: Elcomsoft iOS Forensic Toolkit, iLEAPP, APOLLO, Cellebrite Physical Analyzer
+c: Which device recorded data | sqlite3 -readonly healthdb.sqlite "SELECT * FROM source_devices"
+c: Parse the iPhone extraction | python3 ileapp.py -t fs -i extraction/ -o report/
+n: Elcomsoft reports full extraction up to Series 5 and logical extraction only for later models, using a special adapter. The iPhone needs a full extraction or an encrypted backup to give health data. Keep the watch away from its iPhone.
+### Wear OS and Galaxy Watch
+v: Android Wear, Wear OS and Galaxy Watch 4 or later
+e: Notifications, installed apps, health data and pairing with a phone.
+l: On the watch: /data/data/ (needs root)
+l: On the phone: Health Connect, Samsung Health, Fitbit and Wear OS app data
+t: ADB, ALEAPP, Cellebrite UFED
+c: Connect by Wi-Fi | adb connect <watch-ip>:<port>
+c: Device details | adb shell getprop
+c: Installed apps | adb shell pm list packages -f -i
+c: System state | adb shell dumpsys > dumpsys.txt
+n: Developer options must be on and the watch unlocked. Some watches must be reset before they accept a new computer, which destroys data. The paired phone and cloud account are usually richer. Older Samsung watches ran Tizen (see Older phones).
+### Garmin and other GPS devices
+v: Garmin watches, bike computers and sat navs
+e: Routes with position, time, speed and heart rate, and saved places.
+l: GARMIN/Activity/*.fit (Activities on some models)
+l: Garmin/GPX/*.gpx
+l: Garmin Connect account and phone app
+t: GPSBabel, ExifTool, FTK Imager
+c: Convert a track | gpsbabel -i garmin_fit -f activity.fit -o gpx -F activity.gpx
+n: Many appear as a USB drive or media device. Use a write blocker where one works. Newer models may need the maker's software.
+## TV and home
+### Apple TV and HomePod
+v: tvOS 9 and later, HomePod
+e: Usage and system logs, account details, home devices, and signs of who was present.
+l: sysdiagnose archive (about the last 24 hours in detail)
+l: Full file system, on models with a boot-ROM flaw
+t: Elcomsoft iOS Forensic Toolkit, iLEAPP, macos-UnifiedLogs
+c: Read logs from a sysdiagnose (Mac) | log show --archive system_logs.logarchive --info > tv_logs.txt
+g: On an Apple TV (4th generation), hold Play/Pause and Volume Down for about six seconds to start a sysdiagnose. HomePod needs an Apple logging profile.
+n: Elcomsoft reports full extraction for Apple TV 4K (1st and 2nd generation) and older, and for the first HomePod. There is no passcode, and these devices make no backups.
+### Android TV, Google TV, Fire TV and Chromecast
+v: Android TV 5 and later, Fire OS, Chromecast with Google TV
+e: Apps used, accounts, viewing activity, network history and sideloaded software.
+l: /data/data/ (needs root, or adb backup for some apps)
+l: /sdcard/
+l: dumpsys usagestats, wifi and package output
+t: ADB, ALEAPP, Android Backup Extractor
+c: Connect by network | adb connect <tv-ip>:5555
+c: Installed apps | adb shell pm list packages -f -i
+c: Usage | adb shell dumpsys usagestats > usagestats.txt
+c: Back up app data (older versions) | adb backup -all -shared -f tv.ab
+n: These devices usually have no lock screen, so ADB can be turned on from the menu. Doing so changes the device, so record it. Android 12 and later limit adb backup.
+## Vehicles
+### Infotainment and telematics
+v: Factory systems on QNX, Linux, Android Automotive and Windows Embedded, from about 2008
+e: Phones connected, contacts, call logs, messages, places, routes, and door, gear and ignition events.
+l: Head unit and telematics unit flash memory (eMMC, NAND or hard disk)
+l: On the phone: Android Auto and CarPlay data
+l: The maker's connected-car account
+t: Berla iVe, ALEAPP, iLEAPP, X-Ways Forensics
+g: Collection uses vendor kits or a chip read. Analyse a raw image as the system it runs, such as QNX, Linux or Android.
+n: Switching on the ignition can add or overwrite records. Older entries can survive for years.
+### Crash data recorder
+v: Many cars from the mid-1990s. Common in the US from about 2012
+e: Speed, brake, throttle, steering, seat belt and airbag data for the seconds around a crash.
+l: Airbag control module
+t: Bosch CDR
+g: Read with the Bosch CDR kit, or the maker's own tool, through the diagnostic port or directly from the module.
+n: Holds seconds, not journeys. Non-deployment events can be overwritten by driving. Do not power the module without the right cables.
+## Game consoles
+### Xbox
+v: Xbox, Xbox 360, Xbox One and Series X|S
+e: Profiles, saved games, messages, friends and, on older consoles, files hidden by users.
+l: Xbox and Xbox 360: FATX partitions on the hard disk
+l: Xbox 360: Content/ (profiles and saves by profile ID)
+l: Xbox One and later: encrypted disk. Use the console's own menus
+l: Microsoft account and Xbox network records
+t: FATXplorer, FTK Imager, ddrescue
+c: Image a removed disk | ddrescue -d -r3 /dev/sdX xbox.img xbox.map
+g: FATXplorer mounts FATX disks and images in Windows.
+n: The first Xbox locks its disk with an ATA password tied to the console.
+### PlayStation
+v: PlayStation 2 to 5, PSP and Vita
+e: Accounts, friends, messages, trophies with times, browser history, screenshots and video clips.
+l: PS3, PS4 and PS5: internal disk, encrypted with keys in the console
+l: PS3 and PS4: backup files on USB storage
+l: PlayStation Network account
+t: ddrescue, FTK Imager
+c: Image the disk before use | ddrescue -d -r3 /dev/sdX ps4.img ps4.map
+g: Examine through the console's menus, offline, and record each step on video. Work from a cloned disk where the console accepts one.
+n: The image cannot be read outside its console. PS5 storage is soldered to the board. Ask Sony for account records.
+### Nintendo
+v: Wii, DS, 3DS, Switch and Switch 2
+e: Users, play time, Wi-Fi networks, screenshots, video and, on older systems, browser and message data.
+l: Switch: internal eMMC (encrypted) and microSD card
+l: Switch: Nintendo/Album/ (screenshots and video on microSD)
+l: Wii: NAND and SD card
+l: 3DS: internal NAND and SD card (Nintendo 3DS/)
+t: ExifTool, FTK Imager
+c: Screenshot details | exiftool -r -csv "Nintendo/Album" > album.csv
+g: Reading Switch NAND needs a boot flaw found only in early models. Otherwise examine through the menus and image the card.
+n: Screenshot file names hold the date, time and a game code.

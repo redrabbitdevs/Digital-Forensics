@@ -1,0 +1,131 @@
+## MS-DOS, PC DOS and DR DOS
+### Start-up files
+v: DOS 1 to 8
+e: Programs and drivers loaded at start, search path, network client and user habits.
+l: C:\AUTOEXEC.BAT
+l: C:\CONFIG.SYS
+l: C:\IO.SYS, C:\MSDOS.SYS and C:\COMMAND.COM
+l: C:\IBMBIO.COM and C:\IBMDOS.COM (PC DOS)
+t: Text editor, The Sleuth Kit, mtools
+c: Read from image | mtype -i floppy.img ::AUTOEXEC.BAT
+c: List a floppy image | mdir -/ -a -i floppy.img ::
+c: Read from disk image | fcat -o 63 AUTOEXEC.BAT disk.dd
+### Deleted files on FAT
+v: DOS 1 to 8
+e: Deleted files, recoverable except for the first letter of the name. DOS 6 could also keep them in a hidden folder.
+l: Folder entries starting with byte E5
+l: \SENTRY\ (Delete Sentry, DOS 6)
+l: C:\PCTRACKR.DEL (Delete Tracker)
+l: C:\MIRROR.FIL (Mirror)
+t: The Sleuth Kit, TestDisk, PhotoRec
+c: List deleted | fls -r -d -p -o 63 disk.dd
+c: Recover all | tsk_recover -o 63 disk.dd recovered/
+c: Recover including normal files | tsk_recover -e -o 63 disk.dd recovered/
+n: Times are local, with two-second steps. Creation and access times do not exist before Windows 95.
+### Compressed drives
+v: DOS 6 to 6.22, Windows 95 and 98
+e: A whole drive held inside one hidden file.
+l: C:\DBLSPACE.000
+l: C:\DRVSPACE.000
+l: C:\STACVOL.DSK (Stacker)
+t: DOSBox-X, QEMU
+c: Boot a copy | qemu-system-i386 -m 32 -hda copy.dd -boot c -snapshot
+n: Work on a copy in a virtual machine with the right DOS version.
+
+## Windows 1 to 3.11
+### INI files and registration database
+v: Windows 1 to 3.11
+e: Settings, start-up programs, printers, fonts and application history.
+l: C:\WINDOWS\WIN.INI (look for load= and run=)
+l: C:\WINDOWS\SYSTEM.INI
+l: C:\WINDOWS\PROGMAN.INI
+l: C:\WINDOWS\WINFILE.INI
+l: C:\WINDOWS\REG.DAT
+t: Text editor, strings
+c: Autostart lines | grep -iE '^(load|run|shell)=' WIN.INI SYSTEM.INI
+### Program groups and swap file
+v: Windows 3.x
+e: Installed and removed programs, and memory fragments.
+l: C:\WINDOWS\*.GRP
+l: C:\386SPART.PAR (permanent swap)
+l: C:\WINDOWS\WIN386.SWP (temporary swap)
+t: strings, bulk_extractor
+c: Read groups | strings -a *.GRP
+c: Carve swap | bulk_extractor -o out 386SPART.PAR
+
+## Windows 95, 98 and Me
+### Registry
+v: 95, 98, Me
+e: Hardware, software, users, recent documents and typed addresses.
+l: C:\WINDOWS\SYSTEM.DAT
+l: C:\WINDOWS\USER.DAT
+l: C:\WINDOWS\PROFILES\<user>\USER.DAT
+l: C:\WINDOWS\CLASSES.DAT (Me)
+l: C:\WINDOWS\SYSTEM.DA0 and USER.DA0 (95 backups)
+l: C:\WINDOWS\SYSBCKUP\RB*.CAB (98 and Me backups)
+l: C:\SYSTEM.1ST (first install)
+t: libcreg, Plaso, X-Ways Forensics, EnCase
+c: Details | cregexport USER.DAT
+c: Unpack backups | cabextract -d regbackup RB001.CAB
+c: Export on the system | regedit /L:SYSTEM.DAT /R:USER.DAT /E OUT.REG
+n: This is the CREG format, not the NT hive format, so RegRipper and RECmd do not read it.
+### Passwords and logon
+v: 95, 98, Me
+e: Cached network, dial-up and share passwords.
+l: C:\WINDOWS\<user>.PWL
+l: C:\WINDOWS\SYSTEM.INI ([Password Lists] section)
+t: John the Ripper, Cain and Abel
+c: List users | grep -A20 -i "\[Password Lists\]" SYSTEM.INI
+n: There is no real logon security. Pressing Escape at the logon box opens the desktop, so a name alone does not show who used the computer.
+### Recycle Bin
+v: 95, 98, Me
+e: Original path, deletion time and size.
+l: C:\RECYCLED\INFO (95)
+l: C:\RECYCLED\INFO2 (98 and Me)
+t: Rifiuti2, RBCmd, Autopsy
+c: Parse | rifiuti INFO2
+### Recent documents, web history and cache
+v: 95, 98, Me
+e: Files opened, sites visited, cookies and cached pages.
+l: C:\WINDOWS\RECENT\*.LNK
+l: C:\WINDOWS\HISTORY\HISTORY.IE5\INDEX.DAT
+l: C:\WINDOWS\TEMPORARY INTERNET FILES\CONTENT.IE5\INDEX.DAT
+l: C:\WINDOWS\COOKIES\INDEX.DAT
+t: LECmd, libmsiecf, Plaso
+c: History | msiecfexport INDEX.DAT
+c: Shortcuts | lnkinfo FILE.LNK
+### Program launch logs
+v: 98, Me
+e: Programs run and files they loaded, kept by Task Monitor to speed up starts. An ancestor of prefetch.
+l: C:\WINDOWS\APPLOG\APPLOG.IND
+l: C:\WINDOWS\APPLOG\*.LG?
+t: Text editor, strings
+c: List | strings -a APPLOG.IND
+### Setup, start and scheduler logs
+v: 95, 98, Me
+e: Install date, hardware changes, start-up drivers and scheduled tasks.
+l: C:\SETUPLOG.TXT
+l: C:\DETLOG.TXT
+l: C:\BOOTLOG.TXT and C:\BOOTLOG.PRV
+l: C:\SCANDISK.LOG
+l: C:\WINDOWS\SCHEDLOG.TXT or C:\WINDOWS\SCHEDLGU.TXT
+l: C:\WINDOWS\TASKS\*.JOB
+t: Text editor, Plaso
+c: Find failures | grep -i "fail" BOOTLOG.TXT
+### Swap file
+v: 95, 98, Me
+e: Memory fragments, such as documents, passwords and chat.
+l: C:\WINDOWS\WIN386.SWP or C:\WIN386.SWP
+t: strings, bulk_extractor, PhotoRec
+c: Carve | bulk_extractor -o out WIN386.SWP
+c: Text | strings -a -t d WIN386.SWP > swap.txt
+### Email and chat of the period
+v: 95, 98, Me
+e: Mail, news and instant messages.
+l: Outlook Express: C:\WINDOWS\APPLICATION DATA\IDENTITIES\{GUID}\MICROSOFT\OUTLOOK EXPRESS\*.DBX
+l: Outlook Express 4: *.MBX and *.IDX
+l: ICQ: C:\PROGRAM FILES\ICQ\<version>DB\*.DAT and *.IDX
+l: AOL: C:\AMERICA ONLINE*\ORGANIZE\
+l: Netscape: C:\PROGRAM FILES\NETSCAPE\USERS\<user>\
+t: undbx, Aid4Mail, strings
+c: Extract mail | undbx Inbox.dbx out/

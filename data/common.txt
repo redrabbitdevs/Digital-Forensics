@@ -1,0 +1,421 @@
+## Acquisition
+### Full disk image
+v: All systems
+e: An exact copy of storage, including deleted and unallocated data, with hashes to prove integrity.
+l: Whole physical device (for example /dev/sda or \\.\PhysicalDrive0)
+t: FTK Imager, Guymager, ewfacquire, dc3dd, ddrescue, Magnet ACQUIRE, X-Ways Forensics
+c: E01 on Linux | sudo ewfacquire -t /mnt/case/disk01 -c deflate:fast -S 4GiB /dev/sdb
+c: Raw with hash | sudo dc3dd if=/dev/sdb hof=/mnt/case/disk01.dd hash=sha256 log=/mnt/case/disk01.log
+c: Failing drive | sudo ddrescue -d -r3 /dev/sdb disk01.dd disk01.map
+c: Windows | ftkimager.exe \\.\PhysicalDrive1 D:\case\disk01 --e01 --frag 4G --compress 6 --verify
+c: Verify | ewfverify disk01.E01
+n: Use a hardware write blocker. SSDs with TRIM may erase deleted data on their own once powered.
+### Triage collection
+v: Windows, macOS, Linux, Unix, ESXi
+e: The most useful artifacts from a live system in minutes, without a full image.
+l: Artifact paths listed on this page
+t: KAPE, Velociraptor, UAC, CyLR, acquire
+c: Windows (KAPE) | kape.exe --tsource C: --tdest D:\case\triage --target KapeTriage --vhdx HOST01
+c: Process results (KAPE) | kape.exe --msource D:\case\triage --mdest D:\case\out --module !EZParser
+c: Unix family (UAC) | sudo ./uac -p ir_triage /mnt/usb/case
+c: Any image (Dissect) | acquire image.E01 -p full -o out
+### Memory capture
+v: Windows, Linux, older Intel macOS
+e: Running processes, connections, encryption keys, passwords and injected code that never reach the disk.
+l: Physical memory
+t: WinPmem, Magnet DumpIt, Magnet RAM Capture, FTK Imager, AVML, LiME
+c: Windows | winpmem_mini_x64.exe D:\case\mem.raw
+c: Linux (AVML) | sudo ./avml /mnt/usb/mem.lime
+c: Linux (LiME) | sudo insmod lime-$(uname -r).ko "path=/mnt/usb/mem.lime format=lime"
+n: Capture memory first, before disk or triage. Current WinPmem releases also ship a Go build with different options, so check its help output.
+### Mount and inspect images
+v: All systems
+e: Read-only access to evidence for tools that need normal files.
+l: E01, raw, VMDK, VHDX and QCOW2 images
+t: The Sleuth Kit, ewfmount, Arsenal Image Mounter, qemu-nbd, Dissect
+c: Open E01 | ewfmount disk01.E01 /mnt/ewf
+c: List partitions | mmls /mnt/ewf/ewf1
+c: Mount read-only | sudo mount -o ro,loop,noexec,offset=$((2048*512)) /mnt/ewf/ewf1 /mnt/evidence
+c: Virtual disk | sudo qemu-nbd --read-only --connect=/dev/nbd0 disk.vmdk
+c: Interactive shell | target-shell disk01.E01
+n: Add the norecovery (XFS) or noload (ext4) mount option so the journal is not replayed.
+### Mobile device isolation
+v: Phones and tablets
+e: Preserves the device state and prevents remote wipe.
+l: Device radios, lock state and battery
+t: Faraday bag, Cellebrite UFED, Magnet GrayKey
+g: Physical procedure with no command line. Isolate from networks, keep powered, and do not restart: a device unlocked since boot (AFU) gives far more data than one that is not (BFU).
+n: Recent iOS and Android releases restart themselves after a few days locked, which returns the device to BFU. Act quickly.
+
+## Memory analysis
+### Processes and command lines
+v: Windows, Linux, macOS memory images
+e: Running, hidden and ended processes, parents, command lines and users.
+l: Memory image
+t: Volatility 3, MemProcFS
+c: Windows tree | vol -f mem.raw windows.pstree
+c: Windows, including hidden | vol -f mem.raw windows.psscan
+c: Windows command lines | vol -f mem.raw windows.cmdline
+c: Linux | vol -f mem.lime linux.pstree
+c: macOS | vol -f mem.raw mac.pstree
+c: Browse as files | memprocfs.exe -device mem.raw -forensic 1
+### Injected code and rootkits
+v: Windows, Linux, macOS memory images
+e: Code hidden inside other processes, replaced programs and kernel hooks.
+l: Memory image
+t: Volatility 3, YARA, MemProcFS
+c: Injected code | vol -f mem.raw windows.malware.malfind
+c: Hollowed processes | vol -f mem.raw windows.malware.hollowprocesses
+c: Unlinked libraries | vol -f mem.raw windows.malware.ldrmodules
+c: YARA scan | vol -f mem.raw windows.vadyarascan --yara-file rules.yar
+c: Linux | vol -f mem.lime linux.malware.malfind
+### Files and network in memory
+v: Windows, Linux memory images
+e: Open files, cached documents and network connections.
+l: Memory image
+t: Volatility 3, bulk_extractor
+c: Connections | vol -f mem.raw windows.netscan
+c: Find files | vol -f mem.raw windows.filescan
+c: Extract a file | vol -f mem.raw -o out windows.dumpfiles --virtaddr <address>
+c: Linux sockets | vol -f mem.lime linux.sockstat
+c: Carve addresses and email | bulk_extractor -o out mem.raw
+
+## File systems and media
+### Partition tables
+v: MBR, GPT, Apple Partition Map, BSD disklabel
+e: Disk layout, hidden or deleted partitions and boot code.
+l: Sector 0 (MBR), sector 1 onward and end of disk (GPT)
+t: The Sleuth Kit, TestDisk, Dissect
+c: List | mmls image.dd
+c: Recover lost partitions | testdisk image.dd
+c: View boot sector | xxd -l 512 image.dd
+### FAT12, FAT16, FAT32 and exFAT
+v: DOS onward, memory cards and USB drives
+e: File names, sizes, times and deleted entries.
+l: Boot sector, FAT tables and folder entries
+t: The Sleuth Kit, TestDisk, X-Ways Forensics
+c: List with deleted files | fls -r -d -o 2048 image.dd
+c: Extract by inode | icat -o 2048 image.dd <inode> > file.bin
+n: FAT stores local time. Last access is a date only.
+### NTFS, ext, APFS and HFS+
+v: Windows, Linux, macOS
+e: File timelines and deleted file recovery.
+l: File system metadata
+t: The Sleuth Kit, Autopsy, X-Ways Forensics, Plaso, libfsapfs
+c: Volume details | fsstat -o 2048 image.dd
+c: Timeline of the file system | fls -r -m C: -o 2048 image.dd > body.txt && mactime -b body.txt -d -z UTC > timeline.csv
+c: Full timeline of all artifacts | log2timeline.py --storage-file case.plaso image.E01
+c: Export timeline | psort.py -o l2tcsv -w timeline.csv case.plaso
+c: APFS containers | pstat image.dd
+### Deleted file carving
+v: All media
+e: Files recovered from unallocated space by their content, without names or dates.
+l: Unallocated space, slack space, swap
+t: PhotoRec, Scalpel, Foremost, bulk_extractor
+c: Extract unallocated space | blkls -o 2048 image.dd > unalloc.bin
+c: Carve | foremost -t jpg,pdf,doc,zip -i unalloc.bin -o carved
+c: Carve interactively | photorec /d carved image.dd
+c: Find features | bulk_extractor -o be_out image.dd
+### File identification and metadata
+v: All systems
+e: True file type, camera, author, GPS position and edit history.
+l: Embedded in each file (EXIF, XMP, OLE, OOXML, PDF)
+t: ExifTool, file, oletools, Hashdeep
+c: Metadata | exiftool -a -G1 -s photo.jpg
+c: GPS from a folder | exiftool -r -csv -GPSLatitude -GPSLongitude -DateTimeOriginal photos/ > gps.csv
+c: Type | file -k sample.bin
+c: Office macros | olevba suspicious.docm
+c: Hash everything | hashdeep -c sha256 -r /mnt/evidence > hashes.txt
+
+## Web browsers
+### Chrome, Edge, Brave, Opera and other Chromium browsers
+v: Windows, macOS, Linux
+e: History, downloads, searches, cookies, saved logins, form data, extensions, sessions and cached pages.
+l: Windows: %LOCALAPPDATA%\Google\Chrome\User Data\<profile>\
+l: Windows: %LOCALAPPDATA%\Microsoft\Edge\User Data\<profile>\
+l: Windows: %LOCALAPPDATA%\BraveSoftware\Brave-Browser\User Data\<profile>\
+l: macOS: ~/Library/Application Support/Google/Chrome/<profile>/
+l: Linux: ~/.config/google-chrome/<profile>/ and ~/.config/chromium/<profile>/
+l: Files: History, Network/Cookies, Login Data, Web Data, Preferences, Bookmarks, Sessions/, Local Storage/, IndexedDB/, Extensions/
+t: Hindsight, SQLECmd, DB Browser for SQLite, ChromeCacheView, Plaso, Dissect
+c: Parse a profile | hindsight.py -i "User Data/Default" -o case01
+c: Read history | sqlite3 History "SELECT datetime(last_visit_time/1000000-11644473600,'unixepoch'), url, title, visit_count FROM urls ORDER BY last_visit_time DESC;"
+c: Read downloads | sqlite3 History "SELECT datetime(start_time/1000000-11644473600,'unixepoch'), target_path, tab_url FROM downloads;"
+c: Parse from image | target-query -f chrome.history,edge.history image.E01
+n: Cookies and passwords are encrypted with an operating system key. Chrome on Windows adds app-bound encryption from version 127. History keeps about 90 days.
+### Firefox and Tor Browser
+v: Windows, macOS, Linux
+e: History, downloads, form entries, cookies, saved logins and open tabs.
+l: Windows: %APPDATA%\Mozilla\Firefox\Profiles\<profile>\
+l: Windows cache: %LOCALAPPDATA%\Mozilla\Firefox\Profiles\<profile>\cache2\
+l: macOS: ~/Library/Application Support/Firefox/Profiles/<profile>/
+l: Linux: ~/.mozilla/firefox/<profile>/
+l: Linux (Snap): ~/snap/firefox/common/.mozilla/firefox/<profile>/
+l: Files: places.sqlite, cookies.sqlite, formhistory.sqlite, logins.json, key4.db, sessionstore-backups/
+t: Hindsight, SQLECmd, DB Browser for SQLite, MZCacheView, firefox_decrypt, Plaso, Dissect
+c: Read history | sqlite3 places.sqlite "SELECT datetime(v.visit_date/1000000,'unixepoch'), p.url, p.title FROM moz_historyvisits v JOIN moz_places p ON p.id=v.place_id ORDER BY 1 DESC;"
+c: Read form entries | sqlite3 formhistory.sqlite "SELECT fieldname, value, timesUsed, datetime(lastUsed/1000000,'unixepoch') FROM moz_formhistory;"
+c: Parse from image | target-query -f firefox.history image.E01
+n: Tor Browser does not save history to disk by default. Look for the program itself, prefetch, and memory.
+### Safari
+v: macOS, iOS
+e: History, downloads, open tabs, bookmarks and cookies.
+l: ~/Library/Safari/History.db
+l: ~/Library/Safari/History.plist (older)
+l: ~/Library/Safari/Downloads.plist
+l: ~/Library/Containers/com.apple.Safari/Data/Library/Safari/SafariTabs.db
+l: ~/Library/Containers/com.apple.Safari/Data/Library/Caches/
+l: ~/Library/Containers/com.apple.Safari/Data/Library/Cookies/Cookies.binarycookies
+t: mac_apt, DB Browser for SQLite, Plaso, iLEAPP
+c: Read history | sqlite3 History.db "SELECT datetime(v.visit_time+978307200,'unixepoch'), i.url, v.title FROM history_visits v JOIN history_items i ON i.id=v.history_item ORDER BY 1 DESC;"
+c: Read downloads | plutil -p Downloads.plist
+c: Parse from image | python3 mac_apt.py -o out -c E01 image.E01 SAFARI
+### Internet Explorer and legacy Edge
+v: Windows 95 to 11
+e: Browsing history and cached files. Also records local files opened in Explorer, even on systems where IE was never used.
+l: %LOCALAPPDATA%\Microsoft\Windows\WebCache\WebCacheV01.dat (IE 10 and later)
+l: %LOCALAPPDATA%\Microsoft\Windows\History\History.IE5\index.dat (IE 7 to 9)
+l: C:\Documents and Settings\<user>\Local Settings\History\History.IE5\index.dat (XP)
+l: %LOCALAPPDATA%\Packages\Microsoft.MicrosoftEdge_8wekyb3d8bbwe\AC\
+l: NTUSER.DAT\Software\Microsoft\Internet Explorer\TypedURLs
+t: BrowsingHistoryView, ESEDatabaseView, libesedb, libmsiecf, Plaso, Dissect
+c: Collect (locked file) | esentutl.exe /y /vss %LOCALAPPDATA%\Microsoft\Windows\WebCache\WebCacheV01.dat /d D:\case\WebCacheV01.dat
+c: Export tables | esedbexport -t webcache WebCacheV01.dat
+c: Export index.dat | msiecfexport index.dat
+c: Parse from image | target-query -f iexplore.history image.E01
+
+## Email and messaging
+### Outlook PST and OST
+v: Windows, macOS
+e: Email, attachments, calendar and contacts, including recoverable deleted items.
+l: %USERPROFILE%\Documents\Outlook Files\*.pst
+l: %LOCALAPPDATA%\Microsoft\Outlook\*.ost and *.pst
+l: %LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook\ (opened attachments)
+l: macOS: ~/Library/Group Containers/UBF8T346G9.Office/Outlook/
+t: libpff, readpst, Kernel OST Viewer, Aid4Mail, Magnet AXIOM
+c: Export all with recovered items | pffexport -m all -t outlook mailbox.ost
+c: Convert to mbox | readpst -r -D -o out mailbox.pst
+n: The new Outlook for Windows keeps data mainly in the cloud, with a local cache under %LOCALAPPDATA%\Microsoft\Olk.
+### Thunderbird and mbox mail
+v: Windows, macOS, Linux
+e: Email and attachments, and a search index that may hold deleted messages.
+l: Windows: %APPDATA%\Thunderbird\Profiles\<profile>\
+l: macOS: ~/Library/Thunderbird/Profiles/<profile>/
+l: Linux: ~/.thunderbird/<profile>/
+l: Files: Mail/, ImapMail/, global-messages-db.sqlite
+l: /var/mail/<user> and ~/Maildir/ (Unix)
+t: DB Browser for SQLite, Aid4Mail, Text editor
+c: Search the index | sqlite3 global-messages-db.sqlite "SELECT c1subject, c3author, c0body FROM messagesText_content LIMIT 50;"
+c: Count messages | grep -c "^From " Inbox
+### Desktop chat apps
+v: Windows, macOS, Linux
+e: Messages, contacts, shared files and sign-in times. Some databases are encrypted.
+l: Teams (new): %LOCALAPPDATA%\Packages\MSTeams_8wekyb3d8bbwe\LocalCache\Microsoft\MSTeams\EBWebView\
+l: Teams (classic): %APPDATA%\Microsoft\Teams\IndexedDB\
+l: Slack: %APPDATA%\Slack\IndexedDB\ and ~/Library/Application Support/Slack/
+l: Discord: %APPDATA%\discord\Cache\ and Local Storage\leveldb\
+l: Signal: %APPDATA%\Signal\sql\db.sqlite and config.json
+l: Telegram: %APPDATA%\Telegram Desktop\tdata\
+l: WhatsApp: %LOCALAPPDATA%\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\
+l: Skype (classic): %APPDATA%\Skype\<user>\main.db
+t: ccl_chromium_reader, ms_teams_parser, DB Browser for SQLite, Magnet AXIOM, SkypeLogView
+c: Old Skype messages | sqlite3 main.db "SELECT datetime(timestamp,'unixepoch'), author, body_xml FROM Messages;"
+c: Teams | ms_teams_parser.exe -f <leveldb-folder> -o teams.json
+n: Electron and WebView2 apps store data in LevelDB, which keeps deleted records until compaction.
+
+## Cloud storage and remote access
+### Cloud sync clients
+v: Windows, macOS
+e: Files synchronised, account used, deleted and cloud-only files, and activity logs.
+l: OneDrive: %LOCALAPPDATA%\Microsoft\OneDrive\logs\ and settings\
+l: OneDrive: NTUSER.DAT\Software\Microsoft\OneDrive\Accounts
+l: Google Drive: %LOCALAPPDATA%\Google\DriveFS\<account>\metadata_sqlite_db
+l: Dropbox: %LOCALAPPDATA%\Dropbox\info.json and instance1\
+l: iCloud for Windows: %LOCALAPPDATA%\Apple Inc\
+l: macOS: ~/Library/Application Support/Google/DriveFS/ and ~/Library/CloudStorage/
+t: OneDriveExplorer, SQLECmd, DB Browser for SQLite, Plaso
+c: Parse OneDrive | python OneDriveExplorer.py -d "%LOCALAPPDATA%\Microsoft\OneDrive" --csv out
+c: Google Drive files | sqlite3 metadata_sqlite_db "SELECT local_title, mime_type, file_size, datetime(modified_date/1000,'unixepoch'), trashed FROM items;"
+### Remote control tools
+v: Windows, macOS, Linux
+e: Incoming and outgoing sessions, remote IDs, addresses and transferred files. Often used by intruders.
+l: AnyDesk: %PROGRAMDATA%\AnyDesk\ad_svc.trace and connection_trace.txt
+l: AnyDesk: %APPDATA%\AnyDesk\ad.trace
+l: TeamViewer: C:\Program Files\TeamViewer\Connections_incoming.txt and TeamViewer*_Logfile.log
+l: TeamViewer: %APPDATA%\TeamViewer\Connections.txt
+l: ScreenConnect: C:\ProgramData\ScreenConnect Client (<id>)\ and Application.evtx
+l: RustDesk: %APPDATA%\RustDesk\log\
+l: Splashtop: C:\Program Files (x86)\Splashtop\Splashtop Remote\Server\log\
+l: Linux: /var/log/anydesk.trace and /var/log/teamviewer*/
+t: Text editor, KAPE, Plaso, Dissect
+c: AnyDesk sessions | findstr /i "Logged in from" %PROGRAMDATA%\AnyDesk\ad_svc.trace
+c: Parse from image | target-query -f remoteaccess image.E01
+### File transfer and admin tools
+v: Windows, macOS, Linux
+e: Servers contacted, accounts used and files moved.
+l: PuTTY: NTUSER.DAT\Software\SimonTatham\PuTTY\Sessions and SshHostKeys
+l: WinSCP: NTUSER.DAT\Software\Martin Prikryl\WinSCP 2\Sessions
+l: FileZilla: %APPDATA%\FileZilla\recentservers.xml and sitemanager.xml
+l: rclone: %APPDATA%\rclone\rclone.conf and ~/.config/rclone/rclone.conf
+l: 7-Zip and WinRAR: NTUSER.DAT\Software\7-Zip\Compression and Software\WinRAR\ArcHistory
+t: RECmd, RegRipper, Text editor, Dissect
+c: PuTTY hosts live | reg query HKCU\Software\SimonTatham\PuTTY\SshHostKeys
+c: rclone remotes | rclone --config rclone.conf listremotes
+### VPN clients
+v: OpenVPN and WireGuard on Windows, macOS and Linux
+e: Servers, addresses and keys used for private tunnels, and which connections were set up.
+l: OpenVPN: C:\Program Files\OpenVPN\config\ and C:\Users\*\OpenVPN\config\
+l: OpenVPN: /etc/openvpn/
+l: OpenVPN: ~/Library/Application Support/OpenVPN Connect/profiles/
+l: WireGuard: C:\Program Files\WireGuard\Data\Configurations\*.dpapi
+l: WireGuard: /etc/wireguard/*.conf
+t: Dissect, Text editor, Built-in commands
+c: Parse from image | target-query -f openvpn.config,wireguard.config image.E01
+c: Live WireGuard peers | wg show all
+n: WireGuard keeps almost no logs, but a live system shows the last handshake for each peer. Configuration files hold private keys.
+
+## Virtual machines and network evidence
+### Virtual machine files
+v: VMware, VirtualBox, Hyper-V, Parallels, QEMU
+e: Whole guest systems, with snapshots and saved memory.
+l: VMware: *.vmdk, *.vmx, *.vmem, *.vmsn, *.vmss and vmware.log
+l: VirtualBox: *.vdi, *.vbox and Logs/VBox.log
+l: Hyper-V: *.vhdx, *.avhdx, *.vmcx and *.vmrs
+l: Parallels: *.pvm/*.hdd
+t: Dissect, qemu-img, Volatility 3, FTK Imager
+c: Convert to raw | qemu-img convert -O raw disk.vmdk disk.dd
+c: Snapshot memory | vol -f snapshot.vmem windows.pslist
+c: Summarise guest | target-info guest.vmx
+n: Keep the .vmsn or .vmss file beside the .vmem file so Volatility can read it.
+### Network captures
+v: All systems
+e: Connections, transferred files, DNS lookups and malware traffic.
+l: Capture files (*.pcap, *.pcapng) and NetFlow records
+t: Wireshark, Zeek, Suricata, NetworkMiner, tcpdump
+c: Capture on Linux or macOS | sudo tcpdump -i eth0 -s 0 -w case.pcap
+c: Capture on Windows | pktmon start --capture --file-name D:\case\cap.etl
+c: Convert Windows capture | pktmon etl2pcap D:\case\cap.etl --out D:\case\cap.pcapng
+c: Summarise conversations | tshark -r case.pcap -q -z conv,ip
+c: Extract HTTP files | tshark -r case.pcap --export-objects http,out
+c: Generate logs | zeek -r case.pcap
+### Malware and file scanning
+v: All systems
+e: Known malicious files and suspicious content.
+l: Mounted evidence or collected files
+t: YARA, ClamAV, capa, FLOSS, Loki
+c: YARA | yara -r rules.yar /mnt/evidence
+c: ClamAV | clamscan -r -i /mnt/evidence
+c: What a program can do | capa sample.exe
+c: Hidden strings | floss sample.exe
+
+## Cloud audit logs
+### Microsoft 365
+v: Exchange Online, SharePoint, OneDrive and Teams
+e: Mail access, file downloads and sharing, mailbox rules, administrator changes and app consent.
+l: Purview portal: Audit (unified audit log)
+l: Exchange Online: mailbox audit log, message trace and inbox rules
+t: Microsoft-Extractor-Suite, Microsoft-Analyzer-Suite, Plaso, PowerShell
+c: Connect | Connect-M365
+c: Export audit log | Get-UAL -StartDate 2026-01-01 -EndDate 2026-01-31
+c: Search (Exchange Online shell) | Search-UnifiedAuditLog -StartDate 2026-01-01 -EndDate 2026-01-02 -UserIds user@example.com -ResultSize 5000
+c: Mailbox rules | Get-InboxRule -Mailbox user@example.com | Format-List Name,Description
+n: Standard audit records are kept for 180 days. Premium licences keep some for a year. Check that auditing is on for the tenant.
+### Microsoft Entra ID and Azure
+v: Entra ID (formerly Azure AD) and Azure subscriptions
+e: Sign-ins with address, device and result, account and role changes, app registrations and resource changes.
+l: Entra admin center: Sign-in logs and Audit logs
+l: Azure Monitor: Activity log
+l: Log Analytics workspace or storage account, if export was set up
+t: Microsoft-Extractor-Suite, Microsoft-Analyzer-Suite, Azure CLI, Plaso
+c: Sign-in logs | Get-GraphEntraSignInLogs
+c: Audit logs | Get-GraphEntraAuditLogs
+c: Azure activity | az monitor activity-log list --start-time 2026-01-01 --end-time 2026-01-31 --max-events 5000 -o json > activity.json
+n: Sign-in and audit logs last 7 days on the free tier and 30 days on P1 and P2. Buying a licence later does not bring back older records.
+### Amazon Web Services
+v: All AWS accounts
+e: Calls made to AWS, with identity, access key, source address and time. Flow logs add network connections.
+l: CloudTrail event history (last 90 days, management events)
+l: s3://<bucket>/AWSLogs/<account>/CloudTrail/<region>/ (if a trail exists)
+l: VPC flow logs, S3 access logs and GuardDuty findings
+l: EBS snapshots (disk evidence)
+t: AWS CLI, Plaso
+c: Recent events for a key | aws cloudtrail lookup-events --lookup-attributes AttributeKey=AccessKeyId,AttributeValue=<key-id> --region us-east-1
+c: Copy trail logs | aws s3 sync s3://<bucket>/AWSLogs/ ./cloudtrail/
+c: Snapshot a disk | aws ec2 create-snapshot --volume-id <volume-id> --description "case evidence"
+c: Timeline | log2timeline.py --parsers jsonl/aws_cloudtrail_log --storage-file aws.plaso ./cloudtrail_jsonl/
+n: Event history covers one region at a time. Reads of S3 objects are missing unless data events were turned on.
+### Google Cloud and Google Workspace
+v: Google Cloud projects and Workspace domains
+e: Administrator actions, sign-ins, Drive sharing and downloads, Gmail events and changes to cloud resources.
+l: Cloud Logging: cloudaudit.googleapis.com/activity and data_access
+l: Workspace Admin console: Reporting, Audit and investigation
+l: Google Vault (retained mail and files)
+t: Google Cloud CLI, Plaso
+c: Admin activity | gcloud logging read 'logName:"cloudaudit.googleapis.com%2Factivity"' --project=<project> --freshness=90d --format=json > activity.json
+c: Snapshot a disk | gcloud compute disks snapshot <disk> --zone=<zone> --snapshot-names=case-evidence
+n: Cloud admin activity is kept for 400 days, and the default log bucket for 30 days. Most data access logs are off by default. Workspace log events are mostly kept for six months.
+
+## AI assistants
+### Chat apps for ChatGPT, Claude and Copilot
+v: Windows and macOS
+e: Prompts, replies, file names and account details. Much of the history is held only on the provider's servers.
+l: ChatGPT (older Windows builds): %LOCALAPPDATA%\Packages\OpenAI.ChatGPT-Desktop_2p2nqsd0c76g0\LocalCache\Roaming\ChatGPT\IndexedDB\
+l: ChatGPT (newer Windows builds): %LOCALAPPDATA%\Packages\OpenAI.Codex_*\
+l: ChatGPT (macOS): ~/Library/Application Support/com.openai.chat/
+l: Claude: %APPDATA%\Claude\ and ~/Library/Application Support/Claude/
+l: Used in a browser: history, cache and IndexedDB of that browser
+t: ccl_chromium_reader, Hindsight, strings
+c: Search a copied store | strings -el -n 8 IndexedDB/https_chatgpt.com_0.indexeddb.leveldb/*.log
+g: For structured parsing, open the IndexedDB folder with ccl_chromium_reader from Python.
+n: Locations change often. One 2025 test found the ChatGPT store was erased at log-off, and newer Mac versions encrypt conversations. The account's data export, or legal process to the provider, is the fuller source.
+### Models run on the computer (Ollama, LM Studio)
+v: Windows, macOS and Linux
+e: Prompts and replies, models downloaded and server activity, with no copy at a cloud provider.
+l: Ollama: ~/.ollama/history (typed prompts)
+l: Ollama: ~/.ollama/logs/server.log or %LOCALAPPDATA%\Ollama\server.log
+l: Ollama desktop app: %LOCALAPPDATA%\Ollama\db.sqlite or ~/Library/Application Support/Ollama/db.sqlite
+l: Ollama: ~/.ollama/models/manifests/
+l: LM Studio: ~/.lmstudio/conversations/*.json
+l: LM Studio: ~/.lmstudio/server-logs/
+t: Text editor, DB Browser for SQLite, journalctl
+c: Typed prompts | cat ~/.ollama/history
+c: List tables | sqlite3 -readonly db.sqlite ".tables"
+c: Service log (Linux) | journalctl -u ollama --no-pager
+n: Prompts sent through the Ollama API are not in the history file. Paths come from 2025 and 2026 studies and vary by version.
+### Coding agents (Claude Code, Codex, Cursor)
+v: Windows, macOS and Linux
+e: Prompts, replies, commands run, files changed and the working folder, with times. Can show whether a person or an agent made a change.
+l: Claude Code: ~/.claude/projects/<project>/<session>.jsonl
+l: Claude Code: ~/.claude/history.jsonl
+l: Claude Code: ~/.claude/file-history/ (copies of files before edits)
+l: Codex: ~/.codex/sessions/
+l: Cursor: %APPDATA%\Cursor\User\globalStorage\state.vscdb
+l: Cursor: ~/.cursor/ai-tracking/ai-code-tracking.db
+t: Text editor, jq, DB Browser for SQLite
+c: Commands run by Claude Code | jq -r 'select(.type=="assistant") | .timestamp as $t | .message.content[]? | select(.type=="tool_use" and .name=="Bash") | [$t, .input.command] | @tsv' session.jsonl
+c: List tables | sqlite3 -readonly state.vscdb ".tables"
+n: Claude Code deletes transcripts older than 30 days by default, when it starts. Copy the folder before opening the program. Transcripts can contain passwords and keys.
+
+## Firmware and boot
+### UEFI firmware and boot files
+v: PCs with UEFI, and Intel Macs in part
+e: Boot programs and firmware changed by a bootkit that survives reinstalling the system.
+l: EFI System Partition: \EFI\Microsoft\Boot\bootmgfw.efi and \EFI\Boot\bootx64.efi
+l: SPI flash chip on the motherboard
+l: Linux: /sys/firmware/efi/efivars/
+t: CHIPSEC, UEFITool, flashrom, YARA, Built-in commands
+c: Mount EFI partition (Windows) | mountvol S: /S
+c: Boot entries (Windows) | bcdedit /enum all
+c: Boot entries (Linux) | efibootmgr -v
+c: Dump firmware | chipsec_util spi dump rom.bin
+c: Unpack firmware | UEFIExtract rom.bin all
+n: Compare with the maker's firmware for the same model and version. Reading the chip from a running system trusts that system. An external reader is safer.
+### Measured boot and TPM log
+v: Windows 8 and later, Linux with a TPM
+e: Hashes of the firmware, boot loader and drivers loaded at each start.
+l: C:\Windows\Logs\MeasuredBoot\*.log
+l: Linux: /sys/kernel/security/tpm0/binary_bios_measurements
+t: tpm2-tools, Velociraptor
+c: Read a log | tpm2_eventlog binary_bios_measurements
+c: Current TPM values (Linux) | tpm2_pcrread
+n: Windows writes a new file at each start, so compare files from before and after the suspected change.

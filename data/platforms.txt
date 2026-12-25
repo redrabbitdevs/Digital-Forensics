@@ -1,0 +1,17 @@
+# id | name | first | last (0 = current) | group | note
+common | Any system | 0 | 0 | - | Imaging, memory, browsers, email, cloud logs, AI assistants, firmware and network evidence that applies across systems
+windows | Windows NT to 11 | 1993 | 0 | Desktop and server | NT, 2000, XP, Vista, 7, 8, 10, 11 and Server
+macos | macOS and Mac OS X | 2001 | 0 | Desktop and server | 10.0 Cheetah to macOS 27 Golden Gate
+linux | Linux | 1991 | 0 | Desktop and server | Debian, Red Hat and SUSE families, Arch, containers and embedded
+unix | Unix and BSD | 1971 | 0 | Desktop and server | Solaris, AIX, HP-UX, IRIX, Tru64, FreeBSD, OpenBSD, NetBSD and appliances
+chromeos | ChromeOS | 2011 | 0 | Desktop and server | Chromebooks, with Android and Linux environments
+esxi | VMware ESXi | 2001 | 0 | Desktop and server | ESX, ESXi and vCenter
+network | Network devices | 1987 | 0 | Desktop and server | Cisco, MikroTik, Fortinet, Palo Alto and Ivanti
+ios | iOS and iPadOS | 2007 | 0 | Mobile | iPhone, iPad and iPod touch
+android | Android | 2008 | 0 | Mobile | Google, Samsung and other makers
+harmonyos | HarmonyOS | 2019 | 0 | Mobile | Huawei phones, tablets and watches
+devices | Watches, TV, cars, games | 1994 | 0 | Mobile | Apple Watch, Wear OS, Apple TV, Fire TV, cars, Xbox, PlayStation and Nintendo
+oldmobile | Older phones | 1996 | 0 | Mobile | SIM cards, BlackBerry, Windows Phone, Symbian, Palm, webOS, Tizen and KaiOS
+dos9x | DOS and Windows 1 to Me | 1981 | 2006 | Retired | MS-DOS, Windows 3.x, 95, 98 and Me
+classicmac | Classic Mac OS | 1984 | 2002 | Retired | System 1 to Mac OS 9.2.2
+retro | Other older systems | 1964 | 0 | Retired | OS/2, NetWare, OpenVMS, IBM i, z/OS, NeXTSTEP, Amiga, BeOS, CP/M and floppies

@@ -1,0 +1,293 @@
+## Acquisition
+### Local backup
+v: iOS and iPadOS, all
+e: Messages, photos, contacts, call history, app data and settings. An encrypted backup also holds passwords, Health, Wi-Fi and Safari data.
+l: Windows: %APPDATA%\Apple Computer\MobileSync\Backup\<UDID>\
+l: Windows: %USERPROFILE%\Apple\MobileSync\Backup\<UDID>\ (Microsoft Store version)
+l: macOS: ~/Library/Application Support/MobileSync/Backup/<UDID>/
+l: Files: Manifest.db, Manifest.plist, Info.plist and Status.plist
+t: libimobiledevice, pymobiledevice3, UFADE, iLEAPP, MVT, Elcomsoft Phone Breaker
+c: Turn on encryption | idevicebackup2 -i encryption on
+c: Back up | idevicebackup2 backup --full /mnt/case/backup
+c: Decrypt | mvt-ios decrypt-backup -p <password> -d decrypted /mnt/case/backup/<UDID>
+c: Parse | python3 ileapp.py -t itunes -i /mnt/case/backup/<UDID> -o out
+c: Find a file in the backup | sqlite3 Manifest.db "SELECT fileID, domain, relativePath FROM Files WHERE relativePath LIKE '%sms.db';"
+n: Needs an unlocked, trusted device. Setting a backup password changes the device, so record it.
+### Full file system extraction
+v: Depends on model, iOS version and exploit support
+e: Everything in a backup plus system logs, app caches, location history, mail, keychain and deleted records.
+l: /private/var/
+t: Magnet GrayKey, Cellebrite UFED, Elcomsoft iOS Forensic Toolkit, UFADE, iLEAPP, MVT
+c: Parse | python3 ileapp.py -t zip -i ffs.zip -o out
+c: Check for spyware | mvt-ios check-fs --output out /mnt/ffs
+g: Extraction is run from the vendor's own interface or toolkit. Supported models and versions change monthly, so check the vendor list.
+n: Boot-ROM flaws cannot be patched on devices already sold. checkm8 covers A5 to A11 chips. usbliter8, published in June 2026, covers A12 and A13 (iPhone XS, XR and 11 families). Neither gives the passcode by itself. On iOS 27.0 to 27.3, Elcomsoft's agent gets app data and some system databases, not the full file system. It needs the passcode, and messages, call logs and the keychain still come from a backup. The iOS 27 recovery menu has its own Wi-Fi support, so keep the device shielded there too.
+### Sysdiagnose and unified logs
+v: iOS 9 and later (unified logs from iOS 10)
+e: Recent system activity, processes, power, network and Wi-Fi state, without a jailbreak.
+l: Settings, Privacy and Security, Analytics and Improvements, Analytics Data
+l: /private/var/mobile/Library/Logs/CrashReporter/DiagnosticLogs/sysdiagnose/
+l: /private/var/db/diagnostics/ and /private/var/db/uuidtext/
+t: pymobiledevice3, libimobiledevice, MVT, macos-UnifiedLogs, log
+c: Pull crash logs and sysdiagnose | idevicecrashreport -k -e /mnt/case/crash
+c: Collect logs on a Mac | sudo log collect --device --output device.logarchive
+c: Check for spyware | mvt-ios check-sysdiagnose --output out sysdiagnose.tar.gz
+c: Parse unified logs | unifiedlog_iterator --mode log-archive --input system_logs.logarchive --output out.csv --format csv
+n: Start one by holding both volume buttons and the side button briefly. Unified logs age out quickly, so collect early.
+### iCloud and Apple data requests
+v: iOS 5 and later
+e: Backups, photos, iCloud Drive, Find My and account records held by Apple.
+l: Apple servers (legal process or user consent)
+l: privacy.apple.com (user export)
+t: Elcomsoft Phone Breaker, Cellebrite UFED, Magnet AXIOM
+g: No standard command-line route. Use legal process, the user's own export, or a vendor tool with credentials.
+n: Advanced Data Protection encrypts most iCloud content end to end, so Apple cannot supply it. Apple uses a new storage format for backups when every device on the account runs iOS 26 or 27, so use a current tool version (Phone Breaker 11.05 or later).
+
+## Communications
+### SMS, iMessage and RCS
+v: All
+e: Messages, attachments, times, read receipts and some edit and deletion history.
+l: /private/var/mobile/Library/SMS/sms.db
+l: /private/var/mobile/Library/SMS/Attachments/
+l: Backup: HomeDomain, Library/SMS/sms.db (file ID 3d0d7e5fb2ce288813306e4d4636395e047a3d28)
+t: iLEAPP, DB Browser for SQLite, MVT, imessage-exporter
+c: Read | sqlite3 sms.db "SELECT datetime(m.date/1000000000+978307200,'unixepoch'), h.id, m.is_from_me, m.service, m.text FROM message m LEFT JOIN handle h ON m.handle_id=h.ROWID ORDER BY m.date;"
+c: Export | imessage-exporter -f html -p sms.db -a iOS -o out
+n: Before iOS 11, dates are in seconds, not nanoseconds. Check the -wal file for deleted messages.
+### Call history
+v: iOS 8 and later
+e: Phone, FaceTime and some third-party calls, with duration and direction.
+l: /private/var/mobile/Library/CallHistoryDB/CallHistory.storedata
+l: /private/var/wireless/Library/CallHistory/call_history.db (iOS 7 and earlier)
+t: iLEAPP, DB Browser for SQLite, MVT
+c: Read | sqlite3 CallHistory.storedata "SELECT datetime(ZDATE+978307200,'unixepoch'), CAST(ZADDRESS AS TEXT), ZDURATION, ZORIGINATED, ZANSWERED FROM ZCALLRECORD ORDER BY ZDATE;"
+### Contacts and calendar
+v: All
+e: People, recent contacts and appointments.
+l: /private/var/mobile/Library/AddressBook/AddressBook.sqlitedb
+l: /private/var/mobile/Library/AddressBook/AddressBookImages.sqlitedb
+l: /private/var/mobile/Library/Calendar/Calendar.sqlitedb
+t: iLEAPP, DB Browser for SQLite, MVT
+c: Read | sqlite3 AddressBook.sqlitedb "SELECT p.First, p.Last, v.value FROM ABPerson p JOIN ABMultiValue v ON p.ROWID=v.record_id;"
+### WhatsApp, Signal, Telegram and other chat apps
+v: All
+e: Messages, groups, calls and media.
+l: WhatsApp: /private/var/mobile/Containers/Shared/AppGroup/<GUID>/ChatStorage.sqlite
+l: WhatsApp: /private/var/mobile/Containers/Shared/AppGroup/<GUID>/ContactsV2.sqlite
+l: Signal: /private/var/mobile/Containers/Shared/AppGroup/<GUID>/grdb/signal.sqlite (encrypted, key in keychain)
+l: Telegram: /private/var/mobile/Containers/Shared/AppGroup/<GUID>/telegram-data/
+t: iLEAPP, MVT, Cellebrite Physical Analyzer, Magnet AXIOM, Oxygen Forensic Detective
+c: Read WhatsApp | sqlite3 ChatStorage.sqlite "SELECT datetime(ZMESSAGEDATE+978307200,'unixepoch'), ZISFROMME, ZFROMJID, ZTOJID, ZTEXT FROM ZWAMESSAGE ORDER BY ZMESSAGEDATE;"
+c: Find app folders | find /private/var/mobile/Containers -name '.com.apple.mobile_container_manager.metadata.plist'
+### Mail
+v: All (full file system only)
+e: Email messages and headers.
+l: /private/var/mobile/Library/Mail/Envelope Index
+l: /private/var/mobile/Library/Mail/Protected Index
+t: iLEAPP, DB Browser for SQLite, Cellebrite Physical Analyzer
+c: List tables | sqlite3 "Protected Index" .tables
+### Voicemail and voice memos
+v: All
+e: Recordings, caller, times and transcripts.
+l: /private/var/mobile/Library/Voicemail/voicemail.db and *.amr
+l: /private/var/mobile/Containers/Shared/AppGroup/<GUID>/Recordings/CloudRecordings.db
+t: iLEAPP, FFmpeg
+c: Read | sqlite3 voicemail.db "SELECT datetime(date,'unixepoch'), sender, duration FROM voicemail;"
+
+## Activity
+### KnowledgeC
+v: iOS 11 and later, reduced from iOS 16
+e: App use, lock state, screen, media and charging, for about four weeks.
+l: /private/var/mobile/Library/CoreDuet/Knowledge/knowledgeC.db
+t: iLEAPP, APOLLO, DB Browser for SQLite
+c: App use | sqlite3 knowledgeC.db "SELECT datetime(ZSTARTDATE+978307200,'unixepoch'), datetime(ZENDDATE+978307200,'unixepoch'), ZVALUESTRING FROM ZOBJECT WHERE ZSTREAMNAME='/app/inFocus' ORDER BY 1;"
+### Biome streams
+v: iOS 14 and later, main source from iOS 16
+e: App focus, notifications, Safari activity, media, Bluetooth and location-related events.
+l: /private/var/mobile/Library/Biome/streams/public/
+l: /private/var/mobile/Library/Biome/streams/restricted/
+l: /private/var/db/biome/streams/
+t: iLEAPP, ccl_segb, Magnet AXIOM, Cellebrite Physical Analyzer
+c: Parse | python3 ileapp.py -t fs -i /mnt/ffs -o out
+n: Files use the SEGB format, which changed in iOS 17. Recent devices can hold hundreds of streams and most tools read only some of them. iOS 27 adds App.ExtensionUsage, which records app extensions in use.
+### PowerLog
+v: iOS 8 and later
+e: Battery, app use, screen, camera, audio and process activity for about a week, plus older archives.
+l: /private/var/containers/Shared/SystemGroup/<GUID>/Library/BatteryLife/CurrentPowerlog.PLSQL
+l: /private/var/containers/Shared/SystemGroup/<GUID>/Library/BatteryLife/Archives/
+t: iLEAPP, APOLLO, Plaso, DB Browser for SQLite
+c: Locate | find /private/var/containers/Shared/SystemGroup -name 'CurrentPowerlog.PLSQL'
+n: Times can drift from real time. Tools apply an offset held in the same database.
+### Data usage
+v: All
+e: Network bytes by app and process. Can show an app that has since been removed, and spyware processes.
+l: /private/var/wireless/Library/Databases/DataUsage.sqlite
+l: /private/var/networkd/netusage.sqlite
+l: /private/var/networkd/db/netusage.sqlite
+t: iLEAPP, MVT, Plaso, DB Browser for SQLite
+c: Read | sqlite3 DataUsage.sqlite "SELECT datetime(ZFIRSTTIMESTAMP+978307200,'unixepoch'), datetime(ZTIMESTAMP+978307200,'unixepoch'), ZPROCNAME, ZBUNDLENAME FROM ZPROCESS;"
+### interactionC
+v: iOS 10 and later
+e: Contact with other people across apps, with counts and times.
+l: /private/var/mobile/Library/CoreDuet/People/interactionC.db
+t: iLEAPP, APOLLO, MVT
+c: Read | sqlite3 interactionC.db "SELECT datetime(ZSTARTDATE+978307200,'unixepoch'), ZBUNDLEID, ZDIRECTION FROM ZINTERACTIONS ORDER BY 1;"
+### Screen Time
+v: iOS 12 and later
+e: App and website use, notifications and pickups, including linked family devices.
+l: /private/var/mobile/Library/Application Support/com.apple.remotemanagementd/RMAdminStore-Local.sqlite
+l: /private/var/mobile/Library/Application Support/com.apple.remotemanagementd/RMAdminStore-Cloud.sqlite
+t: iLEAPP, Plaso, DB Browser for SQLite
+c: Parse | log2timeline.py --parsers sqlite/ios_screentime --storage-file out.plaso RMAdminStore-Local.sqlite
+### Health and fitness
+v: iOS 8 and later
+e: Steps, distance, heart rate, sleep and workouts with GPS routes. Useful to test an account of someone's movements.
+l: /private/var/mobile/Library/Health/healthdb.sqlite
+l: /private/var/mobile/Library/Health/healthdb_secure.sqlite
+t: iLEAPP, APOLLO, Plaso
+c: Parse | python3 ileapp.py -t fs -i /mnt/ffs -o out
+### Installed and deleted apps
+v: All
+e: Apps, install dates, Apple account used and traces of deleted apps.
+l: /private/var/containers/Bundle/Application/<GUID>/iTunesMetadata.plist
+l: /private/var/mobile/Library/FrontBoard/applicationState.db
+l: /private/var/installd/Library/Logs/MobileInstallation/mobile_installation.log.*
+l: /private/var/mobile/Library/Preferences/com.apple.osanalytics.addaily.plist
+t: iLEAPP, MVT, libimobiledevice
+c: List live | ideviceinstaller list
+c: Installs and removals | grep -iE 'install|uninstall' mobile_installation.log.*
+### Notifications and app snapshots
+v: All
+e: Notification text, and images of app screens taken when the user switched apps.
+l: /private/var/mobile/Library/UserNotifications/
+l: /private/var/mobile/Containers/Data/Application/<GUID>/Library/SplashBoard/Snapshots/*.ktx
+t: iLEAPP, Cellebrite Physical Analyzer
+c: Find snapshots | find /mnt/ffs -path '*SplashBoard/Snapshots*' -name '*.ktx'
+### Keyboard and pasteboard
+v: All
+e: Words the user has typed often, and copied content.
+l: /private/var/mobile/Library/Keyboard/*-dynamic.lm/dynamic-lexicon.dat
+l: /private/var/mobile/Library/Keyboard/user_model_database.sqlite
+l: /private/var/mobile/Library/Caches/com.apple.Pasteboard/
+t: iLEAPP, Text editor
+c: Read words | strings -n 3 dynamic-lexicon.dat
+### Siri and assistant data
+v: iOS 9 and later (paths vary)
+e: Words and names that apps gave to Siri, app shortcuts and signs of requests.
+l: /private/var/mobile/Library/Assistant/
+l: /private/var/mobile/Library/Assistant/CustomVocabulary/
+l: /private/var/mobile/Library/Shortcuts/Shortcuts.sqlite
+t: iLEAPP, DB Browser for SQLite
+c: Parse extraction | python3 ileapp.py -t fs -i extraction/ -o report/
+n: macOS 27 keeps Siri chats in AgentSessionStore.sqlite. We found no published confirmation of the iOS 27 location, so search a full file system extraction for that name.
+### Wallet and Apple Pay
+v: iOS 8 and later
+e: Cards by their last digits, transactions with merchant, amount, time and sometimes place, boarding passes and tickets.
+l: /private/var/mobile/Library/Passes/passes23.sqlite
+l: /private/var/mobile/Library/Passes/Cards/
+t: iLEAPP, Cellebrite Physical Analyzer, Magnet AXIOM, DB Browser for SQLite
+c: Parse extraction | python3 ileapp.py -t fs -i extraction/ -o report/
+c: List tables | sqlite3 -readonly passes23.sqlite ".tables"
+n: Full card numbers are not stored.
+
+## Location
+### Significant locations
+v: iOS 9 and later
+e: Places visited often, visit times and vehicle events.
+l: /private/var/mobile/Library/Caches/com.apple.routined/Cache.sqlite
+l: /private/var/mobile/Library/Caches/com.apple.routined/Local.sqlite
+l: /private/var/mobile/Library/Caches/com.apple.routined/Cloud-V2.sqlite
+t: iLEAPP, APOLLO, Cellebrite Physical Analyzer
+c: Read recent points | sqlite3 Cache.sqlite "SELECT datetime(ZTIMESTAMP+978307200,'unixepoch'), ZLATITUDE, ZLONGITUDE, ZHORIZONTALACCURACY, ZSPEED FROM ZRTCLLOCATIONMO ORDER BY ZTIMESTAMP;"
+n: Detailed points in Cache.sqlite last about a week. Always report the accuracy value with the position.
+### Cell and Wi-Fi location cache
+v: All
+e: Cell towers and access points near the device, and apps that used location.
+l: /private/var/root/Library/Caches/locationd/cache_encryptedB.db
+l: /private/var/root/Library/Caches/locationd/consolidated.db (iOS 4)
+l: /private/var/root/Library/Caches/locationd/clients.plist
+t: iLEAPP, APOLLO, MVT
+c: Apps using location | plutil -p clients.plist
+### Wi-Fi and Bluetooth
+v: All
+e: Networks joined, with times, and paired or nearby devices.
+l: /private/var/preferences/com.apple.wifi.known-networks.plist
+l: /private/var/preferences/SystemConfiguration/com.apple.wifi.plist (older)
+l: /private/var/containers/Shared/SystemGroup/<GUID>/Library/Database/com.apple.MobileBluetooth.ledevices.paired.db
+l: /private/var/containers/Shared/SystemGroup/<GUID>/Library/Database/com.apple.MobileBluetooth.ledevices.other.db
+t: iLEAPP, plutil, Plaso
+c: Read | plutil -p com.apple.wifi.known-networks.plist
+### Maps, Find My and AirTag
+v: All
+e: Searches, routes, and items or devices tracked.
+l: /private/var/mobile/Containers/Shared/AppGroup/<GUID>/Maps/MapsSync_0.0.1
+l: /private/var/mobile/Library/com.apple.icloud.searchpartyd/
+l: /private/var/mobile/Library/Caches/com.apple.findmy.fmipcore/Items.data
+t: iLEAPP, DB Browser for SQLite
+c: Parse | python3 ileapp.py -t fs -i /mnt/ffs -o out
+
+## Media and web
+### Photos
+v: All
+e: Images and videos, with location, camera, faces, deletion and sharing state.
+l: /private/var/mobile/Media/DCIM/
+l: /private/var/mobile/Media/PhotoData/Photos.sqlite
+l: /private/var/mobile/Media/PhotoData/Thumbnails/
+t: iLEAPP, ExifTool, DB Browser for SQLite
+c: Read | sqlite3 Photos.sqlite "SELECT datetime(ZDATECREATED+978307200,'unixepoch'), ZDIRECTORY, ZFILENAME, ZLATITUDE, ZLONGITUDE, ZTRASHEDSTATE FROM ZASSET;"
+c: Pull live | idevicepair validate && ifuse /mnt/iphone
+n: The table was named ZGENERICASSET before iOS 14. Deleted items stay for about 30 days. iOS 27 renumbered the join tables, so older album and sharing queries fail or read the wrong table. Use a current iLEAPP.
+### Safari and WebKit
+v: All
+e: History, open tabs, searches and website data, including pages opened inside other apps.
+l: /private/var/mobile/Library/Safari/History.db
+l: /private/var/mobile/Library/Safari/BrowserState.db
+l: /private/var/mobile/Containers/Data/Application/<GUID>/Library/Safari/
+l: /private/var/mobile/Containers/Data/Application/<GUID>/Library/WebKit/WebsiteData/ResourceLoadStatistics/observations.db
+t: iLEAPP, MVT, DB Browser for SQLite
+c: Read | sqlite3 History.db "SELECT datetime(v.visit_time+978307200,'unixepoch'), i.url, v.title FROM history_visits v JOIN history_items i ON i.id=v.history_item ORDER BY 1;"
+### Notes
+v: iOS 9 and later
+e: Notes, attachments and recently deleted notes. Locked notes need their password.
+l: /private/var/mobile/Containers/Shared/AppGroup/<GUID>/NoteStore.sqlite
+l: /private/var/mobile/Library/Notes/notes.sqlite (iOS 8 and earlier)
+t: Apple Cloud Notes Parser, iLEAPP
+c: Parse a backup | ruby notes_cloud_ripper.rb --itunes-dir /mnt/case/backup/<UDID>
+
+## System and security
+### Device information
+v: All
+e: Model, iOS version, serial number, IMEI, phone number, SIM history and last reset.
+l: /System/Library/CoreServices/SystemVersion.plist
+l: /private/var/wireless/Library/Databases/CellularUsage.db
+l: /private/var/wireless/Library/Preferences/com.apple.commcenter.plist
+l: /private/var/root/.obliterated (time of last erase)
+t: libimobiledevice, iLEAPP, pymobiledevice3
+c: Read live | ideviceinfo
+c: Read live | pymobiledevice3 usbmux list
+### Keychain
+v: All
+e: Passwords, tokens and encryption keys for apps such as Signal.
+l: /private/var/Keychains/keychain-2.db
+t: Elcomsoft iOS Forensic Toolkit, Magnet GrayKey, Cellebrite UFED
+g: The database is protected by the Secure Enclave. Get decrypted content from a vendor extraction or an encrypted local backup.
+### TCC and app privacy report
+v: iOS 7 and later (privacy report from iOS 15.2)
+e: Which apps could use the camera, microphone, location and contacts, and when they did.
+l: /private/var/mobile/Library/TCC/TCC.db
+l: App Privacy Report export (NDJSON), from Settings
+t: iLEAPP, MVT, Plaso
+c: Read | sqlite3 TCC.db "SELECT service, client, auth_value, datetime(last_modified,'unixepoch') FROM access;"
+### Spyware indicators
+v: All
+e: Traces of commercial spyware and exploitation, such as odd processes and crashes.
+l: /private/var/db/diagnostics/shutdown.log
+l: /private/var/db/diagnostics/shutdown.*.log
+l: /private/var/mobile/Library/Logs/CrashReporter/
+l: /private/var/mobile/Library/Preferences/com.apple.identityservices.idstatuscache.plist
+l: /private/var/mobile/Library/ConfigurationProfiles/
+t: MVT, iShutdown, iLEAPP
+c: Get indicators | mvt-ios download-iocs
+c: Check a backup | mvt-ios check-backup --output out decrypted/
+c: Check a file system | mvt-ios check-fs --output out /mnt/ffs
+n: iVerify reported that iOS 26 rewrites shutdown.log at each restart. Collect a sysdiagnose before updating or restarting. A clean result does not prove the device is clean.

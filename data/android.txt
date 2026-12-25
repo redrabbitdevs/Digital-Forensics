@@ -1,0 +1,292 @@
+## Acquisition
+### Logical acquisition with ADB
+v: All, with USB debugging on
+e: Installed apps, shared storage, system state and logs. App databases need a backup, root or a full extraction.
+l: /sdcard/ (/storage/emulated/0/)
+l: Output of dumpsys, logcat and content providers
+t: ADB, androidqf, ALEAPP, MVT, UFADE
+c: Device properties | adb shell getprop > getprop.txt
+c: Copy shared storage | adb pull -a /sdcard/ sdcard/
+c: List apps with paths and installers | adb shell pm list packages -f -i -U
+c: Copy an app | adb pull $(adb shell pm path <package> | sed 's/package://') app.apk
+c: Collect for spyware checks | ./androidqf
+### ADB backup
+v: 4.0 and later, of little use from 12
+e: Data for apps that allow backup.
+l: backup.ab
+t: ADB, Android Backup Extractor, ALEAPP, MVT
+c: Create | adb backup -all -apk -shared -f backup.ab
+c: Unpack | java -jar abe.jar unpack backup.ab backup.tar <password>
+c: Check SMS links | mvt-android check-backup --output out backup.ab
+n: Apps that target Android 12 or later are left out unless they are debuggable.
+### Bug report
+v: 7 and later
+e: Large snapshot of system state: processes, battery history, app operations, crashes and accounts.
+l: bugreport-<device>-<date>.zip
+t: ADB, MVT, ALEAPP
+c: Create | adb bugreport bugreport.zip
+c: Check | mvt-android check-bugreport --output out bugreport.zip
+### Full file system or physical image
+v: Depends on model, chipset, patch level and lock state
+e: All app databases, system records and deleted data.
+l: /data/
+l: Partitions under /dev/block/by-name/
+t: Cellebrite UFED, Magnet GrayKey, Oxygen Forensic Detective, MSAB XRY, ALEAPP
+c: Rooted device, file system | adb shell "su -c 'tar -czf - /data'" > data.tar.gz
+c: Rooted device, partition | adb exec-out "su -c 'dd if=/dev/block/by-name/userdata bs=4M'" > userdata.img
+c: Parse | python3 aleapp.py -t gz -i data.tar.gz -o out
+n: File-based encryption (standard from Android 10) means a raw partition image is unreadable without keys. Unlocking the bootloader wipes user data. Use adb exec-out rather than adb shell for binary output on older ADB versions.
+### Intrusion Logging
+v: 16 (December 2025 update and later), opt-in with Advanced Protection
+e: Security, DNS and connection events kept for forensic use and encrypted for the user.
+l: Settings, Security and privacy, Advanced Protection, Intrusion Logging
+t: MVT
+c: Check downloaded logs | mvt-android check-intrusion-logs --output out <logs>
+n: Logs are held in the user's Google account and need their help to download and decrypt. Available first on Pixel devices.
+### Google account data
+v: All with a Google account
+e: Location, searches, app activity, photos, mail, backups and devices.
+l: takeout.google.com (user export)
+l: Google legal process
+t: Magnet AXIOM, Cellebrite UFED, ALEAPP, RLEAPP
+c: Parse a return | python3 rleapp.py -t zip -i return.zip -o out
+
+## Communications
+### SMS, MMS and RCS
+v: All
+e: Messages, times, read state and attachments.
+l: /data/data/com.android.providers.telephony/databases/mmssms.db
+l: /data/user_de/0/com.android.providers.telephony/databases/mmssms.db (7 and later)
+l: /data/data/com.google.android.apps.messaging/databases/bugle_db
+l: /data/data/com.google.android.gms/databases/icing_mmssms.db
+t: ALEAPP, DB Browser for SQLite, Plaso
+c: Read | sqlite3 mmssms.db "SELECT datetime(date/1000,'unixepoch'), address, type, body FROM sms ORDER BY date;"
+c: Read live | adb shell content query --uri content://sms --projection date:address:type:body
+n: Type 1 is received and 2 is sent. RCS chats are mainly in bugle_db.
+### Call log
+v: All
+e: Calls, duration, direction and contact name.
+l: /data/data/com.android.providers.contacts/databases/calllog.db (7 and later)
+l: /data/data/com.android.providers.contacts/databases/contacts2.db (earlier)
+t: ALEAPP, DB Browser for SQLite, Plaso
+c: Read | sqlite3 calllog.db "SELECT datetime(date/1000,'unixepoch'), number, duration, type, name FROM calls ORDER BY date;"
+c: Read live | adb shell content query --uri content://call_log/calls
+### Contacts, calendar and accounts
+v: All
+e: People, appointments and the accounts used on the device.
+l: /data/data/com.android.providers.contacts/databases/contacts2.db
+l: /data/data/com.android.providers.calendar/databases/calendar.db
+l: /data/system_ce/0/accounts_ce.db
+l: /data/system_de/0/accounts_de.db
+l: /data/system/users/0/accounts.db (before 7)
+t: ALEAPP, DB Browser for SQLite
+c: Accounts live | adb shell dumpsys account
+c: Read | sqlite3 accounts_ce.db "SELECT name, type FROM accounts;"
+### WhatsApp
+v: All
+e: Messages, calls, groups and media. Encrypted backups also sit in shared storage.
+l: /data/data/com.whatsapp/databases/msgstore.db
+l: /data/data/com.whatsapp/databases/wa.db
+l: /data/data/com.whatsapp/files/key
+l: /sdcard/Android/media/com.whatsapp/WhatsApp/Databases/msgstore.db.crypt15 (also crypt14)
+l: /sdcard/Android/media/com.whatsapp/WhatsApp/Media/
+t: ALEAPP, wa-crypt-tools, WhatsApp Chat Exporter, DB Browser for SQLite
+c: Decrypt | wadecrypt key msgstore.db.crypt15 msgstore.db
+c: Read | sqlite3 msgstore.db "SELECT datetime(timestamp/1000,'unixepoch'), from_me, text_data FROM message ORDER BY timestamp;"
+### Signal, Telegram and other chat apps
+v: All
+e: Messages, contacts and media.
+l: Signal: /data/data/org.thoughtcrime.securesms/databases/signal.db (encrypted, key in Android Keystore)
+l: Telegram: /data/data/org.telegram.messenger/files/cache4.db
+l: Messenger: /data/data/com.facebook.orca/databases/
+l: Snapchat: /data/data/com.snapchat.android/databases/
+t: ALEAPP, Cellebrite Physical Analyzer, Magnet AXIOM, Oxygen Forensic Detective
+c: Parse | python3 aleapp.py -t fs -i /mnt/ffs -o out
+### Gmail and mail apps
+v: All
+e: Email, attachments and accounts.
+l: /data/data/com.google.android.gm/databases/bigTopDataDB.*
+l: /data/data/com.google.android.gm/files/downloads/
+t: ALEAPP, Cellebrite Physical Analyzer
+c: List tables | sqlite3 bigTopDataDB.<id> .tables
+
+## Activity
+### Usage stats
+v: 5 and later
+e: Apps opened and closed, screen state, device unlock and notifications, for days to years.
+l: /data/system/usagestats/0/ (before 11)
+l: /data/system_ce/0/usagestats/ (11 and later)
+t: ALEAPP, ADB
+c: Read live | adb shell dumpsys usagestats > usagestats.txt
+c: Parse | python3 aleapp.py -t fs -i /mnt/ffs -o out
+n: XML up to Android 8 and protobuf from Android 9.
+### Digital Wellbeing
+v: 9 and later
+e: App use by event, with precise times.
+l: /data/data/com.google.android.apps.wellbeing/databases/app_usage
+l: /data/data/com.samsung.android.forest/databases/dwbCommon.db (Samsung)
+t: ALEAPP, Plaso, DB Browser for SQLite
+c: Read | sqlite3 app_usage "SELECT datetime(e.timestamp/1000,'unixepoch'), p.package_name, e.type FROM events e JOIN packages p ON e.package_id=p._id ORDER BY 1;"
+### Battery and charging
+v: 5 and later
+e: Charging times and battery level, which help show when a device was in use.
+l: /data/data/com.google.android.apps.turbo/databases/turbo.db
+l: /data/system/batterystats.bin
+t: ALEAPP, Plaso, ADB
+c: Read live | adb shell dumpsys batterystats --history > battery.txt
+c: Read | sqlite3 turbo.db "SELECT datetime(timestamp_millis/1000,'unixepoch'), battery_level, charge_type FROM battery_event;"
+### Installed and removed apps
+v: All
+e: Apps, install and update times, source and permissions.
+l: /data/system/packages.xml (binary XML from 12)
+l: /data/system/packages.list
+l: /data/data/com.android.vending/databases/localappstate.db
+l: /data/data/com.android.vending/databases/library.db
+l: /data/data/com.android.vending/databases/frosting.db
+t: ALEAPP, ADB, DB Browser for SQLite
+c: Details live | adb shell dumpsys package <package>
+c: Sideloaded apps | adb shell pm list packages -i -3
+c: Read binary XML | adb shell "su -c 'abx2xml /data/system/packages.xml -'"
+### App operations and permissions
+v: 4.3 and later
+e: When apps last used the microphone, camera, location or other permissions.
+l: /data/system/appops.xml
+l: /data/system/appops/ (history, 11 and later)
+t: ADB, MVT, ALEAPP
+c: Read live | adb shell dumpsys appops > appops.txt
+c: One app | adb shell appops get <package>
+### Notifications
+v: 11 and later (history is opt-in)
+e: Notification text, including messages later deleted.
+l: /data/system_ce/0/notification_history/
+l: /data/system/notification_policy.xml
+t: ALEAPP, ADB
+c: Read live | adb shell dumpsys notification --noredact > notifications.txt
+### Recent tasks and snapshots
+v: 5 and later
+e: Images of app screens and recent tasks.
+l: /data/system_ce/0/recent_tasks/*.xml
+l: /data/system_ce/0/snapshots/*.jpg
+l: /data/system_ce/0/recent_images/
+t: ALEAPP
+c: Collect with root | adb shell "su -c 'tar -cf - /data/system_ce/0/recent_tasks /data/system_ce/0/snapshots'" > recents.tar
+### Keyboard and clipboard
+v: Depends on keyboard app
+e: Learned words, typed text and copied items.
+l: /data/data/com.google.android.inputmethod.latin/databases/
+l: /data/data/com.samsung.android.honeyboard/databases/ClipItem
+l: /data/data/com.samsung.android.honeyboard/clipboard/
+t: ALEAPP, DB Browser for SQLite
+c: List databases with root | adb shell "su -c 'ls -la /data/data/com.google.android.inputmethod.latin/databases'"
+
+## Location and network
+### Location history
+v: All
+e: Places visited, routes and searches.
+l: /data/data/com.google.android.apps.maps/databases/gmm_storage.db
+l: /data/data/com.google.android.apps.maps/databases/gmm_myplaces.db
+l: /data/data/com.google.android.gms/databases/ (Google Play services)
+l: On-device Timeline (from 2024) in Google Play services storage
+t: ALEAPP, Cellebrite Physical Analyzer, Magnet AXIOM
+c: Last known positions live | adb shell dumpsys location > location.txt
+n: Google moved Timeline from its servers to the device, so server requests now return less.
+### Wi-Fi and Bluetooth
+v: All
+e: Saved networks, keys and paired devices.
+l: /data/misc/apexdata/com.android.wifi/WifiConfigStore.xml (11 and later)
+l: /data/misc/wifi/WifiConfigStore.xml (8 to 10)
+l: /data/misc/wifi/wpa_supplicant.conf (before 8)
+l: /data/misc/bluedroid/bt_config.conf
+t: ALEAPP, ADB, Text editor
+c: Read live | adb shell dumpsys wifi > wifi.txt
+c: Read live | adb shell dumpsys bluetooth_manager > bluetooth.txt
+### Network usage
+v: 4.0 and later
+e: Bytes sent and received by app.
+l: /data/misc/apexdata/com.android.tethering/netstats/ (13 and later)
+l: /data/system/netstats/ (earlier)
+t: ADB, ALEAPP
+c: Read live | adb shell dumpsys netstats detail > netstats.txt
+
+## Media, files and web
+### Photos and media store
+v: All
+e: Images, video, downloads, file names, sizes and deleted items.
+l: /sdcard/DCIM/, /sdcard/Pictures/ and /sdcard/Download/
+l: /data/data/com.google.android.providers.media.module/databases/external.db (10 and later)
+l: /data/data/com.android.providers.media/databases/external.db (earlier)
+l: /data/data/com.google.android.apps.photos/databases/gphotos0.db
+l: /data/data/com.sec.android.gallery3d/databases/local.db (Samsung trash)
+t: ALEAPP, ExifTool, DB Browser for SQLite
+c: Read live | adb shell content query --uri content://media/external/images/media --projection _data:datetaken:date_added
+c: Metadata | exiftool -r -csv sdcard/DCIM > media.csv
+### Browsers
+v: All
+e: History, downloads, searches, cookies and saved logins.
+l: /data/data/com.android.chrome/app_chrome/Default/History
+l: /data/data/com.sec.android.app.sbrowser/databases/SBrowser.db (Samsung)
+l: /data/data/com.sec.android.app.sbrowser/app_sbrowser/Default/History
+l: /data/data/org.mozilla.firefox/files/places.sqlite
+l: /data/data/com.android.browser/databases/browser2.db (older)
+t: Hindsight, ALEAPP, DB Browser for SQLite
+c: Read | sqlite3 History "SELECT datetime(last_visit_time/1000000-11644473600,'unixepoch'), url, title FROM urls ORDER BY 1 DESC;"
+c: Parse | hindsight.py -i app_chrome/Default -o android_chrome
+### Downloads
+v: All
+e: Files downloaded, source address and time.
+l: /data/data/com.android.providers.downloads/databases/downloads.db
+t: ALEAPP, Plaso, DB Browser for SQLite
+c: Read | sqlite3 downloads.db "SELECT datetime(lastmod/1000,'unixepoch'), uri, _data, title FROM downloads;"
+
+## System and security
+### Device information and resets
+v: All
+e: Model, Android version, serial number, patch level, SIM and last factory reset.
+l: /system/build.prop
+l: /data/data/com.google.android.gms/shared_prefs/Checkin.xml
+l: /data/misc/bootstat/factory_reset
+l: /data/user_de/0/com.android.providers.telephony/databases/telephony.db
+l: /data/system/users/0/settings_secure.xml
+t: ADB, ALEAPP
+c: Read live | adb shell getprop ro.build.fingerprint
+c: Settings live | adb shell settings list secure
+c: Reset time with root | adb shell "su -c 'stat /data/misc/bootstat/factory_reset'"
+### System logs and crashes
+v: All
+e: App activity, crashes and errors in the minutes to hours before collection.
+l: logcat ring buffers (memory)
+l: /data/system/dropbox/
+l: /data/tombstones/
+l: /data/anr/
+t: ADB, Plaso, MVT
+c: Collect | adb logcat -b all -d -v threadtime,year,UTC > logcat.txt
+c: Drop box | adb shell dumpsys dropbox --print > dropbox.txt
+### Lock settings
+v: All
+e: Lock type and stored credential data.
+l: /data/system/locksettings.db
+l: /data/system/gatekeeper.password.key (6 and later)
+l: /data/system/gesture.key and password.key (5 and earlier)
+l: /data/system_de/0/spblob/
+t: Hashcat, Cellebrite UFED, DB Browser for SQLite
+c: Read | sqlite3 locksettings.db "SELECT name, value FROM locksettings;"
+n: Only the old gesture.key and password.key files can be attacked offline. Modern devices tie the check to secure hardware.
+### Malware and stalkerware
+v: All
+e: Harmful apps, accessibility abuse, device admin rights and root.
+l: Accessibility services and device admin settings
+l: /data/app/ and /data/local/tmp/
+t: MVT, androidqf, jadx, apktool
+c: Accessibility services | adb shell settings get secure enabled_accessibility_services
+c: Device admins | adb shell dumpsys device_policy
+c: Check a collection | mvt-android check-androidqf --output out <folder>
+c: Decompile | jadx -d out app.apk
+c: Unpack | apktool d app.apk
+### Secure Folder, work profile and extra users
+v: 5 and later
+e: Separate copies of apps and data that a quick look can miss.
+l: /data/user/<id>/ (150 is typical for Samsung Secure Folder, 10 and up for others)
+l: /data/system/users/
+t: ADB, Cellebrite UFED, ALEAPP
+c: List users | adb shell pm list users
+c: Apps for a user | adb shell pm list packages --user <id>
