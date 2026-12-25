@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Sidebar from "../components/Sidebar.astro";
+import Timeline from "../components/Timeline.astro";
 import QuickTable from "../components/QuickTable.astro";
 import { link } from "../lib/artifacts";
 ---
@@ -9,6 +10,7 @@ import { link } from "../lib/artifacts";
 <main id="main">
 <h1>Forensic artifact reference</h1>
 <p class="lead">Where evidence is stored on each operating system, what it shows, and the commands that collect and read it. Working an incident? <a href={link("questions/")}>Start from a question</a>.</p>
+<Timeline />
 <QuickTable />
 </main></div>
 </Base>

@@ -27,7 +27,7 @@ const others = systems.filter((s) => !(s.id in names));
 <table class="stack compare">
 <thead><tr><th scope="col">Artifact</th><th scope="col">What it shows</th><th scope="col">When</th><th scope="col">Who</th><th scope="col">Watch for</th></tr></thead>
 <tbody>{rows.map((r) => <tr>
-<th scope="row"><a href={link(r.artifact + "/")}>{shortName(r.target.entry.data.title)}</a><small class={r.evidence}>{r.evidence === "direct" ? "Direct evidence" : "Supporting only"}</small></th>
+<th scope="row"><a href={link(r.artifact + "/")}>{shortName(r.target.entry.data.title)}</a><span class={`tag ${r.evidence}`}>{r.evidence === "direct" ? "Direct evidence" : "Supporting only"}</span></th>
 <td>{r.shows}</td><td data-l="When">{r.when}</td><td data-l="Who">{r.who}</td><td data-l="Watch for">{r.watch}</td></tr>)}</tbody>
 </table>
 </section>)}

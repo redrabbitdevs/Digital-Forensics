@@ -24,7 +24,7 @@ const reader = (names: string[]) => (names.find((n) => !("builtIn" in (tools as 
 {groups.map((g) => <tbody>
 <tr class="group"><th colspan="5" scope="rowgroup">{system ? g : <a href={link(g + "/")}>{name(g)}</a>}</th></tr>
 {list.filter((a) => groupOf(a) === g).map((a) => <tr data-id={a.id}>
-<th scope="row"><a href={link(a.entry.id + "/")}>{a.entry.data.title}</a><small>{a.entry.data.versions}</small></th>
+<th scope="row"><a href={link(a.entry.id + "/")}>{a.entry.data.title}</a><small>{a.entry.data.versions}</small>{a.note && <span class="tag caution">Caution</span>}</th>
 <td>{a.entry.data.shows}</td>
 <td class="path">{a.loc[0]}{a.loc.length > 1 && <small>and {a.loc.length - 1} more</small>}</td>
 <td>{reader(a.entry.data.tools)}</td>

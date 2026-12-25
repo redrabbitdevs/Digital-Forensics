@@ -28,6 +28,7 @@ const info = (name: string) => (tools as Record<string, any>)[name];
 <div class="wide page"><Sidebar system={d.system} category={d.category} artifact={a.id} />
 <main id="main" class="artifact">
 <h1>{d.title}</h1>
+<p class="tags">{a.note && <a class="tag caution" href="#caution">Read the caution</a>}<span class="tag">{a.src.length ? "Cross-checked by name" : "Not cross-checked"}</span></p>
 <p class="lead">{d.shows}</p>
 <table class="facts"><tbody>
 <tr><th scope="row">System</th><td>{system.name} / {d.category}</td></tr>
