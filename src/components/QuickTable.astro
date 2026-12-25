@@ -1,0 +1,35 @@
+---
+/* The quick table. Each row opens in place to show every location and command (public/table.js). */
+import systems from "../data/systems.json";
+import tools from "../data/tools.json";
+import { loadArtifacts, loadQuestions, link } from "../lib/artifacts";
+
+const { system = "" } = Astro.props;
+const list = (await loadArtifacts()).filter((a) => !system || a.entry.data.system === system);
+const questions = (await loadQuestions()).filter(({ q }) => list.some((a) => a.entry.data.questions.includes(q.id)));
+const groupOf = (a: any) => system ? a.entry.data.category : a.entry.data.system;
+const groups = [...new Set(list.map(groupOf))];
+const name = (g: string) => system ? g : systems.find((s) => s.id === g)!.name;
+const reader = (names: string[]) => (names.find((n) => !("builtIn" in (tools as any)[n])) ?? names[0]);
+---
+<div class="bar">
+<div class="grow"><label for="q">{system ? "Filter this list" : "Search every system"}</label><input id="q" type="search" placeholder="name, path, tool or event ID" autocomplete="off" spellcheck="false"></div>
+{questions.length > 0 && <div><label for="ask">Question</label><select id="ask"><option value="">Any</option>{questions.map(({ q }) => <option value={q.id}>{q.data.label}</option>)}</select></div>}
+{system && groups.length > 1 && <div><label for="cat">Category</label><select id="cat"><option value="">All</option>{groups.map((g) => <option>{g}</option>)}</select></div>}
+<button type="button" id="csv">Download CSV</button>
+</div>
+<p class="count"><output id="count" aria-live="polite">{list.length} artifacts</output> <button type="button" id="clear" hidden>Clear filters</button></p>
+<table class="quick" id="quick" data-system={system}>
+<thead><tr><th scope="col">Artifact</th><th scope="col">What it shows</th><th scope="col">Main location</th><th scope="col">Read with</th><th scope="col"><span class="vh">Open</span></th></tr></thead>
+{groups.map((g) => <tbody>
+<tr class="group"><th colspan="5" scope="rowgroup">{system ? g : <a href={link(g + "/")}>{name(g)}</a>}</th></tr>
+{list.filter((a) => groupOf(a) === g).map((a) => <tr data-id={a.id}>
+<th scope="row"><a href={link(a.entry.id + "/")}>{a.entry.data.title}</a><small>{a.entry.data.versions}</small></th>
+<td>{a.entry.data.shows}</td>
+<td class="path">{a.loc[0]}{a.loc.length > 1 && <small>and {a.loc.length - 1} more</small>}</td>
+<td>{reader(a.entry.data.tools)}</td>
+<td><button type="button" class="more" aria-expanded="false" aria-label={`Paths and commands for ${a.entry.data.title}`}></button></td>
+</tr>)}
+</tbody>)}
+</table>
+<p class="empty" id="empty" hidden>No artifacts match. Try fewer words, or clear the filters.{system && <> You can also <a id="wider" href={link()}>search every system</a>.</>}</p>

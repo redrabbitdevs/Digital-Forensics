@@ -1,0 +1,6 @@
+---
+import { loadArtifacts } from "../lib/artifacts";
+const all = await loadArtifacts();
+const ok = all.filter((a) => a.src.length).length;
+---
+<p>{ok} of {all.length} artifacts share a file or key name with at least one of those projects. The other {all.length - ok} do not.</p>

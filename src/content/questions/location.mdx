@@ -1,0 +1,54 @@
+---
+order: 9
+label: "Location"
+question: "Where was the device?"
+startWith:
+  windows:
+    - windows/network-profiles-and-wi-fi
+  macos:
+    - macos/wi-fi-networks
+    - macos/photos
+  linux: []
+  ios:
+    - ios/significant-locations
+    - ios/cell-and-wi-fi-location-cache
+    - ios/maps-find-my-and-airtag
+  android:
+    - android/location-history
+    - android/photos-and-media-store
+    - android/wi-fi-and-bluetooth
+answer: "Where was the device?"
+compare:
+  - artifact: ios/significant-locations
+    evidence: direct
+    shows: "Places visited often, and vehicle events"
+    when: "Visit times"
+    who: "The device only"
+    watch: "Detailed points last about a week"
+  - artifact: ios/photos
+    evidence: direct
+    shows: "Where a photo was taken"
+    when: "Time in the photo record"
+    who: "The device only"
+    watch: "Deleted items stay for about 30 days"
+  - artifact: android/location-history
+    evidence: direct
+    shows: "Places visited, routes and searches"
+    when: "Each visit"
+    who: "The Google account"
+    watch: "Timeline moved to the device, so Google returns less"
+  - artifact: ios/cell-and-wi-fi-location-cache
+    evidence: supporting
+    shows: "Cell towers and access points nearby"
+    when: "Time stored with each record"
+    who: "The device only"
+    watch: "Shows what was near, not an exact position"
+  - artifact: windows/network-profiles-and-wi-fi
+    evidence: supporting
+    shows: "Networks joined, with gateway address and SSID"
+    when: "First and last connection"
+    who: "Not recorded"
+    watch: "You must link the network to a place yourself"
+---
+
+A position is an estimate. Report its accuracy value, and remember that it places the device, not the person.

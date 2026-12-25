@@ -1,0 +1,46 @@
+---
+order: 5
+label: "USB devices"
+question: "What was plugged in?"
+attack: "Initial Access, Exfiltration"
+startWith:
+  windows:
+    - windows/usb-storage-history
+    - windows/setupapi-device-logs
+    - windows/device-event-logs
+  macos:
+    - macos/bluetooth-and-usb-devices
+    - macos/unified-logs
+  linux:
+    - linux/usb-and-hardware-history
+  ios: []
+  android: []
+answer: "What was plugged in to Windows?"
+compare:
+  - artifact: windows/usb-storage-history
+    evidence: direct
+    shows: "Make, model, serial number and drive letter"
+    when: "First and last connection"
+    who: "Yes, who mounted it"
+    watch: "Last removal needs Windows 8 or later"
+  - artifact: windows/setupapi-device-logs
+    evidence: direct
+    shows: "The device was installed"
+    when: "First connection"
+    who: "Not recorded"
+    watch: "Times are local, not UTC"
+  - artifact: windows/device-event-logs
+    evidence: direct
+    shows: "The device was connected, with its capacity"
+    when: "Each connection"
+    who: "Not recorded"
+    watch: "Detail depends on the Windows build"
+  - artifact: windows/lnk-shortcut-files
+    evidence: supporting
+    shows: "Files opened from it, by volume serial number"
+    when: "Times of the target and the shortcut"
+    who: "Yes, from the profile"
+    watch: "Shows only what was opened"
+---
+
+Take the serial number from the registry, then use it to join the other records.

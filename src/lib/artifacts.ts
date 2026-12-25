@@ -39,9 +39,38 @@ export async function loadArtifacts() {
   const used = new Set(entries.flatMap((e) => e.data.tools));
   const unused = Object.keys(tools).filter((t) => !used.has(t));
   if (unused.length) throw new Error(`src/data/tools.json: never used: ${unused.join(", ")}`);
+  const questions = new Set((await getCollection("questions")).map((q) => q.id));
   return entries.map((entry) => {
+    const unknown = entry.data.questions.filter((q) => !questions.has(q));
+    if (unknown.length) throw new Error(`${entry.filePath}: no such question: ${unknown.join(", ")}`);
     if (!entry.id.startsWith(entry.data.system + "/")) throw new Error(`${entry.filePath}: folder and system differ`);
     const id = entry.id.replace("/", "-");
     return { entry, id, ...parts(entry), src: (crosscheck as Record<string, string[]>)[id] ?? [] };
   });
 }
+
+/** The nine questions, with every artifact they name looked up. */
+export async function loadQuestions() {
+  const all = new Map((await loadArtifacts()).map((a) => [a.entry.id, a]));
+  const questions = (await getCollection("questions")).sort((a, b) => a.data.order - b.data.order);
+  return questions.map((q) => {
+    const find = (id: string) => {
+      const a = all.get(id);
+      if (!a) throw new Error(`${q.filePath}: no such artifact: ${id}`);
+      return a;
+    };
+    const cells = Object.entries(q.data.startWith).map(([system, ids]) => ({
+      system,
+      picks: ids.map(find),
+      total: [...all.values()].filter((a) => a.entry.data.system === system && a.entry.data.questions.includes(q.id)).length,
+    }));
+    return { q, cells, rows: q.data.compare.map((row) => ({ ...row, target: find(row.artifact) })) };
+  });
+}
+
+/** Names without a long trailing explanation, for menus and narrow table cells. */
+export const shortName = (name: string) => name.length > 26 ? name.replace(/ \([^()]*\)$/, "") : name;
+
+/** A link inside this site, whatever folder it is published in. */
+export const link = (path = "") => import.meta.env.BASE_URL.replace(/\/?$/, "/") + path;
+export const filter = (o: Record<string, string>) => "#" + new URLSearchParams(o);

@@ -1,0 +1,71 @@
+---
+order: 1
+label: "What ran?"
+question: "What ran?"
+attack: "Execution"
+startWith:
+  windows:
+    - windows/prefetch
+    - windows/userassist
+    - windows/process-creation-and-sysmon
+    - windows/amcache
+  macos:
+    - macos/biome-streams
+    - macos/knowledgec
+    - macos/core-analytics
+  linux:
+    - linux/process-accounting-and-system-activity
+    - linux/shell-history
+  ios:
+    - ios/biome-streams
+    - ios/powerlog
+  android:
+    - android/usage-stats
+    - android/digital-wellbeing
+answer: "What ran on Windows?"
+compare:
+  - artifact: windows/prefetch
+    evidence: direct
+    shows: "It ran, and how many times"
+    when: "Last run, or last eight from Windows 8"
+    who: "Not recorded"
+    watch: "Off by default on Server"
+  - artifact: windows/userassist
+    evidence: direct
+    shows: "It was started from the graphical shell, with a run count"
+    when: "Last run"
+    who: "Yes"
+    watch: "Value names are ROT13 encoded"
+  - artifact: windows/process-creation-and-sysmon
+    evidence: direct
+    shows: "It started, with its command line and parent"
+    when: "Each start"
+    who: "Yes"
+    watch: "Sysmon records nothing unless it was set up before the event"
+  - artifact: windows/bam-and-dam
+    evidence: direct
+    shows: "It ran, with its full path"
+    when: "Last run"
+    who: "Yes, by SID"
+    watch: "Entries go after about a week"
+  - artifact: windows/srum-system-resource-usage-monitor
+    evidence: direct
+    shows: "It used CPU time and sent or received data"
+    when: "30 to 60 days of history"
+    who: "Yes, by SID"
+    watch: "Work on a copy: repair changes the database"
+  - artifact: windows/amcache
+    evidence: supporting
+    shows: "The file was present, with its SHA-1"
+    when: "Link date, not a run time"
+    who: "Not recorded"
+    watch: "Most data is in SQLite files from 26H1"
+  - artifact: windows/shimcache-appcompatcache
+    evidence: supporting
+    shows: "The file existed at that path"
+    when: "File modified time only"
+    who: "Not recorded"
+    watch: "Written only at shutdown"
+---
+
+Start with the artifacts that show a program ran. Amcache and Shimcache only show that a file was on the computer.

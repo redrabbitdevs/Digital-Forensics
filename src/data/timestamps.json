@@ -1,0 +1,84 @@
+[
+  {
+    "name": "Windows FILETIME",
+    "counts": "100 ns since 1601",
+    "found": "NTFS, registry, event logs, prefetch",
+    "sql": "datetime(x/10000000-11644473600,'unixepoch')",
+    "perSecond": "10000000",
+    "offset": "-11644473600"
+  },
+  {
+    "name": "WebKit or Chrome",
+    "counts": "Microseconds since 1601",
+    "found": "Chromium history, cookies and downloads",
+    "sql": "datetime(x/1000000-11644473600,'unixepoch')",
+    "perSecond": "1000000",
+    "offset": "-11644473600"
+  },
+  {
+    "name": "Unix seconds",
+    "counts": "Seconds since 1970",
+    "found": "Linux, macOS TCC, many apps",
+    "sql": "datetime(x,'unixepoch')",
+    "perSecond": "1",
+    "offset": "0"
+  },
+  {
+    "name": "Unix milliseconds",
+    "counts": "Milliseconds since 1970",
+    "found": "Android, Java, JavaScript",
+    "sql": "datetime(x/1000,'unixepoch')",
+    "perSecond": "1000",
+    "offset": "0"
+  },
+  {
+    "name": "Unix microseconds (PRTime)",
+    "counts": "Microseconds since 1970",
+    "found": "Firefox",
+    "sql": "datetime(x/1000000,'unixepoch')",
+    "perSecond": "1000000",
+    "offset": "0"
+  },
+  {
+    "name": "Mac absolute time",
+    "counts": "Seconds since 2001",
+    "found": "Core Data databases on macOS and iOS",
+    "sql": "datetime(x+978307200,'unixepoch')",
+    "perSecond": "1",
+    "offset": "978307200"
+  },
+  {
+    "name": "Mac absolute time, nanoseconds",
+    "counts": "Nanoseconds since 2001",
+    "found": "iMessage from iOS 11 and macOS 10.13",
+    "sql": "datetime(x/1000000000+978307200,'unixepoch')",
+    "perSecond": "1000000000",
+    "offset": "978307200"
+  },
+  {
+    "name": "HFS and HFS+",
+    "counts": "Seconds since 1904",
+    "found": "HFS (local time), HFS+ (UTC), QuickTime files",
+    "sql": "datetime(x-2082844800,'unixepoch')",
+    "perSecond": "1",
+    "offset": "-2082844800"
+  },
+  {
+    "name": "FAT and DOS",
+    "counts": "Packed date and time, 2-second steps",
+    "found": "FAT, ZIP, shell items",
+    "read": "Read with fls or exiftool. FAT and ZIP times are local; shell items are UTC"
+  },
+  {
+    "name": "OLE Automation date",
+    "counts": "Days since 30 Dec 1899",
+    "found": "SRUM and other ESE columns, Office",
+    "sql": "datetime((x-25569)*86400,'unixepoch')"
+  },
+  {
+    "name": "SYSTEMTIME",
+    "counts": "16-byte structure",
+    "found": "Registry network profiles, scheduled tasks",
+    "read": "Read the fields: year, month, weekday, day, hour, minute, second"
+  }
+]

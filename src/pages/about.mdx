@@ -1,0 +1,32 @@
+---
+layout: ../layouts/Prose.astro
+title: Sources and limits
+description: How the content was checked, what it does not prove, and where it came from.
+current: about
+---
+
+import Coverage from "../components/Coverage.astro";
+import Sources from "../components/Sources.astro";
+
+## How the content was checked
+
+File locations and commands were compared in December 2026 with the published source code of ForensicArtifacts, Plaso, Dissect, MVT and Volatility 3, and with the web sources below.
+
+<Coverage />
+
+- Each artifact says whether a file or key name from its list also appears in one of those projects. That is a name match, not proof that every line is right for every version.
+- Entries without a match rest on general practitioner knowledge and the sources below. Most entries for retired systems, older phones, Android apps, network devices, vehicles, consoles and HarmonyOS are in this group. Test them on a reference system before you rely on them.
+- Dissect, Volatility, Plaso and MVT command names were checked against the source of those tools. Other commands were not run. Options change, so check each tool's help output.
+- The Apple and Windows entries were rechecked in December 2026 for macOS 27, iOS 27 and Windows 11 version 26H2, using published reports and tool source code. No test was run on those systems.
+- A macOS entry that ends at 26 means no report was found for macOS 27, not that the artifact is gone. For iOS 27 and Windows 11 26H2, only the changes named in an entry are confirmed.
+- The incident response questions use MITRE ATT&CK tactic names. MITRE's site could not be opened for this check, so the names rest on MITRE's blog and other reports.
+- Many web sources were read as search extracts, not as full pages. Open the source before you quote it.
+- Locations change between releases, regions and phone makers. Vendors also publish no complete list, so this reference cannot be complete.
+
+## Use it lawfully
+
+Some commands read passwords, keys and private messages. Use them only on systems you own or have legal authority to examine.
+
+## Sources
+
+<Sources />

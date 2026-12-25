@@ -1,0 +1,13 @@
+---
+import Prose from "../layouts/Prose.astro";
+import formats from "../data/timestamps.json";
+---
+<Prose title="Timestamps" current="timestamps" scripts={["time.js"]} description="Convert Windows, WebKit, Unix, Apple, HFS and other timestamps found in forensic artifacts.">
+<h2>Convert one value</h2>
+<div class="bar"><div class="grow"><label for="tv">Raw number</label><input id="tv" inputmode="numeric" autocomplete="off" value="133801632000000000"></div></div>
+<div id="to" aria-live="polite"></div>
+<h2>Formats</h2>
+<p>Systems count time from different starting points. These conversions return UTC, except where the source is local time.</p>
+<table class="stack" id="ts"><thead><tr><th scope="col">Format</th><th scope="col">Counts</th><th scope="col">Found in</th><th scope="col">Convert (SQLite unless stated)</th></tr></thead>
+<tbody>{(formats as any[]).map((f) => <tr data-per={f.perSecond} data-offset={f.offset}><th scope="row">{f.name}</th><td>{f.counts}</td><td data-l="Found in">{f.found}</td><td>{f.sql ? <code>{f.sql}</code> : f.read}</td></tr>)}</tbody></table>
+</Prose>

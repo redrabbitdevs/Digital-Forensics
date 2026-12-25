@@ -1,0 +1,57 @@
+---
+order: 7
+label: "Web history"
+question: "What was viewed online?"
+attack: "Initial Access"
+startWith:
+  windows:
+    - common/chrome-edge-brave-opera-and-other-chromium-browsers
+    - common/firefox-and-tor-browser
+    - common/internet-explorer-and-legacy-edge
+    - windows/zone-identifier-mark-of-the-web
+  macos:
+    - common/safari
+    - common/chrome-edge-brave-opera-and-other-chromium-browsers
+    - macos/quarantine-events-database
+  linux:
+    - common/chrome-edge-brave-opera-and-other-chromium-browsers
+    - common/firefox-and-tor-browser
+  ios:
+    - ios/safari-and-webkit
+  android:
+    - android/browsers
+answer: "What was viewed online?"
+compare:
+  - artifact: common/chrome-edge-brave-opera-and-other-chromium-browsers
+    evidence: direct
+    shows: "Pages, downloads and searches"
+    when: "Each visit"
+    who: "By browser profile"
+    watch: "Keeps about 90 days of history"
+  - artifact: common/firefox-and-tor-browser
+    evidence: direct
+    shows: "Pages, downloads and form entries"
+    when: "Each visit"
+    who: "By browser profile"
+    watch: "Tor Browser does not save history by default"
+  - artifact: common/safari
+    evidence: direct
+    shows: "Pages, downloads and open tabs"
+    when: "Each visit"
+    who: "By user account"
+    watch: "macOS and iOS only"
+  - artifact: common/internet-explorer-and-legacy-edge
+    evidence: direct
+    shows: "Pages and cached files"
+    when: "Each visit"
+    who: "By user account"
+    watch: "Also lists local files opened in Explorer"
+  - artifact: windows/zone-identifier-mark-of-the-web
+    evidence: supporting
+    shows: "A file came from the internet, often with its address"
+    when: "No time of its own"
+    who: "Not recorded"
+    watch: "Lost when the file is copied to FAT or exFAT"
+---
+
+Most browser records are the same on Windows, macOS and Linux. Check each user profile.

@@ -61,7 +61,8 @@ What to check before you rely on it.
 
 - If there is no command-line method, write a sentence that says so under **Commands**.
 - In ordinary text, put a backslash before `{`, `<` and `*`. Text inside backticks and code blocks needs no change.
-- Tools must be listed in `src/data/tools.json`, systems in `src/data/systems.json` and questions in `src/data/questions.json`.
+- Tools must be listed in `src/data/tools.json` and systems in `src/data/systems.json`.
+- Each question on the Investigate page is one MDX file in `src/content/questions/`. It lists the artifacts to start with on each system, and the rows of its comparison table.
 
 The build stops, and names the file, if something is missing or not listed.
 

@@ -1,0 +1,15 @@
+---
+import Prose from "../layouts/Prose.astro";
+import tools from "../data/tools.json";
+import { loadArtifacts, link, filter } from "../lib/artifacts";
+const all = await loadArtifacts();
+const list = Object.entries(tools as Record<string, any>).filter(([, t]) => !t.builtIn).sort((a, b) => a[0].localeCompare(b[0]));
+const uses = (n: string) => all.filter((a) => a.entry.data.tools.includes(n)).length;
+---
+<Prose title="Tools" current="tools" description="Every downloadable forensic program named in this reference, with what it does and its licence.">
+<p>Every downloadable program named in this reference. Commands that come with an operating system are shown with each artifact instead. Check licence terms before casework, and test each tool on known data.</p>
+<div class="bar"><div class="grow"><label for="tq">Filter tools</label><input id="tq" type="search" autocomplete="off" spellcheck="false"></div></div>
+<table class="stack" id="tools"><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Licence</th><th scope="col">Artifacts</th></tr></thead>
+<tbody>{list.map(([n, t]) => <tr><th scope="row">{t.url ? <a href={t.url} rel="noopener noreferrer" target="_blank">{n}</a> : n}</th><td>{t.use}</td><td data-l="Licence">{t.licence}</td><td data-l="Artifacts"><a href={link() + filter({ q: n })}>{uses(n)}</a></td></tr>)}</tbody></table>
+<p class="empty" id="notools" hidden>No tools match.</p>
+</Prose>
