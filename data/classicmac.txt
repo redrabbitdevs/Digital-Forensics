@@ -1,0 +1,106 @@
+## Disks and files
+### HFS volumes and forks
+v: System 1 to Mac OS 9.2.2
+e: Files with two parts (data and resource forks), type and creator codes, and creation, change and backup dates.
+l: Volume header (HFS signature BD, HFS+ signature H+)
+l: Catalog and extents files
+t: hfsutils, HFSExplorer, libfshfs, resource_dasm, The Sleuth Kit
+c: Volume details | fshfsinfo disk.img
+c: List HFS files | hmount disk.img && hls -alR
+c: Copy with both forks (MacBinary) | hcopy -m ":Documents:Letter" letter.bin
+c: Unpack resources | resource_dasm file.rsrc out/
+n: Dates count from 1904 in local time. Copying a file to a non-Mac disk can drop the resource fork, so image first. The Sleuth Kit reads HFS+ but not original HFS.
+### Desktop database
+v: System 7 to Mac OS 9 (single Desktop file before)
+e: Applications that have been on the volume, their icons, and Get Info comments. Can include removed programs.
+l: Desktop DB (invisible, volume root)
+l: Desktop DF (invisible, volume root)
+l: Desktop (System 6 and earlier)
+t: strings, HFSExplorer
+c: Copy and read | hcopy -r ":Desktop DF" desktop_df && strings -a desktop_df
+n: Rebuilding the desktop (Command and Option at start) clears old entries.
+### Trash and temporary items
+v: System 7 to Mac OS 9
+e: Deleted files not yet removed, and work files left after a crash.
+l: Trash (invisible, volume root)
+l: Temporary Items (invisible, volume root)
+l: Network Trash Folder (file sharing)
+t: hfsutils, HFSExplorer, PhotoRec
+c: List | hls -al ":Trash"
+### Archives and disk images
+v: All
+e: Compressed files, often holding original dates and forks.
+l: *.sit, *.sea, *.cpt, *.hqx, *.bin, *.img and *.smi
+t: The Unarchiver (unar), deark
+c: List | lsar -l archive.sit
+c: Unpack | unar -k visible archive.sit
+
+## User activity
+### Recent items
+v: System 7.5 to Mac OS 9
+e: Recently used applications, documents and servers, held as alias files.
+l: System Folder:Apple Menu Items:Recent Applications:
+l: System Folder:Apple Menu Items:Recent Documents:
+l: System Folder:Apple Menu Items:Recent Servers:
+t: hfsutils, HFSExplorer
+c: List | hls -al ":System Folder:Apple Menu Items:Recent Documents"
+n: Aliases store the original path, volume name and creation date in their resource fork.
+### Preferences
+v: System 7 to Mac OS 9
+e: Application settings, recent files, accounts and network settings.
+l: System Folder:Preferences:
+l: System Folder:Preferences:Internet Preferences
+l: System Folder:Preferences:Finder Preferences
+l: System Folder:Preferences:TCP/IP Preferences
+l: System Folder:Preferences:Remote Access:
+t: HFSExplorer, resource_dasm, strings
+c: List by date | hls -alt ":System Folder:Preferences"
+### Start-up items and extensions
+v: System 7 to Mac OS 9
+e: Programs loaded at start, including early Mac viruses and monitoring tools.
+l: System Folder:Startup Items:
+l: System Folder:Shutdown Items:
+l: System Folder:Extensions:
+l: System Folder:Control Panels:
+t: HFSExplorer, resource_dasm, ClamAV
+c: List | hls -al ":System Folder:Extensions"
+### Clipboard, Scrapbook, Stickies and printing
+v: All
+e: Copied content, saved clips, notes and queued print jobs.
+l: System Folder:Clipboard
+l: System Folder:Scrapbook File
+l: System Folder:Preferences:Stickies file
+l: System Folder:PrintMonitor Documents:
+t: HFSExplorer, resource_dasm, strings
+c: Unpack | resource_dasm "Scrapbook File" out/
+### Web and email
+v: System 7 to Mac OS 9
+e: History, cache, cookies and mail.
+l: System Folder:Preferences:Netscape Users:
+l: System Folder:Preferences:Explorer:
+l: System Folder:Preferences:MS Internet Cache:
+l: System Folder:Eudora Folder:
+l: Documents:Microsoft User Data:Identities:
+t: HFSExplorer, strings, Aid4Mail
+c: Search for addresses | bulk_extractor -o out disk.img
+### Accounts and file sharing
+v: System 7 to Mac OS 9 (Multiple Users from 9)
+e: Users, groups and shared folders.
+l: System Folder:Preferences:Users & Groups Data File
+l: System Folder:Preferences:File Sharing:
+l: Users: (Mac OS 9 Multiple Users)
+t: HFSExplorer, strings
+c: Read | strings -a "Users & Groups Data File"
+### Virtual memory
+v: System 7 to Mac OS 9
+e: Memory fragments.
+l: VM Storage (invisible, volume root)
+t: strings, bulk_extractor
+c: Carve | bulk_extractor -o out "VM Storage"
+### View a disk as the user saw it
+v: All
+e: The working desktop and period applications, for documents that no modern program opens.
+l: Copy of the disk image
+t: Basilisk II, SheepShaver, Mini vMac, QEMU
+c: PowerPC, Mac OS 9 | qemu-system-ppc -M mac99 -m 256 -hda copy.img -boot c -snapshot
+n: Always run a copy. Starting the system changes many dates.

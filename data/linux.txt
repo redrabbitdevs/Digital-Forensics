@@ -1,0 +1,420 @@
+## Logs
+### systemd journal
+v: Most distributions since about 2012
+e: Service, kernel, logon and sudo messages, with exact time, unit, user ID and command.
+l: /var/log/journal/<machine-id>/*.journal
+l: /run/log/journal/ (volatile only)
+l: /etc/systemd/journald.conf
+t: journalctl, Plaso, Dissect
+c: Read from image | journalctl -D /mnt/evidence/var/log/journal --utc -o short-iso-precise
+c: Export | journalctl -D /mnt/evidence/var/log/journal -o json > journal.json
+c: List boots | journalctl -D /mnt/evidence/var/log/journal --list-boots
+c: Check integrity | journalctl --verify
+c: Parse from image | target-query -f journal image.E01
+n: Some distributions ship without rsyslog, so the journal may be the only system log.
+### Syslog text logs
+v: All
+e: General system, daemon and kernel messages.
+l: /var/log/syslog* (Debian family)
+l: /var/log/messages* (Red Hat family)
+l: /var/log/kern.log*
+l: /var/log/dmesg
+l: /etc/rsyslog.conf and /etc/rsyslog.d/
+t: grep, lnav, Plaso, Dissect
+c: Search with rotated files | zgrep -h -i "segfault" /var/log/syslog*
+c: Build timeline | log2timeline.py --parsers text --storage-file out.plaso /mnt/evidence/var/log
+n: Traditional syslog lines have no year and use local time.
+### Authentication logs
+v: All
+e: SSH logons, failed passwords, sudo, su and new accounts.
+l: /var/log/auth.log* (Debian family)
+l: /var/log/secure* (Red Hat family)
+t: grep, journalctl, Plaso, Dissect
+c: Successful SSH | zgrep -h "Accepted" /var/log/auth.log*
+c: Failed logons by address | zgrep -h "Failed password" /var/log/auth.log* | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort | uniq -c | sort -rn
+c: From journal | journalctl -u ssh -u sshd --utc
+c: Parse from image | target-query -f authlog image.E01
+### Logon records (wtmp, btmp, utmp, lastlog)
+v: All until the move to the newer databases
+e: Logons, logoffs, reboots, failed logons and each user's last logon.
+l: /var/log/wtmp*
+l: /var/log/btmp*
+l: /run/utmp (also /var/run/utmp)
+l: /var/log/lastlog
+t: last, utmpdump, Plaso, Dissect
+c: Logons | last -F -i -f /mnt/evidence/var/log/wtmp
+c: Failed logons | lastb -F -f /mnt/evidence/var/log/btmp
+c: Raw records | utmpdump /mnt/evidence/var/log/wtmp
+c: Parse from image | target-query -f wtmp,btmp,lastlog image.E01
+n: Gaps or zeroed records can show tampering.
+### wtmpdb and lastlog2
+v: Newer releases, such as openSUSE Tumbleweed, Debian 13 and Fedora 43
+e: Replacement logon databases that are safe past 2038, in SQLite format.
+l: /var/lib/wtmpdb/wtmp.db
+l: /var/log/wtmp.db (some releases)
+l: /var/lib/lastlog/lastlog2.db
+t: wtmpdb, lastlog2, DB Browser for SQLite
+c: Read | wtmpdb last -f /mnt/evidence/var/lib/wtmpdb/wtmp.db
+c: Read | sqlite3 lastlog2.db "SELECT * FROM Lastlog2;"
+n: File names vary by version. Check for both old and new formats, because a system can have either or both.
+### Linux Audit (auditd)
+v: Red Hat family by default, optional elsewhere
+e: System calls, process execution, file access, logons and SELinux denials.
+l: /var/log/audit/audit.log*
+l: /etc/audit/rules.d/
+t: ausearch, aureport, Plaso, Dissect
+c: Program execution | ausearch -i -m EXECVE -if /mnt/evidence/var/log/audit/audit.log
+c: Summary | aureport -if /mnt/evidence/var/log/audit/audit.log --summary
+c: Parse from image | target-query -f audit image.E01
+### Package manager logs
+v: All
+e: Software installed, updated or removed, and when.
+l: /var/log/dpkg.log* and /var/log/apt/history.log* (Debian family)
+l: /var/log/dnf.log, /var/log/dnf.rpm.log and /var/log/yum.log (Red Hat family)
+l: /var/log/zypp/history (SUSE)
+l: /var/log/pacman.log (Arch)
+l: /var/lib/dpkg/status, /var/lib/rpm/ or /usr/lib/sysimage/rpm/
+l: /var/lib/snapd/state.json
+t: dpkg, rpm, grep, Dissect
+c: Debian history | zgrep -h " install " /var/log/dpkg.log*
+c: Red Hat by install date | rpm -qa --last --root /mnt/evidence
+c: Verify files, Debian | dpkg --root=/mnt/evidence --verify
+c: Verify files, Red Hat | rpm -Va --root /mnt/evidence
+### Web, database and service logs
+v: All servers
+e: Requests, exploitation attempts, web shell use and database access.
+l: /var/log/apache2/ or /var/log/httpd/
+l: /var/log/nginx/
+l: /var/log/mysql/ and /var/lib/mysql/
+l: /var/log/postgresql/
+l: /var/log/samba/
+l: /var/log/vsftpd.log
+l: /var/log/mail.log or /var/log/maillog
+t: GoAccess, lnav, grep, Plaso, Dissect
+c: POST requests | zgrep -h '"POST ' /var/log/nginx/access.log* | awk '{print $1,$7}' | sort | uniq -c | sort -rn
+c: Parse from image | target-query -f apache.access,nginx.access image.E01
+### Process accounting and system activity
+v: Where acct, sysstat or atop is installed
+e: Commands run by each user, and CPU, disk and network load over time.
+l: /var/log/account/pacct or /var/account/pacct
+l: /var/log/sysstat/ or /var/log/sa/
+l: /var/log/atop/
+t: lastcomm, sar, atop, Dissect
+c: Commands run | lastcomm -f /mnt/evidence/var/log/account/pacct
+c: Network load | sar -n DEV -f /mnt/evidence/var/log/sysstat/sa15
+
+## User activity
+### Shell history
+v: All
+e: Commands typed, by user. Times are included only if configured, or by default in fish.
+l: ~/.bash_history
+l: ~/.zsh_history
+l: ~/.local/share/fish/fish_history
+l: ~/.ash_history, ~/.ksh_history and ~/.sh_history
+l: /root/.bash_history
+t: Text editor, Plaso, Dissect
+c: Collect | find /mnt/evidence/home /mnt/evidence/root -maxdepth 4 -name '*history*' -type f -ls
+c: Parse from image | target-query -f commandhistory image.E01
+c: From memory | vol -f mem.lime linux.bash
+n: Written when the shell exits, so live sessions exist only in memory. Look for links to /dev/null and for HISTFILE changes in shell start-up files.
+### Application history files
+v: All
+e: Files edited, database queries and searches.
+l: ~/.viminfo and ~/.local/state/nvim/shada/
+l: ~/.lesshst
+l: ~/.python_history
+l: ~/.mysql_history, ~/.psql_history, ~/.sqlite_history and ~/.rediscli_history
+l: ~/.wget-hsts
+l: ~/.local/share/nano/search_history
+l: ~/.gitconfig and .git/logs/HEAD
+t: Text editor, Plaso, Dissect
+c: Read all | for f in /mnt/evidence/home/*/.{viminfo,lesshst,python_history,mysql_history,wget-hsts}; do [ -f "$f" ] && echo "== $f" && cat "$f"; done
+### Desktop recent files
+v: GNOME, KDE and other desktops
+e: Documents opened, with application and time.
+l: ~/.local/share/recently-used.xbel
+l: ~/.local/share/RecentDocuments/ (KDE)
+l: ~/.local/share/kactivitymanagerd/resources/database (KDE)
+l: ~/.local/share/gnome-shell/application_state
+l: ~/.local/share/zeitgeist/activity.sqlite (older Ubuntu)
+t: Text editor, DB Browser for SQLite, Plaso, Dissect
+c: Read | xmllint --format recently-used.xbel | grep -E 'href|modified'
+### Trash
+v: Desktops following the freedesktop.org standard
+e: Deleted files with original path and deletion time.
+l: ~/.local/share/Trash/files/
+l: ~/.local/share/Trash/info/*.trashinfo
+l: <mount>/.Trash-<uid>/
+t: Text editor, Dissect
+c: Read | grep -H "" ~/.local/share/Trash/info/*.trashinfo
+c: Parse from image | target-query -f trash image.E01
+### Thumbnails and file indexers
+v: Desktop systems
+e: Images viewed, and names and content of indexed files, including deleted ones.
+l: ~/.cache/thumbnails/
+l: ~/.thumbnails/ (older)
+l: ~/.cache/tracker3/files/ (GNOME)
+l: ~/.local/share/baloo/index (KDE)
+t: ExifTool, DB Browser for SQLite
+c: Read original paths | exiftool -r -ThumbURI -ThumbMTime ~/.cache/thumbnails
+### locate database
+v: Where mlocate or plocate is installed
+e: A daily list of file names. Can show files that have since been deleted.
+l: /var/lib/mlocate/mlocate.db
+l: /var/lib/plocate/plocate.db
+t: locate, Dissect
+c: Query | locate -d /mnt/evidence/var/lib/plocate/plocate.db "*.php"
+c: Parse from image | target-query -f locate image.E01
+### Saved credentials
+v: Desktop and server
+e: Stored passwords, tokens and keys.
+l: ~/.local/share/keyrings/*.keyring (GNOME)
+l: ~/.local/share/kwalletd/ (KDE)
+l: ~/.aws/credentials, ~/.azure/, ~/.config/gcloud/ and ~/.kube/config
+l: ~/.docker/config.json and ~/.git-credentials
+l: ~/.netrc
+t: Seahorse, Text editor
+c: Find cloud credentials | find /mnt/evidence/home /mnt/evidence/root -path '*/.aws/credentials' -o -path '*/.kube/config' -o -name .git-credentials
+
+## Accounts and access
+### User accounts and privileges
+v: All
+e: Users, groups, password hashes and change dates, and who can use sudo.
+l: /etc/passwd and /etc/passwd-
+l: /etc/shadow and /etc/shadow-
+l: /etc/group and /etc/gshadow
+l: /etc/sudoers and /etc/sudoers.d/
+t: Text editor, John the Ripper, Dissect
+c: Accounts with UID 0 | awk -F: '$3==0' /mnt/evidence/etc/passwd
+c: Accounts with a shell | grep -vE '(nologin|false)$' /mnt/evidence/etc/passwd
+c: Compare with backup | diff /mnt/evidence/etc/passwd- /mnt/evidence/etc/passwd
+c: Parse from image | target-query -f users,passwords image.E01
+### SSH
+v: All
+e: Keys allowed to log on, servers visited and server settings. Added keys are a common backdoor.
+l: ~/.ssh/authorized_keys
+l: ~/.ssh/known_hosts
+l: ~/.ssh/config and ~/.ssh/id_*
+l: /etc/ssh/sshd_config and /etc/ssh/sshd_config.d/
+t: ssh-keygen, Dissect
+c: Find all keys | find /mnt/evidence -name 'authorized_keys*' -exec ls -la --time-style=full-iso {} +
+c: Show fingerprints | ssh-keygen -lf authorized_keys
+c: Check for a known host | ssh-keygen -F example.com -f known_hosts
+### PAM and name service settings
+v: All
+e: Changes that allow password capture or logon bypass.
+l: /etc/pam.d/
+l: /lib/security/ or /usr/lib64/security/
+l: /etc/nsswitch.conf
+t: dpkg, rpm
+c: Verify PAM modules, Debian | dpkg --verify libpam-modules
+c: Recent changes | find /mnt/evidence/etc/pam.d /mnt/evidence/lib/*/security -newermt "2026-01-01" -ls
+
+## Persistence
+### systemd services and timers
+v: Most distributions since about 2015
+e: Programs started at boot, logon or on a schedule.
+l: /etc/systemd/system/
+l: /usr/lib/systemd/system/ or /lib/systemd/system/
+l: ~/.config/systemd/user/
+l: /run/systemd/system/
+l: /usr/lib/systemd/system-generators/
+t: systemctl, Dissect
+c: List live | systemctl list-unit-files --state=enabled
+c: Timers live | systemctl list-timers --all
+c: List from image | systemctl --root=/mnt/evidence list-unit-files --state=enabled
+c: Parse from image | target-query -f services image.E01
+### Cron, at and anacron
+v: All
+e: Scheduled commands, by user.
+l: /etc/crontab, /etc/cron.d/ and /etc/cron.{hourly,daily,weekly,monthly}/
+l: /var/spool/cron/crontabs/ (Debian family)
+l: /var/spool/cron/ (Red Hat family)
+l: /var/spool/at/ or /var/spool/cron/atjobs/
+l: /etc/anacrontab
+l: /var/log/cron* 
+t: Text editor, Dissect
+c: Read all | grep -rvE '^\s*(#|$)' /mnt/evidence/etc/cron* /mnt/evidence/var/spool/cron
+c: Parse from image | target-query -f cronjobs image.E01
+### Start-up scripts and shell profiles
+v: All
+e: Commands run at boot or whenever a user opens a shell.
+l: /etc/rc.local and /etc/init.d/
+l: /etc/profile and /etc/profile.d/
+l: /etc/bash.bashrc
+l: ~/.bashrc, ~/.bash_profile, ~/.profile, ~/.zshrc and ~/.bash_logout
+l: ~/.config/autostart/ and /etc/xdg/autostart/
+l: /etc/update-motd.d/
+l: /etc/udev/rules.d/
+t: Text editor, grep
+c: Find download commands | grep -rnE 'curl|wget|base64|/dev/tcp' /mnt/evidence/etc/profile.d /mnt/evidence/home/*/.*rc
+### Library preload and kernel modules
+v: All
+e: Rootkits and hooks loaded into programs or the kernel.
+l: /etc/ld.so.preload
+l: /etc/ld.so.conf.d/
+l: /lib/modules/<version>/
+l: /etc/modules, /etc/modules-load.d/ and /etc/modprobe.d/
+l: /proc/modules (live)
+t: Volatility 3, chkrootkit, rkhunter
+c: Check preload | cat /etc/ld.so.preload
+c: List live | lsmod
+c: Hidden modules from memory | vol -f mem.lime linux.malware.hidden_modules
+c: System call hooks from memory | vol -f mem.lime linux.malware.check_syscall
+### eBPF programs
+v: Kernel 4.x and later
+e: Programs attached to kernel events, used by both security tools and rootkits.
+l: Kernel memory
+l: /sys/fs/bpf/ (pinned objects)
+t: bpftool, Volatility 3
+c: List live | sudo bpftool prog show
+c: Attachments live | sudo bpftool perf show
+c: From memory | vol -f mem.lime linux.ebpf
+### SUID files and capabilities
+v: All
+e: Programs that run with raised privileges.
+l: File mode bits and security.capability attribute
+t: find, getcap, Dissect
+c: SUID and SGID files | find /mnt/evidence -xdev \( -perm -4000 -o -perm -2000 \) -type f -ls
+c: Capabilities | getcap -r /mnt/evidence 2>/dev/null
+c: Parse from image | target-query -f suid_binaries,capability_binaries image.E01
+
+## File system
+### ext2, ext3 and ext4 metadata
+v: All
+e: Timestamps for each file, deleted inodes and journal contents. ext4 adds creation time.
+l: Inode tables and the journal (inode 8)
+t: The Sleuth Kit, debugfs, ext4magic, extundelete
+c: Timestamps of one file | sudo debugfs -R 'stat /etc/passwd' /dev/sda1
+c: Deleted inodes | sudo debugfs -R 'lsdel' /dev/sda1
+c: Full timeline | fls -r -m / -o 2048 image.dd > body.txt && mactime -b body.txt -d -z UTC > timeline.csv
+c: Journal | jls -o 2048 image.dd
+### XFS and Btrfs metadata
+v: Red Hat 7 and later (XFS), SUSE and Fedora desktop (Btrfs)
+e: Timestamps, log records and, on Btrfs, snapshots of earlier states.
+l: File system superblock and log
+l: /.snapshots/ (Snapper on SUSE)
+t: xfs_db, btrfs, UFS Explorer, Dissect
+c: XFS inode | xfs_db -r -c "inode <n>" -c "print" /dev/sdb1
+c: Btrfs snapshots | sudo btrfs subvolume list -s /mnt/evidence
+c: Btrfs deleted file recovery | btrfs restore -D /dev/sdb1 /mnt/out
+### LUKS and LVM
+v: All
+e: Whether disks are encrypted, key slots in use and volume layout.
+l: LUKS header at start of partition
+l: /etc/crypttab
+l: /etc/lvm/backup/ and /etc/lvm/archive/
+t: cryptsetup, vgchange, Hashcat
+c: Read header | cryptsetup luksDump /dev/sdb2
+c: Open read-only | cryptsetup open --readonly /dev/sdb2 evidence
+c: Activate LVM | vgchange -ay --readonly
+c: Back up header | cryptsetup luksHeaderBackup /dev/sdb2 --header-backup-file luks.hdr
+### Temporary and hidden locations
+v: All
+e: Malware, tools and staged data.
+l: /tmp/ and /var/tmp/
+l: /dev/shm/ (memory only)
+l: /run/user/<uid>/
+t: find, The Sleuth Kit, YARA
+c: Executables in temporary folders | find /tmp /var/tmp /dev/shm -type f -perm /111 -ls
+c: Hidden folders | find / -xdev -type d -name '.*' -not -path '/home/*' 2>/dev/null
+n: Collect /tmp and /dev/shm before shutdown. Both may be held in memory.
+
+## System and network
+### System identity
+v: All
+e: Distribution, version, host name, time zone and install date.
+l: /etc/os-release
+l: /etc/hostname
+l: /etc/machine-id
+l: /etc/localtime and /etc/timezone
+l: /var/log/installer/ (Debian family)
+l: /root/anaconda-ks.cfg (Red Hat family)
+t: Dissect, stat
+c: Summarise image | target-info image.E01
+c: Likely install date | stat -c '%w %n' /mnt/evidence/lost+found /mnt/evidence/etc/machine-id
+### Network configuration
+v: All
+e: Interfaces, static addresses, DNS, saved Wi-Fi networks and keys.
+l: /etc/NetworkManager/system-connections/
+l: /etc/netplan/ and /etc/network/interfaces
+l: /etc/sysconfig/network-scripts/ (older Red Hat)
+l: /var/lib/NetworkManager/ and /var/lib/dhcp/
+l: /etc/hosts and /etc/resolv.conf
+l: /etc/wpa_supplicant/
+t: nmcli, Text editor, Dissect
+c: Read Wi-Fi settings | sudo grep -rE 'ssid=|psk=|timestamp=' /mnt/evidence/etc/NetworkManager/system-connections
+c: Last connection times | cat /mnt/evidence/var/lib/NetworkManager/timestamps
+### Firewall
+v: All
+e: Rules, including those opened by an attacker, and blocked traffic.
+l: /etc/iptables/rules.v4 and /etc/sysconfig/iptables
+l: /etc/nftables.conf
+l: /etc/ufw/ and /var/log/ufw.log
+l: /etc/firewalld/
+t: iptables, nft, ufw
+c: Rules live | sudo nft list ruleset
+c: Rules live, older | sudo iptables-save
+### Live state (/proc and volatile data)
+v: All
+e: Running processes, open files, connections and deleted programs still running.
+l: /proc/<pid>/exe, cmdline, environ, maps, fd/ and cwd
+l: /proc/net/
+t: UAC, ss, lsof, Volatility 3
+c: Collect everything | sudo ./uac -p ir_triage /mnt/usb/case
+c: Connections | ss -tanup
+c: Deleted programs still running | ls -la /proc/*/exe 2>/dev/null | grep deleted
+c: Recover a deleted program | cp /proc/<pid>/exe /mnt/usb/recovered.bin
+c: Open files | lsof -nP +L1
+### USB and hardware history
+v: All
+e: Devices connected, with vendor, product and serial number.
+l: Journal and kernel log messages
+l: /var/log/kern.log* or /var/log/messages*
+l: /var/lib/usbguard/ (if installed)
+l: /etc/fstab and /run/media/<user>/ or /media/<user>/
+t: usbrip, journalctl
+c: Search journal | journalctl -k --utc | grep -iE 'usb.*(Product|Manufacturer|SerialNumber)|New USB device'
+c: Report | usbrip events history
+
+## Containers
+### Docker and Podman
+v: Hosts running containers
+e: Images, container settings, environment variables, output and changed files.
+l: /var/lib/docker/containers/<id>/<id>-json.log
+l: /var/lib/docker/containers/<id>/config.v2.json
+l: /var/lib/docker/overlay2/ (layers)
+l: /var/lib/containers/storage/ and ~/.local/share/containers/storage/ (Podman)
+l: /etc/docker/daemon.json
+t: docker, docker-explorer, Dissect
+c: Changed files live | docker diff <container>
+c: Export file system | docker export <container> -o container.tar
+c: Preserve state | docker commit <container> evidence:case1 && docker save evidence:case1 -o image.tar
+c: Parse from image | target-query -f docker image.E01
+c: List from mounted image | de.py -r /mnt/evidence/var/lib/docker list all_containers
+### containerd and Kubernetes
+v: Cluster nodes
+e: Pods that ran, their logs, and cluster changes.
+l: /var/lib/containerd/
+l: /var/log/pods/ and /var/log/containers/
+l: /var/lib/kubelet/
+l: /etc/kubernetes/manifests/
+l: /var/lib/etcd/ (control plane)
+l: API server audit log, location set by --audit-log-path
+t: crictl, ctr, kubectl, container-explorer
+c: List containers | crictl ps -a
+c: Read logs | crictl logs <container-id>
+c: Cluster events | kubectl get events -A --sort-by=.lastTimestamp
+c: Checkpoint a container | ctr -n k8s.io containers checkpoint <container-id> evidence:case1
+### Embedded and network devices
+v: OpenWrt, BusyBox, routers, NAS and cameras
+e: Configuration, credentials and malware. Logs are usually in memory only.
+l: Flash partitions (/dev/mtd*, SquashFS and JFFS2)
+l: /etc/config/ (OpenWrt)
+l: /overlay/ (OpenWrt changes)
+l: /tmp/log/ or logread output
+t: binwalk, unsquashfs, jefferson, flashrom
+c: Read live log | logread
+c: List flash | cat /proc/mtd
+c: Unpack firmware | binwalk -e firmware.bin
+c: Read a flash chip | flashrom -p ch341a_spi -r dump.bin

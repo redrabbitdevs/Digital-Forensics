@@ -1,0 +1,526 @@
+{
+"android-browsers": [
+"Dissect"
+],
+"android-downloads": [
+"Plaso"
+],
+"common-chrome-edge-brave-opera-and-other-chromium-browsers": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect",
+"MVT"
+],
+"common-file-transfer-and-admin-tools": [
+"Plaso"
+],
+"common-firefox-and-tor-browser": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"common-internet-explorer-and-legacy-edge": [
+"ForensicArtifacts",
+"Plaso"
+],
+"common-outlook-pst-and-ost": [
+"ForensicArtifacts",
+"Dissect"
+],
+"common-remote-control-tools": [
+"Dissect"
+],
+"common-safari": [
+"ForensicArtifacts",
+"Plaso",
+"MVT"
+],
+"dos9x-recent-documents-web-history-and-cache": [
+"ForensicArtifacts"
+],
+"dos9x-registry": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"esxi-guest-files-on-vmfs": [
+"Dissect"
+],
+"esxi-host-configuration": [
+"Dissect"
+],
+"esxi-host-logs": [
+"ForensicArtifacts",
+"Dissect"
+],
+"ios-call-history": [
+"ForensicArtifacts",
+"MVT"
+],
+"ios-cell-and-wi-fi-location-cache": [
+"MVT"
+],
+"ios-contacts-and-calendar": [
+"ForensicArtifacts",
+"MVT"
+],
+"ios-data-usage": [
+"ForensicArtifacts",
+"MVT"
+],
+"ios-device-information": [
+"ForensicArtifacts",
+"Dissect"
+],
+"ios-installed-and-deleted-apps": [
+"Dissect",
+"MVT"
+],
+"ios-interactionc": [
+"ForensicArtifacts",
+"MVT"
+],
+"ios-knowledgec": [
+"ForensicArtifacts"
+],
+"ios-local-backup": [
+"ForensicArtifacts",
+"Dissect",
+"MVT"
+],
+"ios-safari-and-webkit": [
+"ForensicArtifacts",
+"Dissect",
+"MVT"
+],
+"ios-sms-imessage-and-rcs": [
+"MVT"
+],
+"ios-spyware-indicators": [
+"ForensicArtifacts",
+"Plaso",
+"MVT"
+],
+"ios-sysdiagnose-and-unified-logs": [
+"ForensicArtifacts",
+"Plaso",
+"MVT"
+],
+"ios-tcc-and-app-privacy-report": [
+"ForensicArtifacts",
+"Plaso",
+"MVT"
+],
+"ios-whatsapp-signal-telegram-and-other-chat-apps": [
+"MVT"
+],
+"linux-containerd-and-kubernetes": [
+"ForensicArtifacts"
+],
+"linux-cron-at-and-anacron": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"linux-desktop-recent-files": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-docker-and-podman": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-firewall": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-library-preload-and-kernel-modules": [
+"ForensicArtifacts"
+],
+"linux-locate-database": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-logon-records-wtmp-btmp-utmp-lastlog": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-network-configuration": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-package-manager-logs": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-pam-and-name-service-settings": [
+"ForensicArtifacts"
+],
+"linux-saved-credentials": [
+"ForensicArtifacts"
+],
+"linux-shell-history": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-ssh": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-start-up-scripts-and-shell-profiles": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-syslog-text-logs": [
+"ForensicArtifacts"
+],
+"linux-system-identity": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"linux-systemd-journal": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-systemd-services-and-timers": [
+"ForensicArtifacts"
+],
+"linux-trash": [
+"ForensicArtifacts"
+],
+"linux-user-accounts-and-privileges": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-web-database-and-service-logs": [
+"ForensicArtifacts",
+"Dissect"
+],
+"linux-xfs-and-btrfs-metadata": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"macos-apfs-snapshots-and-time-machine": [
+"ForensicArtifacts"
+],
+"macos-apple-system-log-and-text-logs": [
+"ForensicArtifacts"
+],
+"macos-bluetooth-and-usb-devices": [
+"ForensicArtifacts"
+],
+"macos-call-history-and-facetime": [
+"ForensicArtifacts",
+"MVT"
+],
+"macos-core-analytics": [
+"ForensicArtifacts"
+],
+"macos-crash-and-diagnostic-reports": [
+"ForensicArtifacts",
+"MVT"
+],
+"macos-cron-at-periodic-and-emond": [
+"ForensicArtifacts"
+],
+"macos-dock": [
+"ForensicArtifacts"
+],
+"macos-fsevents": [
+"ForensicArtifacts"
+],
+"macos-gatekeeper-and-xprotect": [
+"ForensicArtifacts"
+],
+"macos-icloud-drive-and-account-data": [
+"ForensicArtifacts"
+],
+"macos-interactionc": [
+"ForensicArtifacts",
+"MVT"
+],
+"macos-ios-device-backups-on-a-mac": [
+"ForensicArtifacts"
+],
+"macos-keychains": [
+"ForensicArtifacts"
+],
+"macos-knowledgec": [
+"ForensicArtifacts"
+],
+"macos-launch-agents-and-daemons": [
+"ForensicArtifacts",
+"Plaso"
+],
+"macos-local-user-accounts": [
+"ForensicArtifacts"
+],
+"macos-login-items-and-background-task-management": [
+"ForensicArtifacts"
+],
+"macos-mail": [
+"ForensicArtifacts"
+],
+"macos-messages": [
+"ForensicArtifacts"
+],
+"macos-network-configuration-and-dhcp": [
+"ForensicArtifacts",
+"Dissect"
+],
+"macos-network-usage": [
+"ForensicArtifacts",
+"MVT"
+],
+"macos-notes-calendar-contacts-and-reminders": [
+"ForensicArtifacts"
+],
+"macos-notifications": [
+"ForensicArtifacts"
+],
+"macos-printing-cups": [
+"ForensicArtifacts"
+],
+"macos-quarantine-events-database": [
+"ForensicArtifacts"
+],
+"macos-recent-items": [
+"ForensicArtifacts"
+],
+"macos-remote-access": [
+"ForensicArtifacts",
+"Dissect"
+],
+"macos-shell-history-and-sessions": [
+"ForensicArtifacts"
+],
+"macos-sleep-image-and-swap": [
+"ForensicArtifacts"
+],
+"macos-system-version-and-installs": [
+"ForensicArtifacts",
+"Dissect"
+],
+"macos-tcc-privacy-database": [
+"ForensicArtifacts",
+"Plaso"
+],
+"macos-trash": [
+"Dissect"
+],
+"macos-unified-logs": [
+"ForensicArtifacts"
+],
+"macos-wi-fi-networks": [
+"ForensicArtifacts"
+],
+"retro-beos-and-haiku": [
+"ForensicArtifacts",
+"Dissect"
+],
+"unix-accounts-software-and-admin-history": [
+"ForensicArtifacts"
+],
+"unix-appliances-built-on-bsd": [
+"Dissect"
+],
+"unix-freebsd": [
+"ForensicArtifacts",
+"Dissect"
+],
+"unix-openbsd-and-netbsd": [
+"Dissect"
+],
+"unix-system-and-service-logs": [
+"ForensicArtifacts",
+"Dissect"
+],
+"unix-tru64-ultrix-sco-sunos-4-and-others": [
+"Dissect"
+],
+"windows-active-directory-database": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-amcache": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-bam-and-dam": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"windows-bits-jobs": [
+"ForensicArtifacts"
+],
+"windows-capability-access-manager": [
+"Dissect"
+],
+"windows-dpapi-credential-manager-and-lsa-secrets": [
+"Dissect"
+],
+"windows-etw-traces-and-diagnostic-telemetry": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-iis-and-http-sys-logs": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"windows-installed-software-and-updates": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-jump-lists": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"windows-legacy-event-logs-evt": [
+"ForensicArtifacts"
+],
+"windows-local-accounts-sam": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-microsoft-defender": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-muicache": [
+"Dissect"
+],
+"windows-network-profiles-and-wi-fi": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-notepad-tabs": [
+"Dissect"
+],
+"windows-notifications": [
+"ForensicArtifacts",
+"Plaso"
+],
+"windows-object-ids-and-tracking-log": [
+"Plaso"
+],
+"windows-open-and-save-dialog-history": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"windows-powershell-history": [
+"ForensicArtifacts"
+],
+"windows-program-compatibility-assistant-pca-logs": [
+"Dissect"
+],
+"windows-rdp-client-traces": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-recentdocs": [
+"Plaso",
+"Dissect"
+],
+"windows-recentfilecache-bcf": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-registry-hives": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"windows-run-box-typed-paths-and-explorer-searches": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"windows-run-keys-and-startup-folders": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-setupapi-device-logs": [
+"ForensicArtifacts"
+],
+"windows-shares-and-smb": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-shellbags": [
+"Plaso",
+"Dissect"
+],
+"windows-shimcache-appcompatcache": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"windows-srum-system-resource-usage-monitor": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-startupinfo": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-syscache": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-system-identity-and-time-zone": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"windows-thumbnail-and-icon-caches": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-usb-storage-history": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"windows-user-access-logging-ual": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"windows-usnjrnl-change-journal": [
+"Dissect"
+],
+"windows-windows-error-reporting-and-crash-dumps": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-windows-firewall": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-windows-search-index": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-windows-subsystem-for-linux": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-windows-timeline-activitiescache": [
+"ForensicArtifacts",
+"Plaso",
+"Dissect"
+],
+"windows-winlogon-ifeo-appinit-com-and-other-hooks": [
+"ForensicArtifacts",
+"Dissect"
+],
+"windows-wmi-subscriptions": [
+"ForensicArtifacts"
+]
+}

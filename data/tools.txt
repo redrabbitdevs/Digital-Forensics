@@ -1,0 +1,248 @@
+# name | licence | url | what it is for
+7-Zip | Open source | https://www.7-zip.org/ | Opens archives and disk images such as VHDX
+Aid4Mail | Commercial | https://www.aid4mail.com/ | Converts and searches mail from many formats
+ALEAPP | Open source | https://github.com/abrignoni/ALEAPP | Parses Android logs, databases and app data into a report
+AmcacheParser | Free | https://ericzimmerman.github.io/ | Parses Amcache.hve
+amitools | Open source | https://github.com/cnvogelg/amitools | Reads Amiga floppy and hard disk images
+analyzeMFT | Open source | https://github.com/rowingdude/analyzeMFT | Parses the NTFS $MFT
+Android Backup Extractor | Open source | https://github.com/nelenkov/android-backup-extractor | Unpacks ADB backup files
+androidqf | Open source | https://github.com/mvt-project/androidqf | Collects Android data for spyware checks
+APOLLO | Open source | https://github.com/mac4n6/APOLLO | Correlates Apple pattern-of-life databases
+AppCompatCacheParser | Free | https://ericzimmerman.github.io/ | Parses Shimcache
+AppCrashView | Free | https://www.nirsoft.net/utils/app_crash_view.html | Shows Windows Error Reporting files
+Apple Cloud Notes Parser | Open source | https://github.com/threeplanetssoftware/apple_cloud_notes_parser | Parses Apple Notes databases
+AppleCommander | Open source | https://applecommander.github.io/ | Reads Apple II disk images
+Applesauce | Commercial | https://applesaucefdc.com/ | Flux-level imaging of Apple floppies
+acquire | Open source | https://github.com/fox-it/acquire | Collects artifacts from live systems and images
+apktool | Open source | https://apktool.org/ | Unpacks Android apps
+Arsenal Image Mounter | Commercial, free mode | https://arsenalrecon.com/products/arsenal-image-mounter | Mounts disk images as real disks in Windows
+Autopsy | Open source | https://www.autopsy.com/ | Graphical forensic suite built on The Sleuth Kit
+Autoruns | Free | https://learn.microsoft.com/sysinternals/downloads/autoruns | Lists every autostart location in Windows
+AVML | Open source | https://github.com/microsoft/avml | Captures Linux memory
+Basilisk II | Open source | https://basilisk.cebix.net/ | Emulates 68k Macs
+binwalk | Open source | https://github.com/ReFirmLabs/binwalk | Finds and extracts content in firmware
+BitPim | Open source | https://www.bitpim.org/ | Reads old CDMA phones
+bits_parser | Open source | https://github.com/ANSSI-FR/bits_parser | Parses BITS queue files
+BitsParser | Open source | https://github.com/fireeye/BitsParser | Parses BITS databases, including Windows 10
+block-parser | Open source | https://github.com/matthewdunwoody/block-parser | Rebuilds PowerShell script blocks from event logs
+bmc-tools | Open source | https://github.com/ANSSI-FR/bmc-tools | Extracts tiles from the RDP bitmap cache
+BrowsingHistoryView | Free | https://www.nirsoft.net/utils/browsing_history_view.html | Shows history from several browsers together
+bulk_extractor | Open source | https://github.com/simsong/bulk_extractor | Carves email, URLs, card numbers and more from any data
+Cain and Abel | Free, discontinued | - | Period password recovery tool for older Windows
+capa | Open source | https://github.com/mandiant/capa | Identifies what an executable can do
+ccl_chromium_reader | Open source | https://github.com/cclgroupltd/ccl_chromium_reader | Reads Chromium LevelDB, IndexedDB and caches
+ccl_segb | Open source | https://github.com/cclgroupltd/ccl-segb | Reads SEGB files used by Apple Biome
+Cellebrite Physical Analyzer | Commercial | https://cellebrite.com/ | Analyses phone extractions
+Cellebrite UFED | Commercial | https://cellebrite.com/ | Extracts data from phones
+chainbreaker | Open source | https://github.com/n0fate/chainbreaker | Extracts macOS keychain content
+Chainsaw | Open source | https://github.com/WithSecureLabs/chainsaw | Searches event logs with Sigma rules
+chkrootkit | Open source | https://www.chkrootkit.org/ | Checks Unix systems for known rootkits
+ChromeCacheView | Free | https://www.nirsoft.net/utils/chrome_cache_view.html | Shows the Chrome cache
+ClamAV | Open source | https://www.clamav.net/ | Antivirus scanner
+CLEAPP | Open source | https://github.com/markmckinnon/cLeapp | Parses ChromeOS data into a report
+container-explorer | Open source | https://github.com/google/container-explorer | Explores containerd and Docker data offline
+CoreAnalyticsParser | Open source | - | Parses macOS Core Analytics files
+cpmtools | Open source | http://www.moria.de/~michael/cpmtools/ | Reads CP/M disks
+CredentialsFileView | Free | https://www.nirsoft.net/utils/credentials_file_view.html | Decrypts Windows Credentials files
+CyLR | Open source | https://github.com/orlikoski/CyLR | Collects artifacts from live systems
+DB Browser for SQLite | Open source | https://sqlitebrowser.org/ | Views and queries SQLite databases
+dc3dd | Open source | https://sourceforge.net/projects/dc3dd/ | Disk copy with hashing and logging
+ddrescue | Open source | https://www.gnu.org/software/ddrescue/ | Copies failing disks
+deark | Open source | https://entropymine.com/deark/ | Extracts data from many old file formats
+dislocker | Open source | https://github.com/Aorimn/dislocker | Opens BitLocker volumes on Linux and macOS
+Dissect | Open source | https://github.com/fox-it/dissect | Framework to query artifacts directly from any disk image
+docker-explorer | Open source | https://github.com/google/docker-explorer | Explores Docker data offline
+DOSBox-X | Open source | https://dosbox-x.com/ | Emulates DOS and Windows 9x
+ds_store | Open source | https://pypi.org/project/ds-store/ | Python library for .DS_Store files
+DSInternals | Open source | https://github.com/MichaelGrafnetter/DSInternals | PowerShell tools for Active Directory databases
+DSStoreParser | Open source | https://github.com/nicoleibrahim/DSStoreParser | Parses .DS_Store files
+DumpBTM | Open source | https://github.com/objective-see/DumpBTM | Parses the macOS background item database
+dvdisaster | Open source | - | Reads damaged optical discs
+Elcomsoft Blackberry Backup Explorer | Commercial | https://www.elcomsoft.com/ | Opens BlackBerry backups
+Elcomsoft Forensic Disk Decryptor | Commercial | https://www.elcomsoft.com/efdd.html | Opens encrypted volumes with keys from memory
+Elcomsoft iOS Forensic Toolkit | Commercial | https://www.elcomsoft.com/eift.html | Extracts iPhone and iPad data
+Elcomsoft Password Digger | Commercial | https://www.elcomsoft.com/ | Decrypts macOS keychains
+Elcomsoft Phone Breaker | Commercial | https://www.elcomsoft.com/eppb.html | Decrypts phone backups and cloud data
+EnCase | Commercial | https://www.opentext.com/ | Commercial forensic suite
+ESEDatabaseView | Free | https://www.nirsoft.net/utils/ese_database_view.html | Views ESE databases
+ETWAnalyzer | Open source | https://github.com/Siemens-Healthineers/ETWAnalyzer | Queries ETL trace files
+Event Log Explorer | Commercial, free for personal use | https://eventlogxp.com/ | Views and filters event logs
+EvtxECmd | Free | https://ericzimmerman.github.io/ | Converts event logs to CSV, JSON or XML
+EVTXtract | Open source | https://github.com/williballenthin/EVTXtract | Recovers event records from raw data
+ewfacquire | Open source | https://github.com/libyal/libewf | Creates E01 images
+ewfmount | Open source | https://github.com/libyal/libewf | Mounts E01 images on Linux and macOS
+ExifTool | Open source | https://exiftool.org/ | Reads metadata from almost any file
+ext4magic | Open source | https://sourceforge.net/projects/ext4magic/ | Recovers deleted files from ext3 and ext4
+extundelete | Open source | https://extundelete.sourceforge.net/ | Recovers deleted files from ext3 and ext4
+Faraday bag | Hardware | - | Blocks radio signals to a device
+FFmpeg | Open source | https://ffmpeg.org/ | Converts audio and video
+firefox_decrypt | Open source | https://github.com/unode/firefox_decrypt | Extracts saved Firefox logins
+flashrom | Open source | https://flashrom.org/ | Reads flash chips
+FLOSS | Open source | https://github.com/mandiant/flare-floss | Recovers hidden strings from malware
+FluxEngine | Open source | https://cowlark.com/fluxengine/ | Flux-level floppy imaging
+Foremost | Open source | https://foremost.sourceforge.net/ | Carves files by type
+FS-UAE | Open source | https://fs-uae.net/ | Emulates the Amiga
+FSEventsParser | Open source | https://github.com/dlcowen/FSEventsParser | Parses macOS FSEvents
+FTK Imager | Free | https://www.exterro.com/digital-forensics-software/ftk-imager | Images disks and previews evidence
+Gammu | Open source | https://wammu.eu/gammu/ | Reads feature phones
+GoAccess | Open source | https://goaccess.io/ | Analyses web server logs
+Greaseweazle | Open source | https://github.com/keirf/greaseweazle | Flux-level floppy imaging
+Guymager | Open source | https://guymager.sourceforge.io/ | Graphical disk imaging on Linux
+Hashcat | Open source | https://hashcat.net/hashcat/ | Recovers passwords from hashes
+Hashdeep | Open source | https://github.com/jessek/hashdeep | Hashes folder trees
+Hatari | Open source | https://hatari.tuxfamily.org/ | Emulates the Atari ST
+Hayabusa | Open source | https://github.com/Yamato-Security/hayabusa | Builds event log timelines with Sigma rules
+HFSExplorer | Open source | https://github.com/unsound/hfsexplorer | Reads HFS and HFS+ volumes
+hfsutils | Open source | https://www.mars.org/home/rob/proj/hfs/ | Command-line access to HFS volumes
+Hibernation Recon | Commercial, free mode | https://arsenalrecon.com/products/hibernation-recon | Decompresses Windows hibernation files
+Hindsight | Open source | https://github.com/RyanDFIR/hindsight | Parses Chromium and Firefox profiles
+HxC Floppy Emulator software | Open source | https://hxc2001.com/ | Converts floppy image formats
+iLEAPP | Open source | https://github.com/abrignoni/iLEAPP | Parses iOS logs, databases and app data into a report
+imessage-exporter | Open source | https://github.com/ReagentX/imessage-exporter | Exports iMessage conversations
+Impacket | Open source | https://github.com/fortra/impacket | Includes secretsdump for offline hives and NTDS
+INDXRipper | Open source | https://github.com/harelsegev/INDXRipper | Carves NTFS directory indexes
+iShutdown | Open source | https://github.com/KasperskyLab/iShutdown | Parses the iOS shutdown log
+itsutils | Free | - | Command-line access to Windows Mobile devices
+jadx | Open source | https://github.com/skylot/jadx | Decompiles Android apps
+jefferson | Open source | https://github.com/onekey-sec/jefferson | Extracts JFFS2 file systems
+JLECmd | Free | https://ericzimmerman.github.io/ | Parses jump lists
+John the Ripper | Open source | https://www.openwall.com/john/ | Recovers passwords from hashes
+JumpListExplorer | Free | https://ericzimmerman.github.io/ | Views jump lists
+KAPE | Free for limited use, commercial licence | https://www.kroll.com/kape | Collects and processes Windows artifacts
+Kernel OST Viewer | Free | https://www.nucleustechnologies.com/ | Opens OST files without Outlook
+KnockKnock | Open source | https://objective-see.org/products/knockknock.html | Lists persistent software on macOS
+KryoFlux | Commercial | https://kryoflux.com/ | Flux-level floppy imaging
+KStrike | Open source | https://github.com/brimorlabs/KStrike | Parses User Access Logging databases
+LECmd | Free | https://ericzimmerman.github.io/ | Parses LNK files
+libbde | Open source | https://github.com/libyal/libbde | Reads BitLocker volumes
+libcreg | Open source | https://github.com/libyal/libcreg | Reads Windows 9x registry files
+libesedb | Open source | https://github.com/libyal/libesedb | Exports ESE databases
+libfsapfs | Open source | https://github.com/libyal/libfsapfs | Reads APFS volumes
+libfshfs | Open source | https://github.com/libyal/libfshfs | Reads HFS, HFS+ and HFSX volumes
+libimobiledevice | Open source | https://libimobiledevice.org/ | Talks to iOS devices from any computer
+libmsiecf | Open source | https://github.com/libyal/libmsiecf | Reads index.dat files
+libpff | Open source | https://github.com/libyal/libpff | Exports PST and OST files
+libvshadow | Open source | https://github.com/libyal/libvshadow | Reads Volume Shadow Copies
+LiME | Open source | https://github.com/504ensicsLabs/LiME | Kernel module that captures Linux memory
+LNK Parser | Free | https://4discovery.com/our-tools/ | Parses LNK files
+lnav | Open source | https://lnav.org/ | Views and queries log files
+Log Parser | Free | https://www.microsoft.com/download/details.aspx?id=24659 | SQL queries over logs
+LogFileParser | Open source | https://github.com/jschicht/LogFileParser | Parses the NTFS $LogFile
+LogonTracer | Open source | https://github.com/JPCERTCC/LogonTracer | Graphs Windows logons
+Loki | Open source | https://github.com/Neo23x0/Loki | Scans for indicators of compromise
+mac_apt | Open source | https://github.com/ydkhatri/mac_apt | Parses macOS and iOS artifacts from images
+macMRU | Open source | https://github.com/mac4n6/macMRU-Parser | Parses macOS recent item lists
+macos-UnifiedLogs | Open source | https://github.com/mandiant/macos-UnifiedLogs | Parses Apple unified logs on any platform
+MagicBerry | Free | - | Opens BlackBerry IPD files
+Magnet ACQUIRE | Free | https://www.magnetforensics.com/resources/magnet-acquire/ | Images disks and mobile devices
+Magnet AXIOM | Commercial | https://www.magnetforensics.com/products/magnet-axiom/ | Commercial suite for computers, phones and cloud
+Magnet DumpIt | Free | https://www.magnetforensics.com/resources/magnet-dumpit-for-windows/ | Captures memory to a crash dump
+Magnet GrayKey | Commercial | https://www.magnetforensics.com/products/magnet-graykey/ | Access and extraction for iOS and Android
+Magnet RAM Capture | Free | https://www.magnetforensics.com/resources/magnet-ram-capture/ | Captures Windows memory
+MemProcFS | Open source | https://github.com/ufrisk/MemProcFS | Presents a memory image as files
+MFM Reader/Emulator | Hardware | https://www.pdp8online.com/mfm/ | Reads MFM and RLL hard disks
+MFTECmd | Free | https://ericzimmerman.github.io/ | Parses $MFT, $J, $Boot and $SDS
+Mimikatz | Open source | https://github.com/gentilkiwi/mimikatz | Extracts Windows credentials. Often flagged as malware
+Mini vMac | Open source | https://www.gryphel.com/c/minivmac/ | Emulates early Macs
+ms_teams_parser | Open source | https://github.com/lxndrblz/forensicsim | Parses Microsoft Teams databases
+MSAB XRY | Commercial | https://www.msab.com/ | Extracts data from phones
+mtools | Open source | https://www.gnu.org/software/mtools/ | Reads FAT images without mounting
+MUICacheView | Free | https://www.nirsoft.net/utils/muicache_view.html | Shows MUICache entries
+MVT | Open source | https://docs.mvt.re/ | Checks phones for traces of spyware
+MZCacheView | Free | https://www.nirsoft.net/utils/mozilla_cache_viewer.html | Shows the Firefox cache
+NbuExplorer | Open source | https://sourceforge.net/projects/nbuexplorer/ | Opens Nokia backup files
+NetworkMiner | Free and commercial | https://www.netresec.com/?page=NetworkMiner | Extracts files and hosts from captures
+NetworkUsageView | Free | https://www.nirsoft.net/utils/network_usage_view.html | Shows SRUM network data
+NTFS Log Tracker | Free | https://sites.google.com/site/forensicnote/ntfs-log-tracker | Parses $LogFile and $UsnJrnl
+oletools | Open source | https://github.com/decalage2/oletools | Analyses Office files and macros
+OneDriveExplorer | Open source | https://github.com/Beercow/OneDriveExplorer | Rebuilds the OneDrive folder tree
+OpenSaveFilesView | Free | https://www.nirsoft.net/utils/open_save_files_view.html | Shows Open and Save dialog history
+osxphotos | Open source | https://github.com/RhetTbull/osxphotos | Exports Apple Photos libraries
+Oxygen Forensic Detective | Commercial | https://www.oxygenforensics.com/ | Extracts and analyses phones and cloud data
+Palm OS Emulator | Free | - | Runs Palm software from a ROM image
+Passware Kit | Commercial | https://www.passware.com/ | Recovers passwords and decrypts disks
+pdd | Free | - | Images Palm OS device memory
+PECmd | Free | https://ericzimmerman.github.io/ | Parses prefetch files
+PhotoRec | Open source | https://www.cgsecurity.org/wiki/PhotoRec | Carves files by type
+pilot-link | Open source | - | Copies databases from Palm devices
+Plaso | Open source | https://github.com/log2timeline/plaso | Builds a timeline from hundreds of artifact types
+Previous (emulator) | Open source | https://previous.alternative-system.com/ | Emulates NeXT computers
+ProcDump | Free | https://learn.microsoft.com/sysinternals/downloads/procdump | Dumps process memory
+pymobiledevice3 | Open source | https://github.com/doronz88/pymobiledevice3 | Python tools for iOS devices
+pySim | Open source | https://osmocom.org/projects/pysim/wiki | Reads SIM and USIM cards
+python-cim | Open source | https://github.com/mandiant/flare-wmi | Parses the WMI repository
+PyWMIPersistenceFinder | Open source | https://github.com/davidpany/WMI_Forensics | Finds WMI persistence offline
+QEMU | Open source | https://www.qemu.org/ | Emulates many computers and mounts disk images
+RawCopy | Open source | https://github.com/jschicht/RawCopy | Copies locked files and $MFT
+RBCmd | Free | https://ericzimmerman.github.io/ | Parses Recycle Bin files
+RdpCacheStitcher | Open source | https://github.com/BSI-Bund/RdpCacheStitcher | Helps rebuild screens from RDP cache tiles
+readpst | Open source | https://www.five-ten-sg.com/libpst/ | Converts PST files
+RecentFileCacheParser | Free | https://ericzimmerman.github.io/ | Parses RecentFileCache.bcf
+RECmd | Free | https://ericzimmerman.github.io/ | Searches and exports registry hives in bulk
+Registry Explorer | Free | https://ericzimmerman.github.io/ | Views registry hives, including deleted keys
+regipy | Open source | https://github.com/mkorman90/regipy | Python registry hive parser
+RegRipper | Open source | https://github.com/keydet89/RegRipper3.0 | Extracts registry artifacts with plugins
+resource_dasm | Open source | https://github.com/fuzziqersoftware/resource_dasm | Extracts classic Mac resources
+Rifiuti2 | Open source | https://github.com/abelcheung/rifiuti2 | Parses Recycle Bin files from any version
+rkhunter | Open source | https://rkhunter.sourceforge.net/ | Checks Unix systems for known rootkits
+RLEAPP | Open source | https://github.com/abrignoni/RLEAPP | Parses data returned by service providers
+Salvage and Filer | Vendor tool | - | NetWare utilities that list and recover deleted files
+SBECmd | Free | https://ericzimmerman.github.io/ | Parses ShellBags
+Scalpel | Open source | https://github.com/sleuthkit/scalpel | Carves files by type
+sdb | Free | https://docs.tizen.org/ | Talks to Tizen devices
+ShadowExplorer | Free | https://www.shadowexplorer.com/ | Browses Volume Shadow Copies
+SheepShaver | Open source | https://sheepshaver.cebix.net/ | Emulates PowerPC Macs
+ShellBags Explorer | Free | https://ericzimmerman.github.io/ | Views ShellBags
+SIDR | Open source | https://github.com/strozfriedberg/sidr | Parses the Windows Search index
+SkypeLogView | Free | https://www.nirsoft.net/utils/skype_log_view.html | Shows classic Skype logs
+SPLViewer | Free | - | Shows Windows print spool files
+spotlight_parser | Open source | https://github.com/ydkhatri/spotlight_parser | Parses macOS Spotlight databases
+SQLECmd | Free | https://ericzimmerman.github.io/ | Parses SQLite databases with ready-made maps
+SRUM-DUMP | Open source | https://github.com/MarkBaggett/srum-dump | Converts SRUM to a spreadsheet
+SrumECmd | Free | https://ericzimmerman.github.io/ | Parses SRUM
+Streams | Free | https://learn.microsoft.com/sysinternals/downloads/streams | Lists alternate data streams
+SumECmd | Free | https://ericzimmerman.github.io/ | Parses User Access Logging databases
+Suricata | Open source | https://suricata.io/ | Network detection and logging
+Sysmon | Free | https://learn.microsoft.com/sysinternals/downloads/sysmon | Adds detailed Windows event logging
+tapeimgr | Open source | https://github.com/KBNLresearch/tapeimgr | Images data tapes
+TCPView | Free | https://learn.microsoft.com/sysinternals/downloads/tcpview | Shows live connections
+TestDisk | Open source | https://www.cgsecurity.org/wiki/TestDisk | Recovers partitions and files
+The Sleuth Kit | Open source | https://www.sleuthkit.org/sleuthkit/ | Command-line file system analysis (fls, icat, mmls)
+The Unarchiver (unar) | Open source | https://theunarchiver.com/command-line | Unpacks old Mac and other archives
+Thumbcache Viewer | Open source | https://thumbcacheviewer.github.io/ | Shows Windows thumbnail caches
+Thumbs Viewer | Open source | https://thumbsviewer.github.io/ | Shows Thumbs.db files
+TotalRecall | Open source | https://github.com/xaitax/TotalRecall | Research tool for Windows Recall data
+TurnedOnTimesView | Free | https://www.nirsoft.net/utils/computer_turned_on_times.html | Shows start and shutdown times
+UAC | Open source | https://github.com/tclahr/uac | Collects artifacts from Unix-like systems and ESXi
+UFADE | Open source | https://github.com/prosch88/UFADE | Extracts data from Apple devices
+UFS Explorer | Commercial | https://www.ufsexplorer.com/ | Recovers data from many file systems
+unADF | Open source | - | Unpacks Amiga disk images
+undbx | Open source | https://github.com/ZungBang/undbx | Extracts Outlook Express mail
+USB Detective | Commercial, free edition | https://usbdetective.com/ | Correlates Windows USB artifacts
+USBDeview | Free | https://www.nirsoft.net/utils/usb_devices_view.html | Lists USB devices
+usbrip | Open source | https://github.com/snovvcrash/usbrip | Lists USB history on Linux
+UserAssistView | Free | https://www.nirsoft.net/utils/userassist_view.html | Shows UserAssist entries
+usn.py | Open source | https://github.com/PoorBillionaire/USN-Journal-Parser | Parses the NTFS change journal
+Velociraptor | Open source | https://docs.velociraptor.app/ | Remote collection and hunting across many machines
+VICE | Open source | https://vice-emu.sourceforge.io/ | Emulates Commodore computers
+VirtualBox | Open source | https://www.virtualbox.org/ | Runs copies of evidence systems
+vmfs6-tools | Open source | - | Mounts VMFS datastores on Linux
+Volatility 3 | Open source | https://github.com/volatilityfoundation/volatility3 | Memory analysis for Windows, Linux and macOS
+VSCMount | Free | https://ericzimmerman.github.io/ | Mounts Volume Shadow Copies
+wa-crypt-tools | Open source | https://github.com/ElDavoo/wa-crypt-tools | Decrypts WhatsApp backups
+WhatsApp Chat Exporter | Open source | https://github.com/KnugiHK/WhatsApp-Chat-Exporter | Exports WhatsApp conversations
+WifiHistoryView | Free | https://www.nirsoft.net/utils/wifi_history_view.html | Shows Wi-Fi connection history
+WinDbg | Free | https://learn.microsoft.com/windows-hardware/drivers/debugger/ | Debugger for crash dumps
+Windows Notepad Parser | Open source | https://github.com/ogmini/Notepad-State-Library | Parses Windows 11 Notepad tab files
+Windows Phone Internals | Open source | https://github.com/ReneLergner/WPinternals | Gives access to Lumia phone storage
+WinPmem | Open source | https://github.com/Velocidex/WinPmem | Captures Windows memory
+WinPrefetchView | Free | https://www.nirsoft.net/utils/win_prefetch_view.html | Shows prefetch files
+WinSearchDBAnalyzer | Open source | https://github.com/moaistory/WinSearchDBAnalyzer | Parses and recovers Windows Search records
+WinUAE | Open source | https://www.winuae.net/ | Emulates the Amiga
+Wireshark | Open source | https://www.wireshark.org/ | Analyses network captures
+WxTCmd | Free | https://ericzimmerman.github.io/ | Parses Windows Timeline
+X-Ways Forensics | Commercial | https://www.x-ways.net/forensics/ | Commercial forensic suite
+YARA | Open source | https://virustotal.github.io/yara/ | Matches files and memory against rules
+Zeek | Open source | https://zeek.org/ | Turns network traffic into logs
+ADB | Free | https://developer.android.com/tools/adb | Command-line access to Android devices
+builtin: Text editor, PowerShell, strings, last, lastb, plutil, log, grep, system_profiler, praudit, auditreduce, journalctl, rpm, dpkg, lastcomm, fwtmp, find, Built-in commands, zfs, xfs_db, xattr, wtmpdb, lastlog2, who, vmc, vm-support, versions, utmpdump, unsquashfs, ufw, tracerpt, tmutil, tcpdump, tar, systemextensionsctl, systemctl, syslog, swverify, swlist, sw_vers, svcs, stat, ssh-keygen, ss, spctl, sfltool, security, scutil, sat_interpret, sar, qemu-nbd, qemu-img, profiles, pkgutil, pkgchk, pkg, ntdsutil, novacom, nmcli, nidump, nft, networksetup, netstat, mdls, mdfind, manage-bde, lsof, lslpp, locate, launchctl, kubectl, kmutil, iptables, ifconfig, getcap, file, fdesetup, esxcli, errpt, dscl, doskey, docker, diskutil, debugfs, ctr, cryptsetup, vgchange, cryptohome, crictl, btrfs, bpftool, ausearch, aureport, auditpr, atop, alog, Event Viewer, MpCmdRun, Finder, Console, Seahorse, IFASMFDP, IRRADU00, IRRDBU00, SDSF, listattr

@@ -1,0 +1,116 @@
+## SIM cards and basic phones
+### SIM and USIM
+v: All GSM and later networks
+e: Card and subscriber numbers, contacts, texts, last numbers dialled and last network area.
+l: EF_ICCID (2FE2), EF_IMSI (6F07)
+l: EF_ADN (6F3A) contacts, EF_SMS (6F3C) texts
+l: EF_LND (6F44) last dialled, EF_LOCI (6F7E) last location area
+t: pySim, Cellebrite UFED, MSAB XRY, Oxygen Forensic Detective
+c: Read | python3 pySim-read.py -p 0
+c: Explore | python3 pySim-shell.py -p 0
+n: Three wrong PIN entries block the card. The PUK comes from the network operator.
+### Basic and feature phones
+v: 1990s to today
+e: Contacts, calls, texts and media.
+l: Flash memory (NOR or NAND), in the maker's own layout
+t: Cellebrite UFED, MSAB XRY, BitPim, Gammu, flashrom
+c: Identify | gammu identify
+c: Back up | gammu backup phone.backup
+c: Texts | gammu getallsms
+g: Where no cable method works, use JTAG, ISP or chip-off reading in a lab, then analyse the memory dump.
+
+## BlackBerry
+### BlackBerry OS
+v: 1 to 7.1
+e: Contacts, calls, texts, BlackBerry Messenger, email and browser data.
+l: Backup file *.ipd or *.bbb, in the user's Documents folder
+l: Backup databases: Address Book, Phone Call Logs, SMS Messages, Messages, Browser Bookmarks
+l: Media card: \BlackBerry\
+l: BBThumbs.dat (thumbnails)
+t: Elcomsoft Blackberry Backup Explorer, MagicBerry, Cellebrite Physical Analyzer, Oxygen Forensic Detective
+c: Open a .bbb file | unzip -l "Backup-(2012-05-01).bbb"
+c: Find backups on a disk | grep -c "Inter@ctive Pager Backup/Restore File" *.ipd
+n: A .bbb file is a ZIP container on later desktop versions. Ten wrong passwords wipe the device.
+### BlackBerry 10
+v: 10
+e: Messages, contacts, media and app data.
+l: Backup file *.bbb from BlackBerry Link (encrypted with account credentials)
+l: /accounts/1000/shared/ (media and documents)
+t: Elcomsoft Phone Breaker, Oxygen Forensic Detective, Cellebrite UFED
+g: Backups are decrypted in a vendor tool using the owner's BlackBerry ID. BlackBerry closed these services in January 2022, so online decryption may no longer work.
+
+## Microsoft mobile
+### Windows Mobile and Pocket PC
+v: Windows CE, Pocket PC, Windows Mobile 5 to 6.5
+e: Contacts, calls, appointments, texts, email and web history.
+l: \pim.vol (contacts, calendar, call log)
+l: \cemail.vol (texts and email)
+l: \Windows\Messaging\ (attachments)
+l: \Documents and Settings\default\user.hv and \Documents and Settings\system.hv
+l: \Windows\Profiles\guest\ (web history)
+t: Cellebrite UFED, MSAB XRY, itsutils
+c: Copy a file | pget \pim.vol pim.vol
+c: Search text | strings -el cemail.vol
+n: The files are CEDB or EDB databases, locked while the system runs.
+### Windows Phone and Windows 10 Mobile
+v: 7 to 10
+e: Texts, contacts, calls, browsing and app data.
+l: \Users\WPCOMMSERVICES\APPDATA\Local\Unistore\store.vol (8 to 10)
+l: \Users\WPCOMMSERVICES\APPDATA\Local\UserData\Phone (8 to 10, call history)
+l: \SharedData\Comms\Unistore\data\ (message attachments)
+l: \Application Data\Microsoft\Outlook\Stores\DeviceStore\store.vol (7)
+l: \Users\DefApps\APPDATA\ (app data)
+t: ESEDatabaseView, libesedb, Cellebrite UFED, Windows Phone Internals
+c: Export | esedbexport -t store store.vol
+c: List tables | esedbinfo store.vol
+n: Both databases are in ESE format. Published sources also spell the account folder WPCOMMSSERVICES, so check both.
+
+## Other phone and tablet systems
+### Symbian and Nokia S60
+v: Symbian OS 6 to Nokia Belle
+e: Contacts, calls, texts, email and calendar.
+l: C:\private\10003a73\ (contacts, SQLite or CDB)
+l: C:\private\1000484b\Mail2\ (messages)
+l: C:\private\101f401d\Logdbu.dat (call and data log)
+l: C:\private\10003a5b\Calendar
+l: C:\Logs\ and E:\Images\
+l: Nokia PC Suite backup: *.nbu and *.nbf
+t: Cellebrite UFED, MSAB XRY, Oxygen Forensic Detective, NbuExplorer
+c: Search text in a dump | strings -el Logdbu.dat
+n: The \private folders are blocked by platform security from S60 third edition. Confirm folder names on a reference device: published sources are few.
+### Palm OS
+v: 1 to 5
+e: Contacts, calendar, memos, tasks, and records marked deleted.
+l: *.PDB and *.PRC on the device
+l: Windows: C:\Program Files\Palm\<user>\ (HotSync copies and backup)
+l: AddressDB, DatebookDB, MemoDB and ToDoDB
+t: pilot-link, pdd, Palm OS Emulator
+c: Back up | pilot-xfer -p /dev/ttyUSB1 -b backup/
+c: Read | pilot-file -d MemoDB.pdb
+n: Data is held in battery-backed RAM on many models. A flat battery destroys it.
+### webOS (Palm, HP)
+v: 1 to 3
+e: Contacts, messages, calls and web history.
+l: /var/luna/data/dbdata/PalmDatabase.db3 (1)
+l: /var/db/main/ (2 and later)
+l: /media/internal/
+t: novacom, DB Browser for SQLite
+c: Open a shell | novacom -t open tty://
+c: Copy a file | novacom get file:///var/luna/data/dbdata/PalmDatabase.db3 > PalmDatabase.db3
+### Tizen, Bada and Samsung watches
+v: Bada 1 to 2, Tizen 2 to 8
+e: Contacts, texts, health and app data.
+l: /opt/usr/dbspace/ and /opt/usr/home/owner/
+l: /opt/usr/media/
+t: sdb, DB Browser for SQLite, Cellebrite UFED
+c: Open a shell | sdb shell
+c: Copy | sdb pull /opt/usr/dbspace dbspace/
+### Firefox OS and KaiOS
+v: Firefox OS 1 to 2.6, KaiOS 2 and 3
+e: Contacts, texts, calls and WhatsApp on low-cost phones.
+l: /data/local/storage/permanent/chrome/idb/*.sqlite
+l: /data/local/storage/default/
+l: /data/local/webapps/
+t: ADB, DB Browser for SQLite, Cellebrite UFED
+c: Copy | adb pull /data/local/storage storage/
+n: Built on an Android base, so ADB works where debugging can be turned on. Values are in Mozilla's structured clone format.

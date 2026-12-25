@@ -1,0 +1,137 @@
+## Reading old media
+### Floppy disks
+v: All systems, 1970s to 2000s
+e: A low-level copy that also captures copy protection, damaged sectors and unusual formats.
+l: 8, 5.25, 3.5 and 3 inch disks
+t: Greaseweazle, KryoFlux, FluxEngine, Applesauce, HxC Floppy Emulator software
+c: Raw flux copy | gw read --revs=3 disk.scp
+c: PC 1.44 MB image | gw read --format=ibm.1440 disk.img
+c: Identify an image | file disk.img && disktype disk.img
+n: Set the write-protect tab first. Clean mouldy disks before reading. Keep the flux file as the master copy.
+### Hard disks, tape and optical discs
+v: MFM, RLL, ESDI, SCSI, IDE, Zip, Jaz, QIC, DAT and CD
+e: Full copies of old storage.
+l: Whole device
+t: ddrescue, tapeimgr, MFM Reader/Emulator, dvdisaster
+c: Old hard disk | ddrescue -n /dev/sdb disk.dd disk.map
+c: Tape file by file | dd if=/dev/nst0 of=file0001.bin bs=64k conv=noerror
+c: Optical disc | ddrescue -b 2048 -n /dev/sr0 disc.iso disc.map
+n: Old drives may start only once. Plan the copy before applying power.
+
+## IBM and Novell
+### OS/2, eComStation and ArcaOS
+v: OS/2 1 to 4.5, eComStation, ArcaOS
+e: Desktop layout, installed programs, start-up programs and extended attributes.
+l: \OS2\OS2.INI and \OS2\OS2SYS.INI
+l: \CONFIG.SYS and \STARTUP.CMD
+l: \DESKTOP\ (Workplace Shell folders)
+l: \EA DATA. SF (extended attributes on FAT)
+l: \OS2\ARCHIVES\ (desktop backups)
+l: \POPUPLOG.OS2 (program crashes)
+l: \OS2\SYSTEM\SWAPPER.DAT
+t: strings, X-Ways Forensics, QEMU, VirtualBox
+c: Mount HPFS on Linux | mount -t hpfs -o ro /dev/sdb1 /mnt/evidence
+c: Read settings | strings -a OS2.INI | less
+### Novell NetWare
+v: 2 to 6.5
+e: Server events, users, logons and deleted files that can be salvaged.
+l: SYS:SYSTEM\SYS$LOG.ERR
+l: VOL$LOG.ERR and TTS$LOG.ERR (volume root)
+l: SYS:SYSTEM\ABEND.LOG
+l: SYS:ETC\CONSOLE.LOG
+l: SYS:SYSTEM\NET$OBJ.SYS, NET$PROP.SYS and NET$VAL.SYS (bindery, 3.x)
+l: SYS:_NETWARE\ (directory services, 4 and later)
+l: SYS:SYSTEM\AUTOEXEC.NCF and STARTUP.NCF
+l: DELETED.SAV\ (files from deleted folders)
+t: Salvage and Filer, X-Ways Forensics
+c: Purge status, DOS client | NDIR SYS:*.* /S
+c: Read the log | strings -a 'SYS$LOG.ERR'
+n: Deleted files stay recoverable until purged. Do not run PURGE.
+### IBM i (AS/400)
+v: OS/400 to IBM i 7.6
+e: Logons, object access, commands and jobs.
+l: Security audit journal QSYS/QAUDJRN
+l: History log QHST*
+l: Job logs in spooled files (QPJOBLOG)
+t: Built-in commands
+c: Failed logons | DSPJRN JRN(QAUDJRN) ENTTYP(PW)
+c: Copy audit entries | CPYAUDJRNE ENTTYP(PW CP DO)
+c: History log | DSPLOG LOG(QHST) PERIOD((*AVAIL *BEGIN))
+c: User profiles | DSPUSRPRF USRPRF(*ALL) TYPE(*BASIC) OUTPUT(*OUTFILE) OUTFILE(QTEMP/USERS)
+### IBM z/OS and MVS
+v: MVS to z/OS 3
+e: Logons, dataset access, jobs and operator commands.
+l: SMF records (SYS1.MAN* datasets or log streams): 14, 15, 30, 80, 92 and 119
+l: SYSLOG and OPERLOG
+l: RACF database (or ACF2, Top Secret)
+t: IFASMFDP, IRRADU00, IRRDBU00, SDSF
+c: Dump SMF records (JCL) | //DUMP EXEC PGM=IFASMFDP
+c: Unload RACF database (JCL) | //UNLOAD EXEC PGM=IRRDBU00,PARM=NOLOCKINPUT
+n: Type 80 records hold RACF events. Work with the site's systems programmer.
+
+## Workstations and minicomputers
+### OpenVMS
+v: VAX/VMS to OpenVMS 9
+e: Logons, failures, commands, accounts and errors.
+l: SYS$MANAGER:SECURITY.AUDIT$JOURNAL
+l: SYS$MANAGER:OPERATOR.LOG
+l: SYS$MANAGER:ACCOUNTNG.DAT
+l: SYS$SYSTEM:SYSUAF.DAT and RIGHTSLIST.DAT
+l: SYS$ERRORLOG:ERRLOG.SYS
+t: Built-in commands, John the Ripper
+c: Audit events | ANALYZE/AUDIT/FULL/EVENT=(LOGIN,LOGFAILURE) SYS$MANAGER:SECURITY.AUDIT$JOURNAL
+c: Accounting | ACCOUNTING/FULL/SINCE=YESTERDAY
+c: Recent intrusions | SHOW INTRUSION
+n: Files keep numbered versions (NAME.EXT;3), so earlier contents may still be present.
+### NeXTSTEP and OPENSTEP
+v: 1 to 4.2
+e: Users, logons, mail and preferences. A direct ancestor of macOS.
+l: /etc/netinfo/local.nidb/ (accounts)
+l: /usr/adm/ (messages, wtmp, lastlog)
+l: ~/.NeXT/ (preferences)
+l: ~/Mailboxes/*.mbox/
+t: nidump, Previous (emulator), The Sleuth Kit
+c: Accounts on the system | nidump passwd /
+c: Mount disk on Linux | mount -r -t ufs -o ufstype=nextstep /dev/sdb1 /mnt/evidence
+
+## Home and hobby systems
+### Amiga
+v: AmigaOS 1 to 4
+e: Start-up commands, programs, documents and boot block viruses.
+l: S:Startup-Sequence and S:User-Startup
+l: SYS:WBStartup/
+l: SYS:Prefs/Env-Archive/ (ENVARC:)
+l: *.info (icons, with program options)
+l: Boot block (sectors 0 and 1)
+t: amitools, unADF, FS-UAE, WinUAE
+c: List a disk image | xdftool disk.adf list
+c: Unpack | xdftool disk.adf unpack out/
+c: Boot block | xdftool disk.adf boot show
+c: Hard disk layout | rdbtool disk.hdf info
+### BeOS and Haiku
+v: BeOS R3 to R5, Haiku
+e: Settings, mail and contacts stored as searchable file attributes.
+l: /boot/home/config/settings/
+l: /boot/home/mail/ and /boot/home/people/
+l: /boot/home/Desktop/Trash/ or /boot/trash/
+l: /boot/home/config/boot/UserBootscript
+l: /var/log/syslog
+t: listattr, QEMU
+c: Mount on Linux | mount -t befs -o ro /dev/sdb1 /mnt/evidence
+c: Show attributes in Haiku | listattr -l file
+c: Search attributes in Haiku | query 'MAIL:from=="*example*"'
+n: Copying files to another file system drops attributes. The Linux befs driver was removed from recent kernels, so use an older kernel or Haiku itself.
+### Atari ST, Commodore, Apple II, CP/M and others
+v: 1970s to 1990s
+e: Documents, programs and folder listings.
+l: Atari ST: \AUTO\, \DESKTOP.INF or \NEWDESK.INF
+l: Commodore 1541: track 18 (folder and block map)
+l: Apple II: ProDOS or DOS 3.3 catalog (track 17)
+l: CP/M: folder blocks after the system tracks
+t: cpmtools, VICE, AppleCommander, Hatari, deark
+c: CP/M | cpmls -f <format> -D disk.img
+c: Commodore | c1541 -attach disk.d64 -list
+c: Commodore, extract all | c1541 -attach disk.d64 -extract
+c: Apple II | java -jar AppleCommander-ac.jar -ll disk.dsk
+c: Atari ST | mdir -/ -i disk.st ::
+n: Many of these disks have no file dates. CP/M and Commodore keep deleted files until the space is reused.
