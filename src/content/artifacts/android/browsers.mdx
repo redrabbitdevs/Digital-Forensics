@@ -1,0 +1,40 @@
+---
+title: "Browsers"
+system: android
+category: "Media, files and web"
+order: 25
+versions: "All"
+shows: "History, downloads, searches, cookies and saved logins."
+tools:
+  - "Hindsight"
+  - "ALEAPP"
+  - "DB Browser for SQLite"
+questions:
+  - web
+---
+
+## Where it is
+
+- `/data/data/com.android.chrome/app_chrome/Default/History`
+- `/data/data/com.sec.android.app.sbrowser/databases/SBrowser.db` (Samsung)
+- `/data/data/com.sec.android.app.sbrowser/app_sbrowser/Default/History`
+- `/data/data/org.mozilla.firefox/files/places.sqlite`
+- `/data/data/com.android.browser/databases/browser2.db` (older)
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 History "SELECT datetime(last_visit_time/1000000-11644473600,'unixepoch'), url, title FROM urls ORDER BY 1 DESC;"
+```
+
+</Command>
+
+<Command label="Parse">
+
+```sh
+hindsight.py -i app_chrome/Default -o android_chrome
+```
+
+</Command>

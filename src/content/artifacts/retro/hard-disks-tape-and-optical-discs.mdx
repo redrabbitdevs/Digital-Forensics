@@ -1,0 +1,47 @@
+---
+title: "Hard disks, tape and optical discs"
+system: retro
+category: "Reading old media"
+order: 2
+versions: "MFM, RLL, ESDI, SCSI, IDE, Zip, Jaz, QIC, DAT and CD"
+shows: "Full copies of old storage."
+tools:
+  - "ddrescue"
+  - "tapeimgr"
+  - "MFM Reader/Emulator"
+  - "dvdisaster"
+---
+
+## Where it is
+
+- Whole device
+
+## Commands
+
+<Command label="Old hard disk">
+
+```sh
+ddrescue -n /dev/sdb disk.dd disk.map
+```
+
+</Command>
+
+<Command label="Tape file by file">
+
+```sh
+dd if=/dev/nst0 of=file0001.bin bs=64k conv=noerror
+```
+
+</Command>
+
+<Command label="Optical disc">
+
+```sh
+ddrescue -b 2048 -n /dev/sr0 disc.iso disc.map
+```
+
+</Command>
+
+## Caution
+
+Old drives may start only once. Plan the copy before applying power.

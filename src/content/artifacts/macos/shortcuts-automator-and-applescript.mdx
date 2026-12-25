@@ -1,0 +1,45 @@
+---
+title: "Shortcuts, Automator and AppleScript"
+system: macos
+category: "Program execution and user activity"
+order: 15
+versions: "Mac OS X 10.4 and later (Shortcuts from 12)"
+shows: "Automations made or run by the user, which can also be used to hide malicious steps."
+tools:
+  - "DB Browser for SQLite"
+  - "Built-in commands"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `~/Library/Shortcuts/Shortcuts.sqlite`
+- `~/Library/Services/ and ~/Library/Workflows/`
+- `~/Library/Scripts/ and /Library/Scripts/`
+
+## Commands
+
+<Command label="List shortcuts (live)">
+
+```sh
+shortcuts list
+```
+
+</Command>
+
+<Command label="List tables">
+
+```sh
+sqlite3 -readonly Shortcuts.sqlite ".tables"
+```
+
+</Command>
+
+<Command label="Read a compiled script">
+
+```sh
+osadecompile script.scpt
+```
+
+</Command>

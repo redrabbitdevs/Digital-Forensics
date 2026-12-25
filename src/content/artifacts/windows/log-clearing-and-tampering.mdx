@@ -1,0 +1,35 @@
+---
+title: "Log clearing and tampering"
+system: windows
+category: "Event logs"
+order: 50
+versions: "Vista to 11"
+shows: "Evidence that someone cleared logs or changed audit settings."
+tools:
+  - "EvtxECmd"
+  - "Hayabusa"
+  - "EVTXtract"
+---
+
+## Where it is
+
+- `Security.evtx: 1102 log cleared, 4719 audit policy changed`
+- `System.evtx: 104 log cleared`
+
+## Commands
+
+<Command label="Query live">
+
+```powershell
+wevtutil qe Security /q:"*[System[(EventID=1102)]]" /f:text
+```
+
+</Command>
+
+<Command label="Recover deleted records">
+
+```powershell
+evtxtract image.dd > recovered.xml
+```
+
+</Command>

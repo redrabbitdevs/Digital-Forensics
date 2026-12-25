@@ -1,0 +1,27 @@
+---
+title: "Keyboard and pasteboard"
+system: ios
+category: "Activity"
+order: 20
+versions: "All"
+shows: "Words the user has typed often, and copied content."
+tools:
+  - "iLEAPP"
+  - "Text editor"
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/Keyboard/*-dynamic.lm/dynamic-lexicon.dat`
+- `/private/var/mobile/Library/Keyboard/user_model_database.sqlite`
+- `/private/var/mobile/Library/Caches/com.apple.Pasteboard/`
+
+## Commands
+
+<Command label="Read words">
+
+```sh
+strings -n 3 dynamic-lexicon.dat
+```
+
+</Command>

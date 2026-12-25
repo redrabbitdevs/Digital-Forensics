@@ -1,0 +1,58 @@
+---
+title: "BitLocker and EFS"
+system: windows
+category: "File system"
+order: 38
+versions: "2000 to 11"
+shows: "Whether data is encrypted, which protectors exist, and recovery keys."
+tools:
+  - "manage-bde"
+  - "dislocker"
+  - "libbde"
+  - "Elcomsoft Forensic Disk Decryptor"
+  - "Passware Kit"
+---
+
+## Where it is
+
+- Volume header signature -FVE-FS-
+- Recovery key: Active Directory, Entra ID, Microsoft account, printed or USB copy
+- `%APPDATA%\Microsoft\Crypto\RSA\` (EFS private keys)
+
+## Commands
+
+<Command label="Check status live">
+
+```powershell
+manage-bde -status
+```
+
+</Command>
+
+<Command label="Get recovery key live">
+
+```powershell
+manage-bde -protectors -get C:
+```
+
+</Command>
+
+<Command label="Mount image on Linux">
+
+```powershell
+dislocker -V /dev/loop0p3 -p<recovery-key> -- /mnt/bde
+```
+
+</Command>
+
+<Command label="List EFS files">
+
+```powershell
+cipher /u /n
+```
+
+</Command>
+
+## Caution
+
+Get keys before power-off. Windows 11 24H2 turns on device encryption by default on many clean installs.

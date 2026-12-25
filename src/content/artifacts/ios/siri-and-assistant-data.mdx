@@ -1,0 +1,31 @@
+---
+title: "Siri and assistant data"
+system: ios
+category: "Activity"
+order: 21
+versions: "iOS 9 and later (paths vary)"
+shows: "Words and names that apps gave to Siri, app shortcuts and signs of requests."
+tools:
+  - "iLEAPP"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/Assistant/`
+- `/private/var/mobile/Library/Assistant/CustomVocabulary/`
+- `/private/var/mobile/Library/Shortcuts/Shortcuts.sqlite`
+
+## Commands
+
+<Command label="Parse extraction">
+
+```sh
+python3 ileapp.py -t fs -i extraction/ -o report/
+```
+
+</Command>
+
+## Caution
+
+macOS 27 keeps Siri chats in AgentSessionStore.sqlite. We found no published confirmation of the iOS 27 location, so search a full file system extraction for that name.

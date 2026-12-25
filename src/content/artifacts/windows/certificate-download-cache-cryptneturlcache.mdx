@@ -1,0 +1,40 @@
+---
+title: "Certificate download cache (CryptnetUrlCache)"
+system: windows
+category: "Network and remote access"
+order: 75
+versions: "Vista to 11"
+shows: "Files fetched with certutil and certificate checks, with source address, size and download time."
+tools:
+  - "Velociraptor"
+  - "Built-in commands"
+---
+
+## Where it is
+
+- `C:\Users\*\AppData\LocalLow\Microsoft\CryptnetUrlCache\MetaData\`
+- `C:\Users\*\AppData\LocalLow\Microsoft\CryptnetUrlCache\Content\`
+- `C:\Windows\System32\config\systemprofile\AppData\LocalLow\Microsoft\CryptnetUrlCache\`
+- `C:\Windows\SysWOW64\config\systemprofile\AppData\LocalLow\Microsoft\CryptnetUrlCache\`
+
+## Commands
+
+<Command label="List cached addresses (live)">
+
+```powershell
+certutil -urlcache *
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+velociraptor artifacts collect Windows.Forensics.CertUtil --format csv
+```
+
+</Command>
+
+## Caution
+
+Most entries are ordinary certificate checks. Look for addresses that are not certificate or revocation-list servers. The Content copy stays even if the downloaded file is deleted.

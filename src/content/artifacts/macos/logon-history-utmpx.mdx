@@ -1,0 +1,36 @@
+---
+title: "Logon history (utmpx)"
+system: macos
+category: "Logs"
+order: 4
+versions: "Mac OS X 10.5 to 26"
+shows: "Logons, terminals, reboots and shutdowns."
+tools:
+  - "last"
+  - "mac_apt"
+  - "Plaso"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/private/var/run/utmpx`
+
+## Commands
+
+<Command label="View live">
+
+```sh
+last
+```
+
+</Command>
+
+<Command label="Reboots">
+
+```sh
+last reboot
+```
+
+</Command>

@@ -1,0 +1,57 @@
+---
+title: "HFS volumes and forks"
+system: classicmac
+category: "Disks and files"
+order: 1
+versions: "System 1 to Mac OS 9.2.2"
+shows: "Files with two parts (data and resource forks), type and creator codes, and creation, change and backup dates."
+tools:
+  - "hfsutils"
+  - "HFSExplorer"
+  - "libfshfs"
+  - "resource_dasm"
+  - "The Sleuth Kit"
+---
+
+## Where it is
+
+- Volume header (HFS signature BD, HFS+ signature H+)
+- Catalog and extents files
+
+## Commands
+
+<Command label="Volume details">
+
+```sh
+fshfsinfo disk.img
+```
+
+</Command>
+
+<Command label="List HFS files">
+
+```sh
+hmount disk.img && hls -alR
+```
+
+</Command>
+
+<Command label="Copy with both forks (MacBinary)">
+
+```sh
+hcopy -m ":Documents:Letter" letter.bin
+```
+
+</Command>
+
+<Command label="Unpack resources">
+
+```sh
+resource_dasm file.rsrc out/
+```
+
+</Command>
+
+## Caution
+
+Dates count from 1904 in local time. Copying a file to a non-Mac disk can drop the resource fork, so image first. The Sleuth Kit reads HFS+ but not original HFS.

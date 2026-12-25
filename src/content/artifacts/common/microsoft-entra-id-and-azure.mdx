@@ -1,0 +1,51 @@
+---
+title: "Microsoft Entra ID and Azure"
+system: common
+category: "Cloud audit logs"
+order: 29
+versions: "Entra ID (formerly Azure AD) and Azure subscriptions"
+shows: "Sign-ins with address, device and result, account and role changes, app registrations and resource changes."
+tools:
+  - "Microsoft-Extractor-Suite"
+  - "Microsoft-Analyzer-Suite"
+  - "Azure CLI"
+  - "Plaso"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- Entra admin center: Sign-in logs and Audit logs
+- Azure Monitor: Activity log
+- Log Analytics workspace or storage account, if export was set up
+
+## Commands
+
+<Command label="Sign-in logs">
+
+```sh
+Get-GraphEntraSignInLogs
+```
+
+</Command>
+
+<Command label="Audit logs">
+
+```sh
+Get-GraphEntraAuditLogs
+```
+
+</Command>
+
+<Command label="Azure activity">
+
+```sh
+az monitor activity-log list --start-time 2026-01-01 --end-time 2026-01-31 --max-events 5000 -o json > activity.json
+```
+
+</Command>
+
+## Caution
+
+Sign-in and audit logs last 7 days on the free tier and 30 days on P1 and P2. Buying a licence later does not bring back older records.

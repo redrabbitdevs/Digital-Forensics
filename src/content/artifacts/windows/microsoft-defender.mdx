@@ -1,0 +1,55 @@
+---
+title: "Microsoft Defender"
+system: windows
+category: "Security software"
+order: 76
+versions: "8 to 11 (and earlier versions)"
+shows: "Detections, file paths and hashes, scan history, exclusions and quarantined files. MPLog can show execution of files that were never flagged."
+tools:
+  - "EvtxECmd"
+  - "MpCmdRun"
+  - "Plaso"
+  - "Dissect"
+---
+
+## Where it is
+
+- `C:\ProgramData\Microsoft\Windows Defender\Support\MPLog-*.log`
+- `C:\ProgramData\Microsoft\Windows Defender\Scans\History\Service\DetectionHistory\`
+- `C:\ProgramData\Microsoft\Windows Defender\Quarantine\`
+- `Microsoft-Windows-Windows Defender%4Operational.evtx: 1116, 1117, 5001, 5007`
+- `SOFTWARE\Microsoft\Windows Defender\Exclusions`
+
+## Commands
+
+<Command label="List detections live (PowerShell)">
+
+```powershell
+Get-MpThreatDetection
+```
+
+</Command>
+
+<Command label="List exclusions live (PowerShell)">
+
+```powershell
+Get-MpPreference | Select-Object Exclusion*
+```
+
+</Command>
+
+<Command label="Build support package">
+
+```powershell
+"C:\Program Files\Windows Defender\MpCmdRun.exe" -GetFiles
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f defender image.E01
+```
+
+</Command>

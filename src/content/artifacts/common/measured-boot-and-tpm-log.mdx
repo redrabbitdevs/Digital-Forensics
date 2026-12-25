@@ -1,0 +1,38 @@
+---
+title: "Measured boot and TPM log"
+system: common
+category: "Firmware and boot"
+order: 36
+versions: "Windows 8 and later, Linux with a TPM"
+shows: "Hashes of the firmware, boot loader and drivers loaded at each start."
+tools:
+  - "tpm2-tools"
+  - "Velociraptor"
+---
+
+## Where it is
+
+- `C:\Windows\Logs\MeasuredBoot\*.log`
+- `Linux: /sys/kernel/security/tpm0/binary_bios_measurements`
+
+## Commands
+
+<Command label="Read a log">
+
+```sh
+tpm2_eventlog binary_bios_measurements
+```
+
+</Command>
+
+<Command label="Current TPM values (Linux)">
+
+```sh
+tpm2_pcrread
+```
+
+</Command>
+
+## Caution
+
+Windows writes a new file at each start, so compare files from before and after the suspected change.

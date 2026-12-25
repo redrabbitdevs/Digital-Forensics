@@ -1,0 +1,42 @@
+---
+title: "Jump Lists"
+system: windows
+category: "File and folder access"
+order: 17
+versions: "7 to 11"
+shows: "Files opened with each application, with first and last open times. Often keeps history after LNK files are cleared."
+tools:
+  - "JLECmd"
+  - "JumpListExplorer"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `%APPDATA%\Microsoft\Windows\Recent\AutomaticDestinations\*.automaticDestinations-ms`
+- `%APPDATA%\Microsoft\Windows\Recent\CustomDestinations\*.customDestinations-ms`
+
+## Commands
+
+<Command label="Parse">
+
+```powershell
+JLECmd.exe -d "D:\case\Recent" --all --csv D:\case\out --mp
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f jumplist image.E01
+```
+
+</Command>
+
+## Caution
+
+The file name begins with an AppID that identifies the application.

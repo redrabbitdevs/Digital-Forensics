@@ -1,0 +1,61 @@
+---
+title: "Other antivirus and EDR logs"
+system: windows
+category: "Security software"
+order: 78
+versions: "XP to 11"
+shows: "Detections, blocked files, quarantined samples and, for some products, firewall activity."
+tools:
+  - "Dissect"
+  - "Plaso"
+  - "Text editor"
+---
+
+## Where it is
+
+- `Symantec: C:\ProgramData\Symantec\Symantec Endpoint Protection\*\Data\Logs\AV\`
+- `Symantec: C:\ProgramData\Symantec\Symantec Endpoint Protection\*\Data\Logs\tralog.log`
+- `McAfee: C:\ProgramData\McAfee\MSC\Logs\`
+- `Sophos: C:\ProgramData\Sophos\Clean\Logs\Clean.log`
+- `HitmanPro.Alert: C:\ProgramData\HitmanPro.Alert\excalibur.db`
+- `Trend Micro: C:\Program Files (x86)\Trend Micro\Security Agent\Misc\pccnt35.log`
+- `ESET: C:\ProgramData\ESET\ESET NOD32 Antivirus\Logs\`
+- `CrowdStrike: C:\Windows\System32\drivers\CrowdStrike\Quarantine\`
+
+## Commands
+
+<Command label="Symantec">
+
+```powershell
+target-query -f symantec.logs,symantec.firewall image.E01
+```
+
+</Command>
+
+<Command label="McAfee">
+
+```powershell
+target-query -f mcafee.msc image.E01
+```
+
+</Command>
+
+<Command label="Sophos">
+
+```powershell
+target-query -f sophos.sophoshomelogs,sophos.hitmanlogs image.E01
+```
+
+</Command>
+
+<Command label="Trend Micro">
+
+```powershell
+target-query -f trendmicro.wflogs,trendmicro.wffirewall image.E01
+```
+
+</Command>
+
+## Caution
+
+EDR products keep most detail on the vendor's server, often for a limited time. Export it from the console early. Quarantined files are usually encoded.

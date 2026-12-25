@@ -1,0 +1,38 @@
+---
+title: "Logon records"
+system: unix
+category: "HP-UX"
+order: 8
+versions: "HP-UX 10 to 11i v3"
+shows: "Logons and failed logons."
+tools:
+  - "last"
+  - "lastb"
+  - "fwtmp"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/var/adm/wtmp and /var/adm/btmp` (before 11i v2)
+- `/var/adm/wtmps and /var/adm/btmps` (11i v2 and later)
+- `/var/adm/sulog`
+
+## Commands
+
+<Command label="Logons">
+
+```sh
+last -R
+```
+
+</Command>
+
+<Command label="Failed logons">
+
+```sh
+lastb -R
+```
+
+</Command>

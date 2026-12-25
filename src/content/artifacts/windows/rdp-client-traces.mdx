@@ -1,0 +1,47 @@
+---
+title: "RDP client traces"
+system: windows
+category: "Network and remote access"
+order: 69
+versions: "XP to 11"
+shows: "Servers this user connected to, usernames used, and small image tiles of the remote screen."
+tools:
+  - "bmc-tools"
+  - "RdpCacheStitcher"
+  - "RegRipper"
+  - "Dissect"
+---
+
+## Where it is
+
+- `NTUSER.DAT\Software\Microsoft\Terminal Server Client\Servers`
+- `NTUSER.DAT\Software\Microsoft\Terminal Server Client\Default`
+- `%LOCALAPPDATA%\Microsoft\Terminal Server Client\Cache\*.bmc and cache*.bin`
+- `%USERPROFILE%\Documents\Default.rdp`
+- `Microsoft-Windows-TerminalServices-RDPClient%4Operational.evtx: 1024, 1102`
+
+## Commands
+
+<Command label="List live">
+
+```powershell
+reg query "HKCU\Software\Microsoft\Terminal Server Client\Servers" /s
+```
+
+</Command>
+
+<Command label="Extract screen tiles">
+
+```powershell
+python bmc-tools.py -s D:\case\Cache -d D:\case\tiles -b
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f rdpcache image.E01
+```
+
+</Command>

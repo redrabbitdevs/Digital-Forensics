@@ -1,0 +1,54 @@
+---
+title: "Embedded and network devices"
+system: linux
+category: "Containers"
+order: 37
+versions: "OpenWrt, BusyBox, routers, NAS and cameras"
+shows: "Configuration, credentials and malware. Logs are usually in memory only."
+tools:
+  - "binwalk"
+  - "unsquashfs"
+  - "jefferson"
+  - "flashrom"
+---
+
+## Where it is
+
+- Flash partitions (/dev/mtd\*, SquashFS and JFFS2)
+- `/etc/config/` (OpenWrt)
+- `/overlay/` (OpenWrt changes)
+- `/tmp/log/ or logread output`
+
+## Commands
+
+<Command label="Read live log">
+
+```sh
+logread
+```
+
+</Command>
+
+<Command label="List flash">
+
+```sh
+cat /proc/mtd
+```
+
+</Command>
+
+<Command label="Unpack firmware">
+
+```sh
+binwalk -e firmware.bin
+```
+
+</Command>
+
+<Command label="Read a flash chip">
+
+```sh
+flashrom -p ch341a_spi -r dump.bin
+```
+
+</Command>

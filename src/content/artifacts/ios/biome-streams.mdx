@@ -1,0 +1,37 @@
+---
+title: "Biome streams"
+system: ios
+category: "Activity"
+order: 12
+versions: "iOS 14 and later, main source from iOS 16"
+shows: "App focus, notifications, Safari activity, media, Bluetooth and location-related events."
+tools:
+  - "iLEAPP"
+  - "ccl_segb"
+  - "Magnet AXIOM"
+  - "Cellebrite Physical Analyzer"
+questions:
+  - ran
+  - web
+  - location
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/Biome/streams/public/`
+- `/private/var/mobile/Library/Biome/streams/restricted/`
+- `/private/var/db/biome/streams/`
+
+## Commands
+
+<Command label="Parse">
+
+```sh
+python3 ileapp.py -t fs -i /mnt/ffs -o out
+```
+
+</Command>
+
+## Caution
+
+Files use the SEGB format, which changed in iOS 17. Recent devices can hold hundreds of streams and most tools read only some of them. iOS 27 adds App.ExtensionUsage, which records app extensions in use.

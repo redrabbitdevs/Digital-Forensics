@@ -1,0 +1,40 @@
+---
+title: "ShellBags"
+system: windows
+category: "File and folder access"
+order: 18
+versions: "XP to 11"
+shows: "Folders a user browsed in Explorer, including deleted folders, network shares, removable drives and archive files, with view times."
+tools:
+  - "SBECmd"
+  - "ShellBags Explorer"
+  - "RegRipper"
+  - "Dissect"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `UsrClass.dat\Local Settings\Software\Microsoft\Windows\Shell\BagMRU`
+- `UsrClass.dat\Local Settings\Software\Microsoft\Windows\Shell\Bags`
+- `NTUSER.DAT\Software\Microsoft\Windows\Shell\BagMRU`
+- `NTUSER.DAT\Software\Microsoft\Windows\ShellNoRoam\BagMRU` (XP)
+
+## Commands
+
+<Command label="Parse">
+
+```powershell
+SBECmd.exe -d D:\case\hives --csv D:\case\out
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f shellbags image.E01
+```
+
+</Command>

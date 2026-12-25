@@ -1,0 +1,61 @@
+---
+title: "HarmonyOS 5 and later (HarmonyOS NEXT)"
+system: harmonyos
+category: "Acquisition"
+order: 1
+versions: "HarmonyOS NEXT, 5 and 6"
+shows: "Device details, installed apps and files the user can reach. This system does not run Android apps or ADB."
+tools:
+  - "HDC"
+---
+
+## Where it is
+
+- Device over USB with HDC, the HarmonyOS debug tool
+- Huawei Cloud account
+
+## Commands
+
+<Command label="Check connection">
+
+```sh
+hdc list targets
+```
+
+</Command>
+
+<Command label="Device details">
+
+```sh
+hdc shell param get
+```
+
+</Command>
+
+<Command label="List apps">
+
+```sh
+hdc shell bm dump -a
+```
+
+</Command>
+
+<Command label="Details of one app">
+
+```sh
+hdc shell bm dump -n <bundle-name>
+```
+
+</Command>
+
+<Command label="Copy a file">
+
+```sh
+hdc file recv <device-path> <local-path>
+```
+
+</Command>
+
+## Caution
+
+Developer mode must be on and the computer approved on an unlocked phone. Paths seen inside an app differ from the real paths on disk.

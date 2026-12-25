@@ -1,0 +1,32 @@
+---
+title: "Core Analytics"
+system: macos
+category: "Program execution and user activity"
+order: 14
+versions: "macOS 10.13 to 26"
+shows: "Daily counts of program launches and foreground time."
+tools:
+  - "CoreAnalyticsParser"
+  - "Text editor"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `/Library/Logs/DiagnosticReports/*.core_analytics`
+- `/private/var/db/analyticsd/aggregates/`
+
+## Commands
+
+<Command label="Find a program">
+
+```sh
+grep -h "Terminal" /Library/Logs/DiagnosticReports/*.core_analytics
+```
+
+</Command>
+
+## Caution
+
+Shorter coverage on recent releases; confirm the files exist on the target version.

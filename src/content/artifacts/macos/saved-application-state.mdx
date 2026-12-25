@@ -1,0 +1,27 @@
+---
+title: "Saved application state"
+system: macos
+category: "Program execution and user activity"
+order: 12
+versions: "Mac OS X 10.7 to 26"
+shows: "Windows open when an app last closed, sometimes with Terminal contents."
+tools:
+  - "mac_apt"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `~/Library/Saved Application State/<bundle-id>.savedState/`
+- `~/Library/Daemon Containers/` (newer releases)
+
+## Commands
+
+<Command label="List">
+
+```sh
+ls -lat ~/Library/Saved\ Application\ State
+```
+
+</Command>

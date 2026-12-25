@@ -1,0 +1,35 @@
+---
+title: "Program groups and swap file"
+system: dos9x
+category: "Windows 1 to 3.11"
+order: 5
+versions: "Windows 3.x"
+shows: "Installed and removed programs, and memory fragments."
+tools:
+  - "strings"
+  - "bulk_extractor"
+---
+
+## Where it is
+
+- `C:\WINDOWS\*.GRP`
+- `C:\386SPART.PAR` (permanent swap)
+- `C:\WINDOWS\WIN386.SWP` (temporary swap)
+
+## Commands
+
+<Command label="Read groups">
+
+```sh
+strings -a *.GRP
+```
+
+</Command>
+
+<Command label="Carve swap">
+
+```sh
+bulk_extractor -o out 386SPART.PAR
+```
+
+</Command>

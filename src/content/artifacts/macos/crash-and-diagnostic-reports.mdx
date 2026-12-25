@@ -1,0 +1,28 @@
+---
+title: "Crash and diagnostic reports"
+system: macos
+category: "Logs"
+order: 5
+versions: "Mac OS X 10.4 to 26"
+shows: "Applications that crashed or hung, with path, parent process and time."
+tools:
+  - "Text editor"
+  - "Console"
+  - "mac_apt"
+---
+
+## Where it is
+
+- `/Library/Logs/DiagnosticReports/`
+- `~/Library/Logs/DiagnosticReports/`
+- `/private/var/db/analyticsd/`
+
+## Commands
+
+<Command label="List">
+
+```sh
+ls -lat /Library/Logs/DiagnosticReports ~/Library/Logs/DiagnosticReports
+```
+
+</Command>

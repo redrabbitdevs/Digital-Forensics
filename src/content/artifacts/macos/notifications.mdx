@@ -1,0 +1,30 @@
+---
+title: "Notifications"
+system: macos
+category: "Apple apps"
+order: 50
+versions: "Mac OS X 10.8 to 26"
+shows: "Notification text and app, which can include message previews."
+tools:
+  - "DB Browser for SQLite"
+  - "mac_apt"
+  - "Plaso"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/private/var/folders/<xx>/<hash>/0/com.apple.notificationcenter/db2/db`
+- `~/Library/Group Containers/group.com.apple.usernoted/db2/db` (15 and later)
+- `~/Library/Application Support/NotificationCenter/*.db` (10.8 and 10.9)
+
+## Commands
+
+<Command label="Locate">
+
+```sh
+sudo find /private/var/folders -path '*notificationcenter/db*'
+```
+
+</Command>

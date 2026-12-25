@@ -1,0 +1,47 @@
+---
+title: "Installed software and updates"
+system: windows
+category: "Windows apps and features"
+order: 85
+versions: "95 to 11"
+shows: "Programs installed, dates and sources, plus Windows Update history."
+tools:
+  - "RECmd"
+  - "RegRipper"
+  - "ESEDatabaseView"
+  - "Dissect"
+---
+
+## Where it is
+
+- `SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall`
+- `SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall`
+- `C:\ProgramData\Microsoft\Windows\AppRepository\StateRepository-Machine.srd`
+- `C:\Windows\SoftwareDistribution\DataStore\DataStore.edb`
+- `Application.evtx: 1033, 1034 and 11707` (MsiInstaller)
+
+## Commands
+
+<Command label="List live">
+
+```powershell
+reg query HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall /s /v DisplayName
+```
+
+</Command>
+
+<Command label="Updates live (PowerShell)">
+
+```powershell
+Get-HotFix | Sort-Object InstalledOn
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f wua_history image.E01
+```
+
+</Command>

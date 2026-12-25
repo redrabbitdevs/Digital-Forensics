@@ -1,0 +1,32 @@
+---
+title: "DEC, Multics and other minicomputers"
+system: retro
+category: "Workstations and minicomputers"
+order: 10
+versions: "RT-11, RSX-11, RSTS/E, TOPS-10, TOPS-20 and Multics, about 1964 to 2000"
+shows: "User files, accounting records and operator logs, where media survive."
+tools:
+  - "SIMH"
+  - "tapeimgr"
+---
+
+## Where it is
+
+- Disk packs, DECtape and nine-track tape images
+- System accounting files and printed console logs
+
+## Commands
+
+<Command label="Start an emulated PDP-11">
+
+```sh
+pdp11 boot.ini
+```
+
+</Command>
+
+Image the media first, then attach a copy to an emulator and read it with the original system's own commands.
+
+## Caution
+
+Records may use 36-bit words and character sets other than ASCII, so searching a raw image for text can miss everything.

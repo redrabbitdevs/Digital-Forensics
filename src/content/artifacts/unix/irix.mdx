@@ -1,0 +1,49 @@
+---
+title: "IRIX"
+system: unix
+category: "Older Unix"
+order: 13
+versions: "IRIX 5 and 6.5"
+shows: "System messages, logons, audit records and software history."
+tools:
+  - "last"
+  - "versions"
+  - "sat_interpret"
+---
+
+## Where it is
+
+- `/var/adm/SYSLOG`
+- `/var/adm/wtmpx, /var/adm/lastlog and /var/adm/sulog`
+- `/var/adm/sat/` (audit trail)
+- `/var/inst/` (software history)
+
+## Commands
+
+<Command label="Software">
+
+```sh
+versions -b
+```
+
+</Command>
+
+<Command label="Changed configuration files">
+
+```sh
+versions changed
+```
+
+</Command>
+
+<Command label="Mount an XFS disk on Linux">
+
+```sh
+mount -o ro,norecovery -t xfs /dev/sdb1 /mnt/evidence
+```
+
+</Command>
+
+## Caution
+
+Early disks may use EFS, which Linux can mount read-only with the efs module where it is still built.

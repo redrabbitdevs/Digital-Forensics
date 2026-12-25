@@ -1,0 +1,37 @@
+---
+title: "Xbox"
+system: devices
+category: "Game consoles"
+order: 8
+versions: "Xbox, Xbox 360, Xbox One and Series X|S"
+shows: "Profiles, saved games, messages, friends and, on older consoles, files hidden by users."
+tools:
+  - "FATXplorer"
+  - "FTK Imager"
+  - "ddrescue"
+questions:
+  - messages
+---
+
+## Where it is
+
+- Xbox and Xbox 360: FATX partitions on the hard disk
+- `Xbox 360: Content/` (profiles and saves by profile ID)
+- Xbox One and later: encrypted disk. Use the console's own menus
+- Microsoft account and Xbox network records
+
+## Commands
+
+<Command label="Image a removed disk">
+
+```sh
+ddrescue -d -r3 /dev/sdX xbox.img xbox.map
+```
+
+</Command>
+
+FATXplorer mounts FATX disks and images in Windows.
+
+## Caution
+
+The first Xbox locks its disk with an ATA password tied to the console.

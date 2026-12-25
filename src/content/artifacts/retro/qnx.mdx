@@ -1,0 +1,47 @@
+---
+title: "QNX"
+system: retro
+category: "Workstations and minicomputers"
+order: 9
+versions: "QNX 4, 6 (Neutrino), 7 and 8, often in vehicles and industrial or medical devices"
+shows: "Files, settings and system logs."
+tools:
+  - "Built-in commands"
+  - "X-Ways Forensics"
+---
+
+## Where it is
+
+- QNX4 and QNX6 (Power-Safe) partitions
+- `/etc/ and /var/log/`
+- Log buffers in memory (slogger and slogger2)
+
+## Commands
+
+<Command label="Mount an image (Linux)">
+
+```sh
+mount -t qnx6 -o ro,loop part.img /mnt/qnx
+```
+
+</Command>
+
+<Command label="Read logs (live)">
+
+```sh
+slog2info
+```
+
+</Command>
+
+<Command label="Read older logs (live)">
+
+```sh
+sloginfo
+```
+
+</Command>
+
+## Caution
+
+Forensic tool support for QNX file systems is patchy. The slog buffers are lost at power-off.

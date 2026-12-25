@@ -1,0 +1,48 @@
+---
+title: "Launch agents and daemons"
+system: macos
+category: "Persistence"
+order: 25
+versions: "Mac OS X 10.4 to 26"
+shows: "Programs started at boot or logon. The most common persistence method on macOS."
+tools:
+  - "KnockKnock"
+  - "launchctl"
+  - "plutil"
+  - "mac_apt"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `/Library/LaunchDaemons/*.plist`
+- `/Library/LaunchAgents/*.plist`
+- `~/Library/LaunchAgents/*.plist`
+- `/System/Library/LaunchDaemons/ and /System/Library/LaunchAgents/`
+
+## Commands
+
+<Command label="List live">
+
+```sh
+sudo launchctl print system
+```
+
+</Command>
+
+<Command label="Read">
+
+```sh
+plutil -p /Library/LaunchDaemons/com.example.plist
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+python3 mac_apt.py -o out -c E01 image.E01 AUTOSTART
+```
+
+</Command>

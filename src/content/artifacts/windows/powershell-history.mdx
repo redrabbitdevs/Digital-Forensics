@@ -1,0 +1,36 @@
+---
+title: "PowerShell history"
+system: windows
+category: "Command line and scripting"
+order: 60
+versions: "10, 11 and any system with PSReadLine"
+shows: "Commands typed in interactive PowerShell, by user, in plain text without timestamps."
+tools:
+  - "PowerShell"
+  - "Dissect"
+  - "Text editor"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `%APPDATA%\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt`
+
+## Commands
+
+<Command label="Read live (PowerShell)">
+
+```powershell
+Get-Content (Get-PSReadLineOption).HistorySavePath
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f powershell_history image.E01
+```
+
+</Command>

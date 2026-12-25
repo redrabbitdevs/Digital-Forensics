@@ -1,0 +1,41 @@
+---
+title: "Sailfish OS, Ubuntu Touch, MeeGo and Maemo"
+system: oldmobile
+category: "Other phone and tablet systems"
+order: 12
+versions: "Nokia N900 and N9, Jolla phones, Ubuntu phones and ports"
+shows: "Calls, messages, contacts and ordinary Linux logs and files."
+tools:
+  - "DB Browser for SQLite"
+  - "The Sleuth Kit"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `Sailfish: ~/.local/share/commhistory/commhistory.db` (calls and messages)
+- `Sailfish: ~/.local/share/system/privileged/Contacts/` (contacts.db)
+- `All: home folders under /home, plus /var/log`
+
+## Commands
+
+<Command label="Messages and calls">
+
+```sh
+sqlite3 -readonly commhistory.db "SELECT * FROM Events ORDER BY startTime"
+```
+
+</Command>
+
+<Command label="List calls on the phone (Sailfish)">
+
+```sh
+commhistory-tool listcalls
+```
+
+</Command>
+
+## Caution
+
+These are Linux systems, so the Linux entries also apply. Only the Sailfish paths were confirmed online, from its own documentation. Check Ubuntu Touch and Maemo paths on a test device.

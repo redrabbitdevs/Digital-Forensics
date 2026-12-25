@@ -1,0 +1,64 @@
+---
+title: "Mount and inspect images"
+system: common
+category: "Acquisition"
+order: 4
+versions: "All systems"
+shows: "Read-only access to evidence for tools that need normal files."
+tools:
+  - "The Sleuth Kit"
+  - "ewfmount"
+  - "Arsenal Image Mounter"
+  - "qemu-nbd"
+  - "Dissect"
+---
+
+## Where it is
+
+- E01, raw, VMDK, VHDX and QCOW2 images
+
+## Commands
+
+<Command label="Open E01">
+
+```sh
+ewfmount disk01.E01 /mnt/ewf
+```
+
+</Command>
+
+<Command label="List partitions">
+
+```sh
+mmls /mnt/ewf/ewf1
+```
+
+</Command>
+
+<Command label="Mount read-only">
+
+```sh
+sudo mount -o ro,loop,noexec,offset=$((2048*512)) /mnt/ewf/ewf1 /mnt/evidence
+```
+
+</Command>
+
+<Command label="Virtual disk">
+
+```sh
+sudo qemu-nbd --read-only --connect=/dev/nbd0 disk.vmdk
+```
+
+</Command>
+
+<Command label="Interactive shell">
+
+```sh
+target-shell disk01.E01
+```
+
+</Command>
+
+## Caution
+
+Add the norecovery (XFS) or noload (ext4) mount option so the journal is not replayed.

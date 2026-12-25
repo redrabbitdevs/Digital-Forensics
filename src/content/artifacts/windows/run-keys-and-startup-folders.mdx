@@ -1,0 +1,41 @@
+---
+title: "Run keys and Startup folders"
+system: windows
+category: "Persistence"
+order: 54
+versions: "95 to 11"
+shows: "Programs set to start at boot or logon."
+tools:
+  - "Autoruns"
+  - "RECmd"
+  - "RegRipper"
+  - "Dissect"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `SOFTWARE\Microsoft\Windows\CurrentVersion\Run and RunOnce`
+- `SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run`
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Run and RunOnce`
+- `C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp\`
+- `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\`
+
+## Commands
+
+<Command label="Collect everything live">
+
+```powershell
+autorunsc64.exe -accepteula -a * -h -s -c > D:\case\autoruns.csv
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f runkeys image.E01
+```
+
+</Command>

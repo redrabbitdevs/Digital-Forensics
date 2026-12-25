@@ -1,0 +1,37 @@
+---
+title: "Linux environment (Crostini)"
+system: chromeos
+category: "User data"
+order: 6
+versions: "Models since about 2018"
+shows: "A Debian container with its own shell history, logs and files."
+tools:
+  - "vmc"
+  - "Dissect"
+  - "Plaso"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `/home/root/<user-hash>/crosvm/*.img`
+- `Inside the container: /home/<user>/`
+
+## Commands
+
+<Command label="List virtual machines">
+
+```sh
+vmc list
+```
+
+</Command>
+
+<Command label="Export">
+
+```sh
+vmc export termina backup.img
+```
+
+</Command>

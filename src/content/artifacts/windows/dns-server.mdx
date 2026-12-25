@@ -1,0 +1,48 @@
+---
+title: "DNS Server"
+system: windows
+category: "Server roles"
+order: 92
+versions: "Server 2003 and later"
+shows: "Names that computers looked up, and changes to zones and records."
+tools:
+  - "PowerShell"
+  - "EvtxECmd"
+  - "Text editor"
+---
+
+## Where it is
+
+- `C:\Windows\System32\dns\` (zone files and dns.log, if debug logging is on)
+- `C:\Windows\System32\winevt\Logs\Microsoft-Windows-DNSServer%4Audit.evtx`
+- `C:\Windows\System32\winevt\Logs\Microsoft-Windows-DNSServer%4Analytical.etl` (off by default)
+
+## Commands
+
+<Command label="Logging settings (live)">
+
+```powershell
+Get-DnsServerDiagnostics
+```
+
+</Command>
+
+<Command label="Export audit log">
+
+```powershell
+wevtutil epl Microsoft-Windows-DNSServer/Audit D:\case\dns_audit.evtx
+```
+
+</Command>
+
+<Command label="List records (live)">
+
+```powershell
+Get-DnsServerResourceRecord -ZoneName example.com | Export-Csv D:\case\dns_records.csv
+```
+
+</Command>
+
+## Caution
+
+Queries are not logged unless debug or analytical logging was on. Zones stored in Active Directory are in ntds.dit, not in zone files.

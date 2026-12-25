@@ -1,0 +1,27 @@
+---
+title: "Accounts and file sharing"
+system: classicmac
+category: "User activity"
+order: 10
+versions: "System 7 to Mac OS 9 (Multiple Users from 9)"
+shows: "Users, groups and shared folders."
+tools:
+  - "HFSExplorer"
+  - "strings"
+---
+
+## Where it is
+
+- System Folder:Preferences:Users & Groups Data File
+- System Folder:Preferences:File Sharing:
+- Users: (Mac OS 9 Multiple Users)
+
+## Commands
+
+<Command label="Read">
+
+```sh
+strings -a "Users & Groups Data File"
+```
+
+</Command>

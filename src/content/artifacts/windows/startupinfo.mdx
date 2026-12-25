@@ -1,0 +1,27 @@
+---
+title: "StartupInfo"
+system: windows
+category: "Program execution"
+order: 14
+versions: "8 to 11"
+shows: "Processes started in the first 90 seconds after a user logs on, with command line, parent and start time."
+tools:
+  - "Dissect"
+  - "Text editor"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\Windows\System32\wdi\LogFiles\StartupInfo\*.xml`
+
+## Commands
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f startupinfo image.E01
+```
+
+</Command>

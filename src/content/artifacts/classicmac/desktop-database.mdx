@@ -1,0 +1,31 @@
+---
+title: "Desktop database"
+system: classicmac
+category: "Disks and files"
+order: 2
+versions: "System 7 to Mac OS 9 (single Desktop file before)"
+shows: "Applications that have been on the volume, their icons, and Get Info comments. Can include removed programs."
+tools:
+  - "strings"
+  - "HFSExplorer"
+---
+
+## Where it is
+
+- Desktop DB (invisible, volume root)
+- Desktop DF (invisible, volume root)
+- Desktop (System 6 and earlier)
+
+## Commands
+
+<Command label="Copy and read">
+
+```sh
+hcopy -r ":Desktop DF" desktop_df && strings -a desktop_df
+```
+
+</Command>
+
+## Caution
+
+Rebuilding the desktop (Command and Option at start) clears old entries.

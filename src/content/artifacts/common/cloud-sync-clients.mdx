@@ -1,0 +1,40 @@
+---
+title: "Cloud sync clients"
+system: common
+category: "Cloud storage and remote access"
+order: 21
+versions: "Windows, macOS"
+shows: "Files synchronised, account used, deleted and cloud-only files, and activity logs."
+tools:
+  - "OneDriveExplorer"
+  - "SQLECmd"
+  - "DB Browser for SQLite"
+  - "Plaso"
+---
+
+## Where it is
+
+- `OneDrive: %LOCALAPPDATA%\Microsoft\OneDrive\logs\ and settings\`
+- `OneDrive: NTUSER.DAT\Software\Microsoft\OneDrive\Accounts`
+- `Google Drive: %LOCALAPPDATA%\Google\DriveFS\<account>\metadata_sqlite_db`
+- `Dropbox: %LOCALAPPDATA%\Dropbox\info.json and instance1\`
+- `iCloud for Windows: %LOCALAPPDATA%\Apple Inc\`
+- `macOS: ~/Library/Application Support/Google/DriveFS/ and ~/Library/CloudStorage/`
+
+## Commands
+
+<Command label="Parse OneDrive">
+
+```sh
+python OneDriveExplorer.py -d "%LOCALAPPDATA%\Microsoft\OneDrive" --csv out
+```
+
+</Command>
+
+<Command label="Google Drive files">
+
+```sh
+sqlite3 metadata_sqlite_db "SELECT local_title, mime_type, file_size, datetime(modified_date/1000,'unixepoch'), trashed FROM items;"
+```
+
+</Command>

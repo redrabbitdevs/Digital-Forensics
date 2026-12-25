@@ -1,0 +1,26 @@
+---
+title: "Notepad tabs"
+system: windows
+category: "Windows apps and features"
+order: 80
+versions: "11"
+shows: "Text of open and unsaved Notepad tabs, which can include notes, scripts and passwords."
+tools:
+  - "Dissect"
+  - "Windows Notepad Parser"
+---
+
+## Where it is
+
+- `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\TabState\*.bin`
+- `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\WindowState\*.bin`
+
+## Commands
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f windowsnotepad image.E01
+```
+
+</Command>

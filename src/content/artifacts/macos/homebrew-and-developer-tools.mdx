@@ -1,0 +1,40 @@
+---
+title: "Homebrew and developer tools"
+system: macos
+category: "System and network"
+order: 42
+versions: "Macs with Homebrew"
+shows: "Software installed outside the App Store, with install time and whether the user asked for it."
+tools:
+  - "jq"
+  - "Built-in commands"
+---
+
+## Where it is
+
+- `/opt/homebrew/Cellar/*/*/INSTALL_RECEIPT.json` (Apple silicon)
+- `/usr/local/Cellar/*/*/INSTALL_RECEIPT.json` (Intel)
+- `~/Library/Logs/Homebrew/`
+- `~/Library/Caches/Homebrew/`
+
+## Commands
+
+<Command label="Install times">
+
+```sh
+jq -r '[.time, .installed_on_request, input_filename] | @tsv' /opt/homebrew/Cellar/*/*/INSTALL_RECEIPT.json
+```
+
+</Command>
+
+<Command label="List packages (live)">
+
+```sh
+brew list --versions
+```
+
+</Command>
+
+## Caution
+
+Homebrew installs do not appear in InstallHistory.plist.

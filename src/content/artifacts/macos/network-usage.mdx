@@ -1,0 +1,34 @@
+---
+title: "Network usage"
+system: macos
+category: "System and network"
+order: 38
+versions: "Mac OS X 10.7 to 26"
+shows: "Bytes in and out for each process, with first and last seen times."
+tools:
+  - "DB Browser for SQLite"
+  - "mac_apt"
+---
+
+## Where it is
+
+- `/private/var/networkd/netusage.sqlite`
+- `/private/var/networkd/db/netusage.sqlite`
+
+## Commands
+
+<Command label="Live view">
+
+```sh
+nettop -P -L 1
+```
+
+</Command>
+
+<Command label="Read">
+
+```sh
+sqlite3 netusage.sqlite "SELECT datetime(ZFIRSTTIMESTAMP+978307200,'unixepoch'), datetime(ZTIMESTAMP+978307200,'unixepoch'), ZPROCNAME FROM ZPROCESS;"
+```
+
+</Command>

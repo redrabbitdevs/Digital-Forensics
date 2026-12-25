@@ -1,0 +1,42 @@
+---
+title: "FSEvents"
+system: macos
+category: "File system"
+order: 16
+versions: "Mac OS X 10.5 to 26"
+shows: "Creation, change, rename, move and deletion of files and folders, and volume mounts. Can show files that no longer exist."
+tools:
+  - "FSEventsParser"
+  - "mac_apt"
+  - "Plaso"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `/.fseventsd/`
+- `/System/Volumes/Data/.fseventsd/` (10.15 and later)
+- `/Volumes/<name>/.fseventsd/` (external drives)
+
+## Commands
+
+<Command label="Collect">
+
+```sh
+sudo cp -Rp /System/Volumes/Data/.fseventsd /Volumes/case/
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+python3 mac_apt.py -o out -c E01 image.E01 FSEVENTS
+```
+
+</Command>
+
+## Caution
+
+Individual events carry no timestamps. Estimate times from the log file dates and nearby events.

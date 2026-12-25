@@ -1,0 +1,32 @@
+---
+title: "Screen Time"
+system: macos
+category: "Program execution and user activity"
+order: 8
+versions: "macOS 10.15 to 27"
+shows: "App and website use by hour, notifications and device pickups."
+tools:
+  - "mac_apt"
+  - "DB Browser for SQLite"
+  - "APOLLO"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `/private/var/folders/<xx>/<hash>/0/com.apple.ScreenTimeAgent/Store/RMAdminStore-Local.sqlite`
+
+## Commands
+
+<Command label="Locate">
+
+```sh
+sudo find /private/var/folders -name 'RMAdminStore-*.sqlite'
+```
+
+</Command>
+
+## Caution
+
+On macOS 27, open-source tools also read a Biome stream named ScreenTime.AppUsage, which one of them found closest to the totals Apple shows.

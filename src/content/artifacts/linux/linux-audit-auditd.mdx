@@ -1,0 +1,44 @@
+---
+title: "Linux Audit (auditd)"
+system: linux
+category: "Logs"
+order: 6
+versions: "Red Hat family by default, optional elsewhere"
+shows: "System calls, process execution, file access, logons and SELinux denials."
+tools:
+  - "ausearch"
+  - "aureport"
+  - "Plaso"
+  - "Dissect"
+---
+
+## Where it is
+
+- `/var/log/audit/audit.log*`
+- `/etc/audit/rules.d/`
+
+## Commands
+
+<Command label="Program execution">
+
+```sh
+ausearch -i -m EXECVE -if /mnt/evidence/var/log/audit/audit.log
+```
+
+</Command>
+
+<Command label="Summary">
+
+```sh
+aureport -if /mnt/evidence/var/log/audit/audit.log --summary
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f audit image.E01
+```
+
+</Command>

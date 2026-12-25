@@ -1,0 +1,27 @@
+---
+title: "RecentFileCache.bcf"
+system: windows
+category: "Program execution"
+order: 5
+versions: "7, Server 2008 R2"
+shows: "Paths of executables recently seen by the Application Experience service. Predecessor of Amcache."
+tools:
+  - "RecentFileCacheParser"
+  - "Dissect"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\Windows\AppCompat\Programs\RecentFileCache.bcf`
+
+## Commands
+
+<Command label="Parse">
+
+```powershell
+RecentFileCacheParser.exe -f D:\case\RecentFileCache.bcf --csv D:\case\out
+```
+
+</Command>

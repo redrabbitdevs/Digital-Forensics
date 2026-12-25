@@ -1,0 +1,45 @@
+---
+title: "BlackBerry OS"
+system: oldmobile
+category: "BlackBerry"
+order: 3
+versions: "1 to 7.1"
+shows: "Contacts, calls, texts, BlackBerry Messenger, email and browser data."
+tools:
+  - "Elcomsoft Blackberry Backup Explorer"
+  - "MagicBerry"
+  - "Cellebrite Physical Analyzer"
+  - "Oxygen Forensic Detective"
+questions:
+  - web
+  - messages
+---
+
+## Where it is
+
+- `Backup file *.ipd or *.bbb, in the user's Documents folder`
+- Backup databases: Address Book, Phone Call Logs, SMS Messages, Messages, Browser Bookmarks
+- `Media card: \BlackBerry\`
+- `BBThumbs.dat` (thumbnails)
+
+## Commands
+
+<Command label="Open a .bbb file">
+
+```sh
+unzip -l "Backup-(2012-05-01).bbb"
+```
+
+</Command>
+
+<Command label="Find backups on a disk">
+
+```sh
+grep -c "Inter@ctive Pager Backup/Restore File" *.ipd
+```
+
+</Command>
+
+## Caution
+
+A .bbb file is a ZIP container on later desktop versions. Ten wrong passwords wipe the device.

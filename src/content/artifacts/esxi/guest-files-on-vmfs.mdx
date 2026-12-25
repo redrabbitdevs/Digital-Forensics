@@ -1,0 +1,58 @@
+---
+title: "Guest files on VMFS"
+system: esxi
+category: "Virtual machines"
+order: 5
+versions: "ESXi 5 to 9"
+shows: "Complete guest systems, snapshots, saved memory and ransomware traces."
+tools:
+  - "Dissect"
+  - "vmfs6-tools"
+  - "Volatility 3"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `/vmfs/volumes/<datastore>/<vm>/*.vmdk, *.vmx and *.nvram`
+- `/vmfs/volumes/<datastore>/<vm>/*.vmsn and *.vmem`
+- `/vmfs/volumes/<datastore>/<vm>/vmware.log`
+
+## Commands
+
+<Command label="List guests">
+
+```sh
+vim-cmd vmsvc/getallvms
+```
+
+</Command>
+
+<Command label="Running guests">
+
+```sh
+esxcli vm process list
+```
+
+</Command>
+
+<Command label="Take a memory snapshot">
+
+```sh
+vim-cmd vmsvc/snapshot.create <vmid> case1 "evidence" 1 0
+```
+
+</Command>
+
+<Command label="Mount datastore on Linux">
+
+```sh
+vmfs6-fuse /dev/sdb1 /mnt/vmfs
+```
+
+</Command>
+
+## Caution
+
+A snapshot with memory is often the cleanest way to capture a running guest.

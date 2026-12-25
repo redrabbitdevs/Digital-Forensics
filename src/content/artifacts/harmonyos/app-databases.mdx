@@ -1,0 +1,41 @@
+---
+title: "App databases"
+system: harmonyos
+category: "System and apps"
+order: 3
+versions: "HarmonyOS 5 and later"
+shows: "Messages, contacts and app records in SQLite databases, plus small settings files."
+tools:
+  - "DB Browser for SQLite"
+  - "HDC"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/data/app/el2/100/database/<bundle-name>/` (after the user has unlocked the phone)
+- `/data/app/el1/100/database/<bundle-name>/` (available before unlock)
+- `/data/app/el2/100/base/<bundle-name>/` (files and preferences)
+
+## Commands
+
+<Command label="Copy a test app's database">
+
+```sh
+hdc file recv /data/app/el2/100/database/<bundle-name>/ ./db/
+```
+
+</Command>
+
+<Command label="List tables">
+
+```sh
+sqlite3 -readonly app.db ".tables"
+```
+
+</Command>
+
+## Caution
+
+Paths come from developer posts, not a forensic guide. Other apps' data needs root or a commercial extraction. Copy the .db, -wal and -shm files together. Databases can be encrypted.

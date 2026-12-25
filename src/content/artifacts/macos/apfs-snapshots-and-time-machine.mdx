@@ -1,0 +1,59 @@
+---
+title: "APFS snapshots and Time Machine"
+system: macos
+category: "File system"
+order: 22
+versions: "Mac OS X 10.5 to 27 (local APFS snapshots from 10.13)"
+shows: "Earlier versions of files and databases, going back hours to years."
+tools:
+  - "tmutil"
+  - "mac_apt"
+  - "libfsapfs"
+  - "Arsenal Image Mounter"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- APFS volume snapshots
+- `/Library/Preferences/com.apple.TimeMachine.plist`
+- `/Volumes/<backup>/Backups.backupdb/` (HFS+ backups)
+
+## Commands
+
+<Command label="List live">
+
+```sh
+tmutil listlocalsnapshots /
+```
+
+</Command>
+
+<Command label="List backups">
+
+```sh
+tmutil listbackups
+```
+
+</Command>
+
+<Command label="Mount a snapshot">
+
+```sh
+mount_apfs -o ro -s <snapshot-name> /System/Volumes/Data /tmp/snap
+```
+
+</Command>
+
+<Command label="Inspect image">
+
+```sh
+fsapfsinfo -o <offset> image.dd
+```
+
+</Command>
+
+## Caution
+
+macOS 27 cannot connect to AFP shares, so it no longer backs up to a Time Capsule. An old Time Capsule or NAS can still hold backups from earlier versions.

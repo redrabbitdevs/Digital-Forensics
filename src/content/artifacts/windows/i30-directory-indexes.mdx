@@ -1,0 +1,28 @@
+---
+title: "$I30 directory indexes"
+system: windows
+category: "File system"
+order: 34
+versions: "NTFS, all versions"
+shows: "Slack space in folder indexes can hold names, sizes and times of deleted files."
+tools:
+  - "INDXRipper"
+  - "MFTECmd"
+  - "FTK Imager"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `$INDEX_ROOT and $INDEX_ALLOCATION attributes of each folder`
+
+## Commands
+
+<Command label="Parse from image">
+
+```powershell
+INDXRipper.py -o 2048 image.dd out.csv
+```
+
+</Command>

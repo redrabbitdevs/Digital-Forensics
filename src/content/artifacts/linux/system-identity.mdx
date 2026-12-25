@@ -1,0 +1,38 @@
+---
+title: "System identity"
+system: linux
+category: "System and network"
+order: 30
+versions: "All"
+shows: "Distribution, version, host name, time zone and install date."
+tools:
+  - "Dissect"
+  - "stat"
+---
+
+## Where it is
+
+- `/etc/os-release`
+- `/etc/hostname`
+- `/etc/machine-id`
+- `/etc/localtime and /etc/timezone`
+- `/var/log/installer/` (Debian family)
+- `/root/anaconda-ks.cfg` (Red Hat family)
+
+## Commands
+
+<Command label="Summarise image">
+
+```sh
+target-info image.E01
+```
+
+</Command>
+
+<Command label="Likely install date">
+
+```sh
+stat -c '%w %n' /mnt/evidence/lost+found /mnt/evidence/etc/machine-id
+```
+
+</Command>

@@ -1,0 +1,29 @@
+---
+title: "Trash"
+system: macos
+category: "File system"
+order: 21
+versions: "Mac OS X 10.0 to 26"
+shows: "Deleted files still recoverable, by user and volume."
+tools:
+  - "Finder"
+  - "mac_apt"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `~/.Trash/`
+- `/Volumes/<name>/.Trashes/<uid>/`
+- `~/Library/Mobile Documents/com~apple~CloudDocs/.Trash/`
+
+## Commands
+
+<Command label="List">
+
+```sh
+ls -laT ~/.Trash
+```
+
+</Command>

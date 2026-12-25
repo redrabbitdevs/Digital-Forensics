@@ -1,0 +1,50 @@
+---
+title: "Shimcache (AppCompatCache)"
+system: windows
+category: "Program execution"
+order: 3
+versions: "XP to 11, Server 2003 and later"
+shows: "Full path and last-modified time of executables that Windows checked for compatibility. Shows that a file existed on the system, including on removable or network paths."
+tools:
+  - "AppCompatCacheParser"
+  - "RegRipper"
+  - "Volatility 3"
+  - "Dissect"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `SYSTEM\CurrentControlSet\Control\Session Manager\AppCompatCache\AppCompatCache`
+- `SYSTEM\CurrentControlSet\Control\Session Manager\AppCompatibility` (XP)
+
+## Commands
+
+<Command label="Collect">
+
+```powershell
+reg save HKLM\SYSTEM D:\case\SYSTEM
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+AppCompatCacheParser.exe -f D:\case\SYSTEM --csv D:\case\out
+```
+
+</Command>
+
+<Command label="Parse from memory">
+
+```powershell
+vol -f mem.raw windows.shimcachemem
+```
+
+</Command>
+
+## Caution
+
+Written to the registry only at shutdown, so recent entries exist only in memory. On Windows 10 and 11, do not treat an entry as proof of execution. The timestamp is the file's modified time, not a run time.

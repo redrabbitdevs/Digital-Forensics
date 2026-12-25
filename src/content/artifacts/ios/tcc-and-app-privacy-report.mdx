@@ -1,0 +1,29 @@
+---
+title: "TCC and app privacy report"
+system: ios
+category: "System and security"
+order: 32
+versions: "iOS 7 and later (privacy report from iOS 15.2)"
+shows: "Which apps could use the camera, microphone, location and contacts, and when they did."
+tools:
+  - "iLEAPP"
+  - "MVT"
+  - "Plaso"
+questions:
+  - location
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/TCC/TCC.db`
+- App Privacy Report export (NDJSON), from Settings
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 TCC.db "SELECT service, client, auth_value, datetime(last_modified,'unixepoch') FROM access;"
+```
+
+</Command>

@@ -1,0 +1,44 @@
+---
+title: "File History and Windows Backup"
+system: windows
+category: "File and folder access"
+order: 29
+versions: "8 to 11"
+shows: "Dated copies of personal files, with their original paths. Copies can remain after the originals are deleted."
+tools:
+  - "ESEDatabaseView"
+  - "libesedb"
+  - "Plaso"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `%LOCALAPPDATA%\Microsoft\Windows\FileHistory\Configuration\Catalog1.edb`
+- `%LOCALAPPDATA%\Microsoft\Windows\FileHistory\Configuration\Catalog2.edb`
+- `%LOCALAPPDATA%\Microsoft\Windows\FileHistory\Configuration\Config1.xml`
+- `<backup drive>\FileHistory\<user>\<computer>\Data\`
+- `<backup drive>\WindowsImageBackup\` (system image, .vhdx)
+
+## Commands
+
+<Command label="Export tables">
+
+```powershell
+esedbexport -t filehistory Catalog1.edb
+```
+
+</Command>
+
+<Command label="Timeline">
+
+```powershell
+log2timeline.py --parsers esedb/file_history --storage-file fh.plaso Catalog1.edb
+```
+
+</Command>
+
+## Caution
+
+File History is off by default. The backup drive is often a USB disk or network share, so ask for it. Records can hold the USN of the source file, which links them to \$UsnJrnl. Windows settings backup, a separate feature, is on by default for eligible work computers from 26H2.

@@ -1,0 +1,69 @@
+---
+title: "Amcache"
+system: windows
+category: "Program execution"
+order: 4
+versions: "7 (updated) to 11"
+shows: "Path, SHA-1, size, publisher and link date for executables, plus installed programs, drivers and connected devices."
+tools:
+  - "AmcacheParser"
+  - "RegRipper"
+  - "Volatility 3"
+  - "Dissect"
+  - "DB Browser for SQLite"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\Windows\AppCompat\Programs\Amcache.hve`
+- `C:\Windows\AppCompat\Programs\Amcache.hve.LOG1`
+- `C:\Windows\AppCompat\Programs\Amcache.hve.LOG2`
+- `C:\Windows\AppCompat\Programs\Inventory*.db` (SQLite, 26H1 and later)
+
+## Commands
+
+<Command label="Collect (locked file)">
+
+```powershell
+esentutl.exe /y /vss C:\Windows\AppCompat\Programs\Amcache.hve /d D:\case\Amcache.hve
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+AmcacheParser.exe -f D:\case\Amcache.hve -i --csv D:\case\out
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f amcache image.E01
+```
+
+</Command>
+
+<Command label="List the SQLite files (PowerShell)">
+
+```powershell
+Get-ChildItem C:\Windows\AppCompat\Programs\Inventory*.db*
+```
+
+</Command>
+
+<Command label="List tables">
+
+```powershell
+sqlite3 -readonly <copied Inventory file>.db ".tables"
+```
+
+</Command>
+
+## Caution
+
+Shows presence rather than proving execution. The SHA-1 covers only the first 31,457,280 bytes, so it will not match the full hash of larger files. From Windows 11 26H1, most of the inventory is in SQLite files beside the hive, and one report found them on 25H2 as well. Collect the whole folder, with any -wal files, and use AmcacheParser 2026.10 or later. Tools that read only the hive, including Dissect 3.25.1, miss most entries.

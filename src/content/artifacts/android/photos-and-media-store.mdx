@@ -1,0 +1,40 @@
+---
+title: "Photos and media store"
+system: android
+category: "Media, files and web"
+order: 24
+versions: "All"
+shows: "Images, video, downloads, file names, sizes and deleted items."
+tools:
+  - "ALEAPP"
+  - "ExifTool"
+  - "DB Browser for SQLite"
+questions:
+  - location
+---
+
+## Where it is
+
+- `/sdcard/DCIM/, /sdcard/Pictures/ and /sdcard/Download/`
+- `/data/data/com.google.android.providers.media.module/databases/external.db` (10 and later)
+- `/data/data/com.android.providers.media/databases/external.db` (earlier)
+- `/data/data/com.google.android.apps.photos/databases/gphotos0.db`
+- `/data/data/com.sec.android.gallery3d/databases/local.db` (Samsung trash)
+
+## Commands
+
+<Command label="Read live">
+
+```sh
+adb shell content query --uri content://media/external/images/media --projection _data:datetaken:date_added
+```
+
+</Command>
+
+<Command label="Metadata">
+
+```sh
+exiftool -r -csv sdcard/DCIM > media.csv
+```
+
+</Command>

@@ -1,0 +1,42 @@
+---
+title: "Web, database and service logs"
+system: linux
+category: "Logs"
+order: 8
+versions: "All servers"
+shows: "Requests, exploitation attempts, web shell use and database access."
+tools:
+  - "GoAccess"
+  - "lnav"
+  - "grep"
+  - "Plaso"
+  - "Dissect"
+---
+
+## Where it is
+
+- `/var/log/apache2/ or /var/log/httpd/`
+- `/var/log/nginx/`
+- `/var/log/mysql/ and /var/lib/mysql/`
+- `/var/log/postgresql/`
+- `/var/log/samba/`
+- `/var/log/vsftpd.log`
+- `/var/log/mail.log or /var/log/maillog`
+
+## Commands
+
+<Command label="POST requests">
+
+```sh
+zgrep -h '"POST ' /var/log/nginx/access.log* | awk '{print $1,$7}' | sort | uniq -c | sort -rn
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f apache.access,nginx.access image.E01
+```
+
+</Command>

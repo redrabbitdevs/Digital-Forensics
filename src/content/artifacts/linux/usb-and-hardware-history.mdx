@@ -1,0 +1,38 @@
+---
+title: "USB and hardware history"
+system: linux
+category: "System and network"
+order: 34
+versions: "All"
+shows: "Devices connected, with vendor, product and serial number."
+tools:
+  - "usbrip"
+  - "journalctl"
+questions:
+  - usb
+---
+
+## Where it is
+
+- Journal and kernel log messages
+- `/var/log/kern.log* or /var/log/messages*`
+- `/var/lib/usbguard/` (if installed)
+- `/etc/fstab and /run/media/<user>/ or /media/<user>/`
+
+## Commands
+
+<Command label="Search journal">
+
+```sh
+journalctl -k --utc | grep -iE 'usb.*(Product|Manufacturer|SerialNumber)|New USB device'
+```
+
+</Command>
+
+<Command label="Report">
+
+```sh
+usbrip events history
+```
+
+</Command>

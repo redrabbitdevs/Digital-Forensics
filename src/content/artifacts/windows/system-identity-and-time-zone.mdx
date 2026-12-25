@@ -1,0 +1,50 @@
+---
+title: "System identity and time zone"
+system: windows
+category: "Registry and accounts"
+order: 41
+versions: "NT to 11"
+shows: "Computer name, Windows version, install date, time zone and last shutdown. Establish these first so other timestamps can be interpreted."
+tools:
+  - "RegRipper"
+  - "RECmd"
+  - "Dissect"
+---
+
+## Where it is
+
+- `SYSTEM\CurrentControlSet\Control\ComputerName\ComputerName`
+- `SYSTEM\CurrentControlSet\Control\TimeZoneInformation`
+- `SYSTEM\CurrentControlSet\Control\Windows\ShutdownTime`
+- `SOFTWARE\Microsoft\Windows NT\CurrentVersion`
+- `SYSTEM\Select` (which control set is current)
+
+## Commands
+
+<Command label="View live">
+
+```powershell
+systeminfo
+```
+
+</Command>
+
+<Command label="View live">
+
+```powershell
+reg query HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation
+```
+
+</Command>
+
+<Command label="Summarise image">
+
+```powershell
+target-info image.E01
+```
+
+</Command>
+
+## Caution
+
+ProductName still reads Windows 10 on Windows 11, so go by CurrentBuild. Build 22000 or higher is Windows 11.

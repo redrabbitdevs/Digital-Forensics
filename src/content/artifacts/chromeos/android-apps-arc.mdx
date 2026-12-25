@@ -1,0 +1,34 @@
+---
+title: "Android apps (ARC)"
+system: chromeos
+category: "User data"
+order: 5
+versions: "Models with Play Store support"
+shows: "App databases in the same layout as an Android phone."
+tools:
+  - "ALEAPP"
+  - "CLEAPP"
+  - "ADB"
+---
+
+## Where it is
+
+- `/home/root/<user-hash>/android-data/data/`
+
+## Commands
+
+<Command label="Parse">
+
+```sh
+python3 aleapp.py -t fs -i android-data -o out
+```
+
+</Command>
+
+<Command label="Shell into Android">
+
+```sh
+adb connect arc
+```
+
+</Command>

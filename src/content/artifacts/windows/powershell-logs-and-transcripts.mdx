@@ -1,0 +1,45 @@
+---
+title: "PowerShell logs and transcripts"
+system: windows
+category: "Command line and scripting"
+order: 61
+versions: "7 to 11"
+shows: "Script block text as it ran, after de-obfuscation, plus module logging and full session transcripts."
+tools:
+  - "EvtxECmd"
+  - "block-parser"
+  - "Hayabusa"
+  - "Chainsaw"
+  - "Plaso"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `Microsoft-Windows-PowerShell%4Operational.evtx: 4103 module, 4104 script block`
+- `Windows PowerShell.evtx: 400, 403, 600, 800`
+- `PowerShellCore%4Operational.evtx` (PowerShell 7)
+- `%USERPROFILE%\Documents\PowerShell_transcript.*.txt or the folder set by policy`
+
+## Commands
+
+<Command label="Query (PowerShell)">
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-PowerShell/Operational'; Id=4104} | Select-Object TimeCreated,Message
+```
+
+</Command>
+
+<Command label="Decode Base64 found in events">
+
+```powershell
+hayabusa.exe extract-base64 -d D:\case\evtx -o base64.csv
+```
+
+</Command>
+
+## Caution
+
+Suspicious script blocks are logged even when script block logging is not enabled. Attackers used PowerShell 2.0 to avoid these logs. Windows 11 25H2 and later no longer include it.

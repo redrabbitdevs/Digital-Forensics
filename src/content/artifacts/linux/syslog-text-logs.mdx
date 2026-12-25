@@ -1,0 +1,43 @@
+---
+title: "Syslog text logs"
+system: linux
+category: "Logs"
+order: 2
+versions: "All"
+shows: "General system, daemon and kernel messages."
+tools:
+  - "grep"
+  - "lnav"
+  - "Plaso"
+  - "Dissect"
+---
+
+## Where it is
+
+- `/var/log/syslog*` (Debian family)
+- `/var/log/messages*` (Red Hat family)
+- `/var/log/kern.log*`
+- `/var/log/dmesg`
+- `/etc/rsyslog.conf and /etc/rsyslog.d/`
+
+## Commands
+
+<Command label="Search with rotated files">
+
+```sh
+zgrep -h -i "segfault" /var/log/syslog*
+```
+
+</Command>
+
+<Command label="Build timeline">
+
+```sh
+log2timeline.py --parsers text --storage-file out.plaso /mnt/evidence/var/log
+```
+
+</Command>
+
+## Caution
+
+Traditional syslog lines have no year and use local time.

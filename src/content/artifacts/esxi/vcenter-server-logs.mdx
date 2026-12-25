@@ -1,0 +1,39 @@
+---
+title: "vCenter Server logs"
+system: esxi
+category: "Logs"
+order: 2
+versions: "vCenter 6.5 and later"
+shows: "Administrator logons, new accounts and changes across all hosts."
+tools:
+  - "Text editor"
+  - "Plaso"
+  - "UAC"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/var/log/vmware/vpxd/vpxd.log`
+- `/var/log/vmware/sso/`
+- `/var/log/vmware/vsphere-ui/logs/`
+- `/var/log/audit/`
+
+## Commands
+
+<Command label="Build support bundle">
+
+```sh
+vc-support -l
+```
+
+</Command>
+
+<Command label="Failed logons">
+
+```sh
+grep -i "failed" /var/log/vmware/sso/*.log
+```
+
+</Command>

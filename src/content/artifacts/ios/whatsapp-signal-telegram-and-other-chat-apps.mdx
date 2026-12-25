@@ -1,0 +1,41 @@
+---
+title: "WhatsApp, Signal, Telegram and other chat apps"
+system: ios
+category: "Communications"
+order: 8
+versions: "All"
+shows: "Messages, groups, calls and media."
+tools:
+  - "iLEAPP"
+  - "MVT"
+  - "Cellebrite Physical Analyzer"
+  - "Magnet AXIOM"
+  - "Oxygen Forensic Detective"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `WhatsApp: /private/var/mobile/Containers/Shared/AppGroup/<GUID>/ChatStorage.sqlite`
+- `WhatsApp: /private/var/mobile/Containers/Shared/AppGroup/<GUID>/ContactsV2.sqlite`
+- `Signal: /private/var/mobile/Containers/Shared/AppGroup/<GUID>/grdb/signal.sqlite` (encrypted, key in keychain)
+- `Telegram: /private/var/mobile/Containers/Shared/AppGroup/<GUID>/telegram-data/`
+
+## Commands
+
+<Command label="Read WhatsApp">
+
+```sh
+sqlite3 ChatStorage.sqlite "SELECT datetime(ZMESSAGEDATE+978307200,'unixepoch'), ZISFROMME, ZFROMJID, ZTOJID, ZTEXT FROM ZWAMESSAGE ORDER BY ZMESSAGEDATE;"
+```
+
+</Command>
+
+<Command label="Find app folders">
+
+```sh
+find /private/var/mobile/Containers -name '.com.apple.mobile_container_manager.metadata.plist'
+```
+
+</Command>

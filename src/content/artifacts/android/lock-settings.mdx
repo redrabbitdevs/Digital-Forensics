@@ -1,0 +1,33 @@
+---
+title: "Lock settings"
+system: android
+category: "System and security"
+order: 29
+versions: "All"
+shows: "Lock type and stored credential data."
+tools:
+  - "Hashcat"
+  - "Cellebrite UFED"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `/data/system/locksettings.db`
+- `/data/system/gatekeeper.password.key` (6 and later)
+- `/data/system/gesture.key and password.key` (5 and earlier)
+- `/data/system_de/0/spblob/`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 locksettings.db "SELECT name, value FROM locksettings;"
+```
+
+</Command>
+
+## Caution
+
+Only the old gesture.key and password.key files can be attacked offline. Modern devices tie the check to secure hardware.

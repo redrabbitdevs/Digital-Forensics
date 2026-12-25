@@ -1,0 +1,38 @@
+---
+title: "System and service logs"
+system: unix
+category: "Solaris and illumos"
+order: 2
+versions: "Solaris 2.x to 11, illumos"
+shows: "System messages, authentication and services managed by SMF."
+tools:
+  - "UAC"
+  - "svcs"
+  - "Text editor"
+---
+
+## Where it is
+
+- `/var/adm/messages*`
+- `/var/log/syslog and /var/log/authlog`
+- `/var/svc/log/`
+- `/etc/svc/repository.db`
+- `/var/cron/log`
+
+## Commands
+
+<Command label="Services that failed">
+
+```sh
+svcs -xv
+```
+
+</Command>
+
+<Command label="Collect">
+
+```sh
+./uac -p ir_triage /mnt/usb/case
+```
+
+</Command>

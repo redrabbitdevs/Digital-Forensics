@@ -1,0 +1,28 @@
+---
+title: "Contacts and calendar"
+system: ios
+category: "Communications"
+order: 7
+versions: "All"
+shows: "People, recent contacts and appointments."
+tools:
+  - "iLEAPP"
+  - "DB Browser for SQLite"
+  - "MVT"
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/AddressBook/AddressBook.sqlitedb`
+- `/private/var/mobile/Library/AddressBook/AddressBookImages.sqlitedb`
+- `/private/var/mobile/Library/Calendar/Calendar.sqlitedb`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 AddressBook.sqlitedb "SELECT p.First, p.Last, v.value FROM ABPerson p JOIN ABMultiValue v ON p.ROWID=v.record_id;"
+```
+
+</Command>

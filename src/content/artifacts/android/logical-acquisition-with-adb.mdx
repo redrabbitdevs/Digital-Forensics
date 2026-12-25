@@ -1,0 +1,61 @@
+---
+title: "Logical acquisition with ADB"
+system: android
+category: "Acquisition"
+order: 1
+versions: "All, with USB debugging on"
+shows: "Installed apps, shared storage, system state and logs. App databases need a backup, root or a full extraction."
+tools:
+  - "ADB"
+  - "androidqf"
+  - "ALEAPP"
+  - "MVT"
+  - "UFADE"
+---
+
+## Where it is
+
+- `/sdcard/` (/storage/emulated/0/)
+- Output of dumpsys, logcat and content providers
+
+## Commands
+
+<Command label="Device properties">
+
+```sh
+adb shell getprop > getprop.txt
+```
+
+</Command>
+
+<Command label="Copy shared storage">
+
+```sh
+adb pull -a /sdcard/ sdcard/
+```
+
+</Command>
+
+<Command label="List apps with paths and installers">
+
+```sh
+adb shell pm list packages -f -i -U
+```
+
+</Command>
+
+<Command label="Copy an app">
+
+```sh
+adb pull $(adb shell pm path <package> | sed 's/package://') app.apk
+```
+
+</Command>
+
+<Command label="Collect for spyware checks">
+
+```sh
+./androidqf
+```
+
+</Command>

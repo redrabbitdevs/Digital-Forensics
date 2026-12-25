@@ -1,0 +1,55 @@
+---
+title: "systemd services and timers"
+system: linux
+category: "Persistence"
+order: 20
+versions: "Most distributions since about 2015"
+shows: "Programs started at boot, logon or on a schedule."
+tools:
+  - "systemctl"
+  - "Dissect"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `/etc/systemd/system/`
+- `/usr/lib/systemd/system/ or /lib/systemd/system/`
+- `~/.config/systemd/user/`
+- `/run/systemd/system/`
+- `/usr/lib/systemd/system-generators/`
+
+## Commands
+
+<Command label="List live">
+
+```sh
+systemctl list-unit-files --state=enabled
+```
+
+</Command>
+
+<Command label="Timers live">
+
+```sh
+systemctl list-timers --all
+```
+
+</Command>
+
+<Command label="List from image">
+
+```sh
+systemctl --root=/mnt/evidence list-unit-files --state=enabled
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f services image.E01
+```
+
+</Command>

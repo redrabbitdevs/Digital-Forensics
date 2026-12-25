@@ -1,0 +1,28 @@
+---
+title: "Intrusion Logging"
+system: android
+category: "Acquisition"
+order: 5
+versions: "16 (December 2025 update and later), opt-in with Advanced Protection"
+shows: "Security, DNS and connection events kept for forensic use and encrypted for the user."
+tools:
+  - "MVT"
+---
+
+## Where it is
+
+- Settings, Security and privacy, Advanced Protection, Intrusion Logging
+
+## Commands
+
+<Command label="Check downloaded logs">
+
+```sh
+mvt-android check-intrusion-logs --output out <logs>
+```
+
+</Command>
+
+## Caution
+
+Logs are held in the user's Google account and need their help to download and decrypt. Available first on Pixel devices.

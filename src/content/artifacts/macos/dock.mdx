@@ -1,0 +1,27 @@
+---
+title: "Dock"
+system: macos
+category: "Program execution and user activity"
+order: 13
+versions: "Mac OS X 10.0 to 26"
+shows: "Applications and folders kept in the Dock, including recent apps."
+tools:
+  - "plutil"
+  - "mac_apt"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `~/Library/Preferences/com.apple.dock.plist`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+plutil -p ~/Library/Preferences/com.apple.dock.plist
+```
+
+</Command>

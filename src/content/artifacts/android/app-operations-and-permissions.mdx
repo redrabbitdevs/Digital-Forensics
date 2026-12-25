@@ -1,0 +1,37 @@
+---
+title: "App operations and permissions"
+system: android
+category: "Activity"
+order: 17
+versions: "4.3 and later"
+shows: "When apps last used the microphone, camera, location or other permissions."
+tools:
+  - "ADB"
+  - "MVT"
+  - "ALEAPP"
+questions:
+  - location
+---
+
+## Where it is
+
+- `/data/system/appops.xml`
+- `/data/system/appops/` (history, 11 and later)
+
+## Commands
+
+<Command label="Read live">
+
+```sh
+adb shell dumpsys appops > appops.txt
+```
+
+</Command>
+
+<Command label="One app">
+
+```sh
+adb shell appops get <package>
+```
+
+</Command>

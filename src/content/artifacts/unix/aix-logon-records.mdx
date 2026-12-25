@@ -1,0 +1,49 @@
+---
+title: "Logon records"
+system: unix
+category: "AIX"
+order: 5
+versions: "AIX 4 to 7.3"
+shows: "Logons, failed logons and last logon for each user."
+tools:
+  - "last"
+  - "who"
+  - "fwtmp"
+  - "UAC"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/var/adm/wtmp`
+- `/etc/utmp`
+- `/etc/security/failedlogin`
+- `/etc/security/lastlog`
+- `/var/adm/sulog`
+
+## Commands
+
+<Command label="Failed logons">
+
+```sh
+who /etc/security/failedlogin
+```
+
+</Command>
+
+<Command label="Logons">
+
+```sh
+last -f /var/adm/wtmp
+```
+
+</Command>
+
+<Command label="Dump records">
+
+```sh
+/usr/sbin/acct/fwtmp < /var/adm/wtmp
+```
+
+</Command>

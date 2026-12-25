@@ -1,0 +1,37 @@
+---
+title: "Windows Firewall"
+system: windows
+category: "Network and remote access"
+order: 73
+versions: "XP SP2 to 11"
+shows: "Allowed and dropped connections, and rules added by attackers."
+tools:
+  - "Text editor"
+  - "RECmd"
+  - "EvtxECmd"
+  - "Plaso"
+---
+
+## Where it is
+
+- `C:\Windows\System32\LogFiles\Firewall\pfirewall.log` (logging off by default)
+- `SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules`
+- `Microsoft-Windows-Windows Firewall With Advanced Security%4Firewall.evtx: 2004, 2005, 2006`
+
+## Commands
+
+<Command label="List rules live">
+
+```powershell
+netsh advfirewall firewall show rule name=all verbose
+```
+
+</Command>
+
+<Command label="Check logging live">
+
+```powershell
+netsh advfirewall show allprofiles
+```
+
+</Command>

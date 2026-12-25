@@ -1,0 +1,39 @@
+---
+title: "File transfer and admin tools"
+system: common
+category: "Cloud storage and remote access"
+order: 23
+versions: "Windows, macOS, Linux"
+shows: "Servers contacted, accounts used and files moved."
+tools:
+  - "RECmd"
+  - "RegRipper"
+  - "Text editor"
+  - "Dissect"
+---
+
+## Where it is
+
+- `PuTTY: NTUSER.DAT\Software\SimonTatham\PuTTY\Sessions and SshHostKeys`
+- `WinSCP: NTUSER.DAT\Software\Martin Prikryl\WinSCP 2\Sessions`
+- `FileZilla: %APPDATA%\FileZilla\recentservers.xml and sitemanager.xml`
+- `rclone: %APPDATA%\rclone\rclone.conf and ~/.config/rclone/rclone.conf`
+- `7-Zip and WinRAR: NTUSER.DAT\Software\7-Zip\Compression and Software\WinRAR\ArcHistory`
+
+## Commands
+
+<Command label="PuTTY hosts live">
+
+```sh
+reg query HKCU\Software\SimonTatham\PuTTY\SshHostKeys
+```
+
+</Command>
+
+<Command label="rclone remotes">
+
+```sh
+rclone --config rclone.conf listremotes
+```
+
+</Command>

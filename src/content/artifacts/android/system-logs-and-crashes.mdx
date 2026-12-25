@@ -1,0 +1,37 @@
+---
+title: "System logs and crashes"
+system: android
+category: "System and security"
+order: 28
+versions: "All"
+shows: "App activity, crashes and errors in the minutes to hours before collection."
+tools:
+  - "ADB"
+  - "Plaso"
+  - "MVT"
+---
+
+## Where it is
+
+- logcat ring buffers (memory)
+- `/data/system/dropbox/`
+- `/data/tombstones/`
+- `/data/anr/`
+
+## Commands
+
+<Command label="Collect">
+
+```sh
+adb logcat -b all -d -v threadtime,year,UTC > logcat.txt
+```
+
+</Command>
+
+<Command label="Drop box">
+
+```sh
+adb shell dumpsys dropbox --print > dropbox.txt
+```
+
+</Command>

@@ -1,0 +1,28 @@
+---
+title: "Program launch logs"
+system: dos9x
+category: "Windows 95, 98 and Me"
+order: 10
+versions: "98, Me"
+shows: "Programs run and files they loaded, kept by Task Monitor to speed up starts. An ancestor of prefetch."
+tools:
+  - "Text editor"
+  - "strings"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\WINDOWS\APPLOG\APPLOG.IND`
+- `C:\WINDOWS\APPLOG\*.LG?`
+
+## Commands
+
+<Command label="List">
+
+```sh
+strings -a APPLOG.IND
+```
+
+</Command>

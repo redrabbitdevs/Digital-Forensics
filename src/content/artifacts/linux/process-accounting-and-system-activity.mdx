@@ -1,0 +1,39 @@
+---
+title: "Process accounting and system activity"
+system: linux
+category: "Logs"
+order: 9
+versions: "Where acct, sysstat or atop is installed"
+shows: "Commands run by each user, and CPU, disk and network load over time."
+tools:
+  - "lastcomm"
+  - "sar"
+  - "atop"
+  - "Dissect"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `/var/log/account/pacct or /var/account/pacct`
+- `/var/log/sysstat/ or /var/log/sa/`
+- `/var/log/atop/`
+
+## Commands
+
+<Command label="Commands run">
+
+```sh
+lastcomm -f /mnt/evidence/var/log/account/pacct
+```
+
+</Command>
+
+<Command label="Network load">
+
+```sh
+sar -n DEV -f /mnt/evidence/var/log/sysstat/sa15
+```
+
+</Command>

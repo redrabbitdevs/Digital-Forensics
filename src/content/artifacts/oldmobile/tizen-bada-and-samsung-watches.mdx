@@ -1,0 +1,35 @@
+---
+title: "Tizen, Bada and Samsung watches"
+system: oldmobile
+category: "Other phone and tablet systems"
+order: 10
+versions: "Bada 1 to 2, Tizen 2 to 8"
+shows: "Contacts, texts, health and app data."
+tools:
+  - "sdb"
+  - "DB Browser for SQLite"
+  - "Cellebrite UFED"
+---
+
+## Where it is
+
+- `/opt/usr/dbspace/ and /opt/usr/home/owner/`
+- `/opt/usr/media/`
+
+## Commands
+
+<Command label="Open a shell">
+
+```sh
+sdb shell
+```
+
+</Command>
+
+<Command label="Copy">
+
+```sh
+sdb pull /opt/usr/dbspace dbspace/
+```
+
+</Command>

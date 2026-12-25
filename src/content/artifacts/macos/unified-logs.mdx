@@ -1,0 +1,60 @@
+---
+title: "Unified logs"
+system: macos
+category: "Logs"
+order: 1
+versions: "macOS 10.12 to 27"
+shows: "System-wide log of process activity, logons, network changes, USB devices, app launches and more."
+tools:
+  - "log"
+  - "macos-UnifiedLogs"
+  - "mac_apt"
+  - "Plaso"
+questions:
+  - usb
+---
+
+## Where it is
+
+- `/private/var/db/diagnostics/Persist/*.tracev3`
+- `/private/var/db/diagnostics/Special/*.tracev3`
+- `/private/var/db/diagnostics/Signpost/*.tracev3`
+- `/private/var/db/uuidtext/`
+
+## Commands
+
+<Command label="Collect live">
+
+```sh
+sudo log collect --output /Volumes/case/system.logarchive
+```
+
+</Command>
+
+<Command label="Query">
+
+```sh
+log show --archive system.logarchive --info --debug --style ndjson --predicate 'process == "sudo"'
+```
+
+</Command>
+
+<Command label="Query live">
+
+```sh
+log show --last 1d --predicate 'eventMessage CONTAINS "USBMSC"'
+```
+
+</Command>
+
+<Command label="Parse on any platform">
+
+```sh
+unifiedlog_iterator --mode log-archive --input system.logarchive --output out.csv --format csv
+```
+
+</Command>
+
+## Caution
+
+Collect this first. The space for the log has not grown, and one macOS 27 test Mac kept under a day of entries where it once kept about 20 days. Time Machine backups and local snapshots can hold older copies. Private values are masked as \<private\>.

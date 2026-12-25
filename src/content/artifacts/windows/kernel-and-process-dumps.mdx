@@ -1,0 +1,36 @@
+---
+title: "Kernel and process dumps"
+system: windows
+category: "Memory and paging"
+order: 88
+versions: "NT to 11"
+shows: "Memory at the time of a crash or manual dump."
+tools:
+  - "WinDbg"
+  - "Volatility 3"
+  - "ProcDump"
+---
+
+## Where it is
+
+- `C:\Windows\MEMORY.DMP`
+- `C:\Windows\Minidump\*.dmp`
+- `C:\Windows\LiveKernelReports\`
+
+## Commands
+
+<Command label="Dump a process live">
+
+```powershell
+procdump64.exe -accepteula -ma <pid> D:\case\proc.dmp
+```
+
+</Command>
+
+<Command label="Analyse">
+
+```powershell
+vol -f MEMORY.DMP windows.pslist
+```
+
+</Command>

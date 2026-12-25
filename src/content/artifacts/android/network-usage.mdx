@@ -1,0 +1,26 @@
+---
+title: "Network usage"
+system: android
+category: "Location and network"
+order: 23
+versions: "4.0 and later"
+shows: "Bytes sent and received by app."
+tools:
+  - "ADB"
+  - "ALEAPP"
+---
+
+## Where it is
+
+- `/data/misc/apexdata/com.android.tethering/netstats/` (13 and later)
+- `/data/system/netstats/` (earlier)
+
+## Commands
+
+<Command label="Read live">
+
+```sh
+adb shell dumpsys netstats detail > netstats.txt
+```
+
+</Command>

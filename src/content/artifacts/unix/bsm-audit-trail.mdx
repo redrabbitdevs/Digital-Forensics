@@ -1,0 +1,27 @@
+---
+title: "BSM audit trail"
+system: unix
+category: "Solaris and illumos"
+order: 3
+versions: "Solaris 2.3 to 11"
+shows: "Detailed record of logons, commands and file access."
+tools:
+  - "praudit"
+  - "auditreduce"
+  - "Plaso"
+---
+
+## Where it is
+
+- `/var/audit/`
+- `/etc/security/audit_control` (10 and earlier)
+
+## Commands
+
+<Command label="Read one user">
+
+```sh
+auditreduce -u <user> /var/audit/* | praudit
+```
+
+</Command>

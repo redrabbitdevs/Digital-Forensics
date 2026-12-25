@@ -1,0 +1,37 @@
+---
+title: "Device information"
+system: ios
+category: "System and security"
+order: 30
+versions: "All"
+shows: "Model, iOS version, serial number, IMEI, phone number, SIM history and last reset."
+tools:
+  - "libimobiledevice"
+  - "iLEAPP"
+  - "pymobiledevice3"
+---
+
+## Where it is
+
+- `/System/Library/CoreServices/SystemVersion.plist`
+- `/private/var/wireless/Library/Databases/CellularUsage.db`
+- `/private/var/wireless/Library/Preferences/com.apple.commcenter.plist`
+- `/private/var/root/.obliterated` (time of last erase)
+
+## Commands
+
+<Command label="Read live">
+
+```sh
+ideviceinfo
+```
+
+</Command>
+
+<Command label="Read live">
+
+```sh
+pymobiledevice3 usbmux list
+```
+
+</Command>

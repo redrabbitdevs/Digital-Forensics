@@ -1,0 +1,40 @@
+---
+title: "Temporary and hidden locations"
+system: linux
+category: "File system"
+order: 29
+versions: "All"
+shows: "Malware, tools and staged data."
+tools:
+  - "find"
+  - "The Sleuth Kit"
+  - "YARA"
+---
+
+## Where it is
+
+- `/tmp/ and /var/tmp/`
+- `/dev/shm/` (memory only)
+- `/run/user/<uid>/`
+
+## Commands
+
+<Command label="Executables in temporary folders">
+
+```sh
+find /tmp /var/tmp /dev/shm -type f -perm /111 -ls
+```
+
+</Command>
+
+<Command label="Hidden folders">
+
+```sh
+find / -xdev -type d -name '.*' -not -path '/home/*' 2>/dev/null
+```
+
+</Command>
+
+## Caution
+
+Collect /tmp and /dev/shm before shutdown. Both may be held in memory.

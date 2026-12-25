@@ -1,0 +1,46 @@
+---
+title: "Full file system extraction"
+system: ios
+category: "Acquisition"
+order: 2
+versions: "Depends on model, iOS version and exploit support"
+shows: "Everything in a backup plus system logs, app caches, location history, mail, keychain and deleted records."
+tools:
+  - "Magnet GrayKey"
+  - "Cellebrite UFED"
+  - "Elcomsoft iOS Forensic Toolkit"
+  - "UFADE"
+  - "iLEAPP"
+  - "MVT"
+questions:
+  - messages
+  - location
+---
+
+## Where it is
+
+- `/private/var/`
+
+## Commands
+
+<Command label="Parse">
+
+```sh
+python3 ileapp.py -t zip -i ffs.zip -o out
+```
+
+</Command>
+
+<Command label="Check for spyware">
+
+```sh
+mvt-ios check-fs --output out /mnt/ffs
+```
+
+</Command>
+
+Extraction is run from the vendor's own interface or toolkit. Supported models and versions change monthly, so check the vendor list.
+
+## Caution
+
+Boot-ROM flaws cannot be patched on devices already sold. checkm8 covers A5 to A11 chips. usbliter8, published in June 2026, covers A12 and A13 (iPhone XS, XR and 11 families). Neither gives the passcode by itself. On iOS 27.0 to 27.3, Elcomsoft's agent gets app data and some system databases, not the full file system. It needs the passcode, and messages, call logs and the keychain still come from a backup. The iOS 27 recovery menu has its own Wi-Fi support, so keep the device shielded there too.

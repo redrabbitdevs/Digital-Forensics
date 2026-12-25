@@ -1,0 +1,26 @@
+---
+title: "interactionC"
+system: ios
+category: "Activity"
+order: 15
+versions: "iOS 10 and later"
+shows: "Contact with other people across apps, with counts and times."
+tools:
+  - "iLEAPP"
+  - "APOLLO"
+  - "MVT"
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/CoreDuet/People/interactionC.db`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 interactionC.db "SELECT datetime(ZSTARTDATE+978307200,'unixepoch'), ZBUNDLEID, ZDIRECTION FROM ZINTERACTIONS ORDER BY 1;"
+```
+
+</Command>

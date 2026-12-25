@@ -1,0 +1,49 @@
+---
+title: "Full file system or physical image"
+system: android
+category: "Acquisition"
+order: 4
+versions: "Depends on model, chipset, patch level and lock state"
+shows: "All app databases, system records and deleted data."
+tools:
+  - "Cellebrite UFED"
+  - "Magnet GrayKey"
+  - "Oxygen Forensic Detective"
+  - "MSAB XRY"
+  - "ALEAPP"
+---
+
+## Where it is
+
+- `/data/`
+- `Partitions under /dev/block/by-name/`
+
+## Commands
+
+<Command label="Rooted device, file system">
+
+```sh
+adb shell "su -c 'tar -czf - /data'" > data.tar.gz
+```
+
+</Command>
+
+<Command label="Rooted device, partition">
+
+```sh
+adb exec-out "su -c 'dd if=/dev/block/by-name/userdata bs=4M'" > userdata.img
+```
+
+</Command>
+
+<Command label="Parse">
+
+```sh
+python3 aleapp.py -t gz -i data.tar.gz -o out
+```
+
+</Command>
+
+## Caution
+
+File-based encryption (standard from Android 10) means a raw partition image is unreadable without keys. Unlocking the bootloader wipes user data. Use adb exec-out rather than adb shell for binary output on older ADB versions.

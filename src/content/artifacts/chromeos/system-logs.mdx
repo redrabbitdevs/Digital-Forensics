@@ -1,0 +1,39 @@
+---
+title: "System logs"
+system: chromeos
+category: "System"
+order: 7
+versions: "All"
+shows: "Sign-ins, network, USB, updates and errors."
+tools:
+  - "CLEAPP"
+  - "Text editor"
+  - "Plaso"
+questions:
+  - logged-on
+  - usb
+---
+
+## Where it is
+
+- `/var/log/messages`
+- `/var/log/chrome/chrome`
+- `/var/log/ui/ui.LATEST`
+- `/var/log/net.log`
+- `/var/log/secure`
+- `/var/log/audit/audit.log`
+- `/var/log/update_engine.log`
+
+## Commands
+
+<Command label="Sign-in activity">
+
+```sh
+grep -E 'session_manager|cryptohomed' /var/log/messages
+```
+
+</Command>
+
+## Caution
+
+Major logs rotate every 24 hours, with seven copies kept.

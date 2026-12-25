@@ -1,0 +1,67 @@
+---
+title: "Atari ST, Commodore, Apple II, CP/M and others"
+system: retro
+category: "Home and hobby systems"
+order: 13
+versions: "1970s to 1990s"
+shows: "Documents, programs and folder listings."
+tools:
+  - "cpmtools"
+  - "VICE"
+  - "AppleCommander"
+  - "Hatari"
+  - "deark"
+---
+
+## Where it is
+
+- `Atari ST: \AUTO\, \DESKTOP.INF or \NEWDESK.INF`
+- Commodore 1541: track 18 (folder and block map)
+- Apple II: ProDOS or DOS 3.3 catalog (track 17)
+- `CP/M: folder blocks after the system tracks`
+
+## Commands
+
+<Command label="CP/M">
+
+```sh
+cpmls -f <format> -D disk.img
+```
+
+</Command>
+
+<Command label="Commodore">
+
+```sh
+c1541 -attach disk.d64 -list
+```
+
+</Command>
+
+<Command label="Commodore, extract all">
+
+```sh
+c1541 -attach disk.d64 -extract
+```
+
+</Command>
+
+<Command label="Apple II">
+
+```sh
+java -jar AppleCommander-ac.jar -ll disk.dsk
+```
+
+</Command>
+
+<Command label="Atari ST">
+
+```sh
+mdir -/ -i disk.st ::
+```
+
+</Command>
+
+## Caution
+
+Many of these disks have no file dates. CP/M and Commodore keep deleted files until the space is reused.

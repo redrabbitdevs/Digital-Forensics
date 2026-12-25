@@ -1,0 +1,31 @@
+---
+title: "Everything search index"
+system: windows
+category: "File and folder access"
+order: 30
+versions: "Computers with voidtools Everything"
+shows: "Names, paths, sizes and dates of every file on indexed drives when the index was last saved, including drives no longer attached."
+tools:
+  - "Dissect"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `%LOCALAPPDATA%\Everything\Everything.db`
+- `%APPDATA%\Everything\` (settings and search history)
+
+## Commands
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f everything.locate image.E01
+```
+
+</Command>
+
+## Caution
+
+Intruders also carry Everything to find files quickly, so its presence can itself be a lead.

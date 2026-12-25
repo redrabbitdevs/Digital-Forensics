@@ -1,0 +1,66 @@
+---
+title: "FreeBSD"
+system: unix
+category: "BSD"
+order: 10
+versions: "FreeBSD, and products built on it"
+shows: "Logons, authentication, packages and audit records."
+tools:
+  - "last"
+  - "praudit"
+  - "UAC"
+  - "The Sleuth Kit"
+  - "Dissect"
+---
+
+## Where it is
+
+- `/var/log/utx.log and /var/log/utx.lastlogin` (9 and later)
+- `/var/log/wtmp` (8 and earlier)
+- `/var/log/auth.log, /var/log/messages and /var/log/security`
+- `/var/cron/log and /var/cron/tabs/`
+- `/etc/master.passwd and /etc/rc.conf`
+- `/var/db/pkg/local.sqlite`
+- `/var/audit/`
+
+## Commands
+
+<Command label="Logons">
+
+```sh
+last -f /var/log/utx.log
+```
+
+</Command>
+
+<Command label="Raw records">
+
+```sh
+getent utmpx log
+```
+
+</Command>
+
+<Command label="Verify packages">
+
+```sh
+pkg check -s -a
+```
+
+</Command>
+
+<Command label="Audit">
+
+```sh
+praudit /var/audit/current
+```
+
+</Command>
+
+<Command label="Summarise image">
+
+```sh
+target-info freebsd.dd
+```
+
+</Command>

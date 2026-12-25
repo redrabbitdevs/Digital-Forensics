@@ -1,0 +1,28 @@
+---
+title: "Gmail and mail apps"
+system: android
+category: "Communications"
+order: 12
+versions: "All"
+shows: "Email, attachments and accounts."
+tools:
+  - "ALEAPP"
+  - "Cellebrite Physical Analyzer"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/data/data/com.google.android.gm/databases/bigTopDataDB.*`
+- `/data/data/com.google.android.gm/files/downloads/`
+
+## Commands
+
+<Command label="List tables">
+
+```sh
+sqlite3 bigTopDataDB.<id> .tables
+```
+
+</Command>

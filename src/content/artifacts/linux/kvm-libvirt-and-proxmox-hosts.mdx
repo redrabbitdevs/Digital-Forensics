@@ -1,0 +1,60 @@
+---
+title: "KVM, libvirt and Proxmox hosts"
+system: linux
+category: "Containers"
+order: 38
+versions: "Linux virtualisation hosts, Proxmox VE"
+shows: "Guest systems, who started, changed or deleted them, and where their disks are."
+tools:
+  - "Dissect"
+  - "DB Browser for SQLite"
+  - "qemu-img"
+  - "virsh"
+---
+
+## Where it is
+
+- `/etc/libvirt/qemu/*.xml`
+- `/var/log/libvirt/qemu/*.log`
+- `/var/lib/libvirt/images/`
+- `Proxmox: /var/lib/pve-cluster/config.db` (holds /etc/pve)
+- `Proxmox: /var/log/pve/tasks/`
+- `Proxmox: /var/log/pveproxy/access.log`
+
+## Commands
+
+<Command label="List guests (libvirt)">
+
+```sh
+virsh list --all
+```
+
+</Command>
+
+<Command label="List guests (Proxmox)">
+
+```sh
+qm list
+```
+
+</Command>
+
+<Command label="Web actions (Proxmox)">
+
+```sh
+grep -E '"(POST|PUT|DELETE)' /var/log/pveproxy/access.log
+```
+
+</Command>
+
+<Command label="Files in the cluster database">
+
+```sh
+sqlite3 -readonly config.db "SELECT name, datetime(mtime,'unixepoch') FROM tree ORDER BY mtime DESC"
+```
+
+</Command>
+
+## Caution
+
+/etc/pve is built from config.db while Proxmox runs, so it is empty on a dead disk. Read config.db instead.

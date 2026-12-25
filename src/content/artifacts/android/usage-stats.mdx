@@ -1,0 +1,40 @@
+---
+title: "Usage stats"
+system: android
+category: "Activity"
+order: 13
+versions: "5 and later"
+shows: "Apps opened and closed, screen state, device unlock and notifications, for days to years."
+tools:
+  - "ALEAPP"
+  - "ADB"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `/data/system/usagestats/0/` (before 11)
+- `/data/system_ce/0/usagestats/` (11 and later)
+
+## Commands
+
+<Command label="Read live">
+
+```sh
+adb shell dumpsys usagestats > usagestats.txt
+```
+
+</Command>
+
+<Command label="Parse">
+
+```sh
+python3 aleapp.py -t fs -i /mnt/ffs -o out
+```
+
+</Command>
+
+## Caution
+
+XML up to Android 8 and protobuf from Android 9.

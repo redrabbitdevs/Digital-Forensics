@@ -1,0 +1,50 @@
+---
+title: "Prefetch"
+system: windows
+category: "Program execution"
+order: 1
+versions: "XP to 11 (off by default on Server)"
+shows: "Shows that a program ran, how many times, its last run time (last eight from Windows 8), and the files and folders it touched in its first seconds."
+tools:
+  - "PECmd"
+  - "WinPrefetchView"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\Windows\Prefetch\*.pf`
+- `C:\Windows\Prefetch\Layout.ini`
+
+## Commands
+
+<Command label="Collect">
+
+```powershell
+robocopy C:\Windows\Prefetch D:\case\prefetch *.pf /COPY:DAT /DCOPY:T
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+PECmd.exe -d D:\case\prefetch --csv D:\case\out
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f prefetch image.E01
+```
+
+</Command>
+
+## Caution
+
+Files are compressed (MAM) from Windows 10. Kept to 128 files up to Windows 7 and 1,024 from Windows 8. Running tools on a live system creates new prefetch files and can push out old ones.

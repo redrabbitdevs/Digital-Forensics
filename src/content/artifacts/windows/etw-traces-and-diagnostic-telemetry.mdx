@@ -1,0 +1,37 @@
+---
+title: "ETW traces and diagnostic telemetry"
+system: windows
+category: "Event logs"
+order: 53
+versions: "7 to 11"
+shows: "Boot, shutdown, network and diagnostic traces. EventTranscript.db records app use and browsing when diagnostic data viewing is on."
+tools:
+  - "ETWAnalyzer"
+  - "tracerpt"
+  - "DB Browser for SQLite"
+  - "Plaso"
+---
+
+## Where it is
+
+- `C:\Windows\System32\WDI\LogFiles\*.etl`
+- `C:\ProgramData\Microsoft\Diagnosis\ETLLogs\`
+- `C:\ProgramData\Microsoft\Diagnosis\EventTranscript\EventTranscript.db`
+
+## Commands
+
+<Command label="Convert ETL">
+
+```powershell
+tracerpt D:\case\trace.etl -o out.xml -of XML
+```
+
+</Command>
+
+<Command label="Parse transcript">
+
+```powershell
+log2timeline.py --parsers sqlite/windows_eventtranscript --storage-file out.plaso EventTranscript.db
+```
+
+</Command>

@@ -1,0 +1,28 @@
+---
+title: ".DS_Store files"
+system: macos
+category: "File system"
+order: 20
+versions: "Mac OS X 10.0 to 26"
+shows: "Shows a folder was viewed in Finder, and names of items in it, including deleted ones. Trash copies hold original paths."
+tools:
+  - "DSStoreParser"
+  - "ds_store"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `.DS_Store in any folder opened in Finder`
+- `~/.Trash/.DS_Store`
+
+## Commands
+
+<Command label="Find">
+
+```sh
+sudo find /Users -name .DS_Store -ls
+```
+
+</Command>

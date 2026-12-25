@@ -1,0 +1,70 @@
+---
+title: "Host logs"
+system: esxi
+category: "Logs"
+order: 1
+versions: "ESXi 5 to 9"
+shows: "Logons, commands, virtual machine changes and storage or network errors."
+tools:
+  - "UAC"
+  - "Plaso"
+  - "Dissect"
+  - "vm-support"
+---
+
+## Where it is
+
+- `/var/run/log/` (links to /scratch/log/)
+- `/var/run/log/hostd.log` (host agent, VM operations, web logons)
+- `/var/run/log/auth.log` (SSH and shell logons)
+- `/var/run/log/shell.log` (commands typed)
+- `/var/run/log/vpxa.log` (vCenter agent)
+- `/var/run/log/vobd.log` (events)
+- `/var/run/log/vmkernel.log and vmkwarning.log`
+- `/var/run/log/esxupdate.log`
+
+## Commands
+
+<Command label="Build support bundle">
+
+```sh
+vm-support -w /vmfs/volumes/<datastore>
+```
+
+</Command>
+
+<Command label="Commands typed">
+
+```sh
+cat /var/run/log/shell.log
+```
+
+</Command>
+
+<Command label="Logons">
+
+```sh
+grep -hE 'Accepted|Failed|logged in' /var/run/log/auth.log /var/run/log/hostd.log
+```
+
+</Command>
+
+<Command label="Log settings">
+
+```sh
+esxcli system syslog config get
+```
+
+</Command>
+
+<Command label="Collect">
+
+```sh
+./uac -p ir_triage /vmfs/volumes/<datastore>/case
+```
+
+</Command>
+
+## Caution
+
+On hosts started from USB or SD card, logs may be in memory only. Check where /scratch points before a restart.

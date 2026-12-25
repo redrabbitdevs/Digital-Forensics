@@ -1,0 +1,47 @@
+---
+title: "Windows Subsystem for Linux"
+system: windows
+category: "Windows apps and features"
+order: 83
+versions: "10 1607 to 11"
+shows: "A complete Linux file system with its own shell history, logs and tools."
+tools:
+  - "Arsenal Image Mounter"
+  - "7-Zip"
+  - "Dissect"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `%LOCALAPPDATA%\Packages\<distro>\LocalState\ext4.vhdx` (WSL 2)
+- `%LOCALAPPDATA%\wsl\{GUID}\ext4.vhdx` (newer WSL 2 installs)
+- `%LOCALAPPDATA%\Packages\<distro>\LocalState\rootfs\` (WSL 1)
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Lxss`
+
+## Commands
+
+<Command label="List live">
+
+```powershell
+wsl --list --verbose
+```
+
+</Command>
+
+<Command label="Export live">
+
+```powershell
+wsl --export Ubuntu D:\case\ubuntu.tar
+```
+
+</Command>
+
+<Command label="Analyse disk">
+
+```powershell
+target-query -f commandhistory ext4.vhdx
+```
+
+</Command>

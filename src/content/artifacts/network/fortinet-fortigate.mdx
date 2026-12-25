@@ -1,0 +1,74 @@
+---
+title: "Fortinet FortiGate"
+system: network
+category: "Firewalls and VPN gateways"
+order: 4
+versions: "FortiOS 6 and later"
+shows: "Administrator and VPN logons, crashes that can mark exploitation, and changed files or settings."
+tools:
+  - "Text editor"
+  - "Dissect"
+  - "Built-in commands"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- Event, traffic and VPN logs on disk, in memory, or on FortiAnalyzer
+- Configuration backup (.conf)
+- Crash log
+
+## Commands
+
+<Command label="Crash log">
+
+```sh
+diagnose debug crashlog read
+```
+
+</Command>
+
+<Command label="Settings">
+
+```sh
+show full-configuration
+```
+
+</Command>
+
+<Command label="Logs">
+
+```sh
+execute log display
+```
+
+</Command>
+
+<Command label="Support report (super_admin)">
+
+```sh
+execute tac report
+```
+
+</Command>
+
+<Command label="List files (super_admin)">
+
+```sh
+fnsysctl ls -l /bin
+```
+
+</Command>
+
+<Command label="File hashes (some versions)">
+
+```sh
+diagnose sys filesystem hash
+```
+
+</Command>
+
+## Caution
+
+Compare hashes with a clean device of the same model and version. Collect from both units in a high-availability pair. Smaller models keep logs only in memory.

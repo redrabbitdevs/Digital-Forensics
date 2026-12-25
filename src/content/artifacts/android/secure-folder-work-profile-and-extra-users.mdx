@@ -1,0 +1,35 @@
+---
+title: "Secure Folder, work profile and extra users"
+system: android
+category: "System and security"
+order: 31
+versions: "5 and later"
+shows: "Separate copies of apps and data that a quick look can miss."
+tools:
+  - "ADB"
+  - "Cellebrite UFED"
+  - "ALEAPP"
+---
+
+## Where it is
+
+- `/data/user/<id>/` (150 is typical for Samsung Secure Folder, 10 and up for others)
+- `/data/system/users/`
+
+## Commands
+
+<Command label="List users">
+
+```sh
+adb shell pm list users
+```
+
+</Command>
+
+<Command label="Apps for a user">
+
+```sh
+adb shell pm list packages --user <id>
+```
+
+</Command>

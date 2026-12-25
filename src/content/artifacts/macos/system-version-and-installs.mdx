@@ -1,0 +1,50 @@
+---
+title: "System version and installs"
+system: macos
+category: "System and network"
+order: 35
+versions: "Mac OS X 10.0 to 27"
+shows: "macOS version, install dates, and software installed by package or update."
+tools:
+  - "sw_vers"
+  - "pkgutil"
+  - "system_profiler"
+  - "mac_apt"
+---
+
+## Where it is
+
+- `/System/Library/CoreServices/SystemVersion.plist`
+- `/Library/Receipts/InstallHistory.plist`
+- `/private/var/db/receipts/`
+- `/Applications/`
+
+## Commands
+
+<Command label="Version">
+
+```sh
+sw_vers
+```
+
+</Command>
+
+<Command label="Install history">
+
+```sh
+plutil -p /Library/Receipts/InstallHistory.plist
+```
+
+</Command>
+
+<Command label="Installed apps">
+
+```sh
+system_profiler SPApplicationsDataType -xml > apps.plist
+```
+
+</Command>
+
+## Caution
+
+macOS 27 runs only on Apple silicon. An Intel Mac cannot be running anything later than macOS 26.

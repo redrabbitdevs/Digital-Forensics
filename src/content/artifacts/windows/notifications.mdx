@@ -1,0 +1,38 @@
+---
+title: "Notifications"
+system: windows
+category: "Windows apps and features"
+order: 82
+versions: "8 to 11"
+shows: "Toast and tile content, including message previews from chat and mail apps."
+tools:
+  - "DB Browser for SQLite"
+  - "SQLECmd"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `%LOCALAPPDATA%\Microsoft\Windows\Notifications\wpndatabase.db` (10 1607 and later)
+- `%LOCALAPPDATA%\Microsoft\Windows\Notifications\appdb.dat` (8 to 10 1511)
+
+## Commands
+
+<Command label="Read">
+
+```powershell
+sqlite3 wpndatabase.db "SELECT Id, Type, Payload, ArrivalTime FROM Notification;"
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f notifications image.E01
+```
+
+</Command>

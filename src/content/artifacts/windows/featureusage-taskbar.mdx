@@ -1,0 +1,27 @@
+---
+title: "FeatureUsage (taskbar)"
+system: windows
+category: "Program execution"
+order: 10
+versions: "10 1903 to 11"
+shows: "Counts of application launches, focus switches and jump-list views from the taskbar, by user."
+tools:
+  - "Registry Explorer"
+  - "RegRipper"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\FeatureUsage`
+
+## Commands
+
+<Command label="View live">
+
+```powershell
+reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\FeatureUsage /s
+```
+
+</Command>

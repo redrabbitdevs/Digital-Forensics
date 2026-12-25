@@ -1,0 +1,46 @@
+---
+title: "Local user accounts"
+system: macos
+category: "Accounts, security and permissions"
+order: 32
+versions: "Mac OS X 10.5 to 26"
+shows: "Accounts, UID, creation time, password hint and hash, and failed logon count."
+tools:
+  - "dscl"
+  - "plutil"
+  - "mac_apt"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/private/var/db/dslocal/nodes/Default/users/*.plist`
+- `/private/var/db/.AppleSetupDone` (time first setup finished)
+- `/Library/Preferences/com.apple.loginwindow.plist`
+
+## Commands
+
+<Command label="List live">
+
+```sh
+dscl . -list /Users UniqueID
+```
+
+</Command>
+
+<Command label="Read one user">
+
+```sh
+sudo dscl . -read /Users/<user>
+```
+
+</Command>
+
+<Command label="Last user">
+
+```sh
+defaults read /Library/Preferences/com.apple.loginwindow lastUserName
+```
+
+</Command>

@@ -1,0 +1,59 @@
+---
+title: "Internet Explorer and legacy Edge"
+system: common
+category: "Web browsers"
+order: 17
+versions: "Windows 95 to 11"
+shows: "Browsing history and cached files. Also records local files opened in Explorer, even on systems where IE was never used."
+tools:
+  - "BrowsingHistoryView"
+  - "ESEDatabaseView"
+  - "libesedb"
+  - "libmsiecf"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - web
+---
+
+## Where it is
+
+- `%LOCALAPPDATA%\Microsoft\Windows\WebCache\WebCacheV01.dat` (IE 10 and later)
+- `%LOCALAPPDATA%\Microsoft\Windows\History\History.IE5\index.dat` (IE 7 to 9)
+- `C:\Documents and Settings\<user>\Local Settings\History\History.IE5\index.dat` (XP)
+- `%LOCALAPPDATA%\Packages\Microsoft.MicrosoftEdge_8wekyb3d8bbwe\AC\`
+- `NTUSER.DAT\Software\Microsoft\Internet Explorer\TypedURLs`
+
+## Commands
+
+<Command label="Collect (locked file)">
+
+```sh
+esentutl.exe /y /vss %LOCALAPPDATA%\Microsoft\Windows\WebCache\WebCacheV01.dat /d D:\case\WebCacheV01.dat
+```
+
+</Command>
+
+<Command label="Export tables">
+
+```sh
+esedbexport -t webcache WebCacheV01.dat
+```
+
+</Command>
+
+<Command label="Export index.dat">
+
+```sh
+msiecfexport index.dat
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f iexplore.history image.E01
+```
+
+</Command>

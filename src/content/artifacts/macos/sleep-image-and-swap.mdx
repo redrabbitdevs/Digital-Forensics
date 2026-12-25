@@ -1,0 +1,39 @@
+---
+title: "Sleep image and swap"
+system: macos
+category: "Memory"
+order: 53
+versions: "Mac OS X 10.0 to 26"
+shows: "Memory fragments on disk."
+tools:
+  - "bulk_extractor"
+  - "YARA"
+---
+
+## Where it is
+
+- `/private/var/vm/sleepimage`
+- `/private/var/vm/swapfile*`
+- `/System/Volumes/VM/`
+
+## Commands
+
+<Command label="Check hibernation mode">
+
+```sh
+pmset -g | grep hibernate
+```
+
+</Command>
+
+<Command label="Carve">
+
+```sh
+bulk_extractor -o out sleepimage
+```
+
+</Command>
+
+## Caution
+
+Encrypted since 10.7 in most setups. Full memory capture is not generally possible on Apple silicon with standard security settings.

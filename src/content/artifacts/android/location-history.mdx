@@ -1,0 +1,35 @@
+---
+title: "Location history"
+system: android
+category: "Location and network"
+order: 21
+versions: "All"
+shows: "Places visited, routes and searches."
+tools:
+  - "ALEAPP"
+  - "Cellebrite Physical Analyzer"
+  - "Magnet AXIOM"
+questions:
+  - location
+---
+
+## Where it is
+
+- `/data/data/com.google.android.apps.maps/databases/gmm_storage.db`
+- `/data/data/com.google.android.apps.maps/databases/gmm_myplaces.db`
+- `/data/data/com.google.android.gms/databases/` (Google Play services)
+- On-device Timeline (from 2024) in Google Play services storage
+
+## Commands
+
+<Command label="Last known positions live">
+
+```sh
+adb shell dumpsys location > location.txt
+```
+
+</Command>
+
+## Caution
+
+Google moved Timeline from its servers to the device, so server requests now return less.

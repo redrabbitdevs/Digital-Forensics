@@ -1,0 +1,46 @@
+---
+title: "Installed and removed apps"
+system: android
+category: "Activity"
+order: 16
+versions: "All"
+shows: "Apps, install and update times, source and permissions."
+tools:
+  - "ALEAPP"
+  - "ADB"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `/data/system/packages.xml` (binary XML from 12)
+- `/data/system/packages.list`
+- `/data/data/com.android.vending/databases/localappstate.db`
+- `/data/data/com.android.vending/databases/library.db`
+- `/data/data/com.android.vending/databases/frosting.db`
+
+## Commands
+
+<Command label="Details live">
+
+```sh
+adb shell dumpsys package <package>
+```
+
+</Command>
+
+<Command label="Sideloaded apps">
+
+```sh
+adb shell pm list packages -i -3
+```
+
+</Command>
+
+<Command label="Read binary XML">
+
+```sh
+adb shell "su -c 'abx2xml /data/system/packages.xml -'"
+```
+
+</Command>

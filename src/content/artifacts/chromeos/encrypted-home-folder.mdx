@@ -1,0 +1,38 @@
+---
+title: "Encrypted home folder"
+system: chromeos
+category: "User data"
+order: 2
+versions: "All"
+shows: "Everything belonging to one user."
+tools:
+  - "cryptohome"
+  - "tar"
+  - "CLEAPP"
+---
+
+## Where it is
+
+- `/home/.shadow/<user-hash>/` (encrypted storage)
+- `/home/.shadow/<user-hash>/mount/user/` (when signed in)
+- `/home/user/<user-hash>/`
+- `/home/chronos/user/`
+- `/home/root/<user-hash>/`
+
+## Commands
+
+<Command label="Collect while signed in">
+
+```sh
+tar -czf /media/removable/USB/user.tgz /home/chronos/user
+```
+
+</Command>
+
+<Command label="Show mount state">
+
+```sh
+cryptohome --action=status
+```
+
+</Command>

@@ -1,0 +1,51 @@
+---
+title: "Tru64, Ultrix, SCO, SunOS 4 and others"
+system: unix
+category: "Older Unix"
+order: 14
+versions: "1980s to 2000s"
+shows: "The standard Unix records, often in older folders."
+tools:
+  - "The Sleuth Kit"
+  - "strings"
+  - "John the Ripper"
+---
+
+## Where it is
+
+- `/usr/adm/ or /var/adm/` (wtmp, messages, sulog, lastlog, acct)
+- `/etc/passwd` (often with hashes included)
+- `/etc/utmp`
+- `/usr/spool/cron/crontabs/`
+- `/usr/spool/mail/ or /var/spool/mail/`
+- `SCO: /tcb/files/auth/`
+
+## Commands
+
+<Command label="Check file system support">
+
+```sh
+fsstat -f list
+```
+
+</Command>
+
+<Command label="Mount an old UFS disk on Linux">
+
+```sh
+mount -r -t ufs -o ufstype=old /dev/sdb1 /mnt/evidence
+```
+
+</Command>
+
+<Command label="Search raw image">
+
+```sh
+strings -t d disk.dd | grep -i "login"
+```
+
+</Command>
+
+## Caution
+
+wtmp record size and byte order differ from Linux. Parse on the same platform, under emulation, or with a custom structure.

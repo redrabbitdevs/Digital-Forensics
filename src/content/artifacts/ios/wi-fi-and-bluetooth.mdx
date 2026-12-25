@@ -1,0 +1,31 @@
+---
+title: "Wi-Fi and Bluetooth"
+system: ios
+category: "Location"
+order: 25
+versions: "All"
+shows: "Networks joined, with times, and paired or nearby devices."
+tools:
+  - "iLEAPP"
+  - "plutil"
+  - "Plaso"
+questions:
+  - location
+---
+
+## Where it is
+
+- `/private/var/preferences/com.apple.wifi.known-networks.plist`
+- `/private/var/preferences/SystemConfiguration/com.apple.wifi.plist` (older)
+- `/private/var/containers/Shared/SystemGroup/<GUID>/Library/Database/com.apple.MobileBluetooth.ledevices.paired.db`
+- `/private/var/containers/Shared/SystemGroup/<GUID>/Library/Database/com.apple.MobileBluetooth.ledevices.other.db`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+plutil -p com.apple.wifi.known-networks.plist
+```
+
+</Command>

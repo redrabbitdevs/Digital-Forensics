@@ -1,0 +1,39 @@
+---
+title: "Wi-Fi networks"
+system: macos
+category: "System and network"
+order: 36
+versions: "Mac OS X 10.0 to 26"
+shows: "Known networks, when they were added and last joined, and channel or BSSID data."
+tools:
+  - "plutil"
+  - "networksetup"
+  - "mac_apt"
+  - "Plaso"
+questions:
+  - location
+---
+
+## Where it is
+
+- `/Library/Preferences/com.apple.wifi.known-networks.plist` (11 and later)
+- `/Library/Preferences/SystemConfiguration/com.apple.airport.preferences.plist`
+- `/Library/Preferences/SystemConfiguration/NetworkInterfaces.plist`
+
+## Commands
+
+<Command label="List live">
+
+```sh
+networksetup -listpreferredwirelessnetworks en0
+```
+
+</Command>
+
+<Command label="Read">
+
+```sh
+sudo plutil -p /Library/Preferences/com.apple.wifi.known-networks.plist
+```
+
+</Command>

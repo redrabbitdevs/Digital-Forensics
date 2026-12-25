@@ -1,0 +1,32 @@
+---
+title: "Garmin and other GPS devices"
+system: devices
+category: "Watches"
+order: 3
+versions: "Garmin watches, bike computers and sat navs"
+shows: "Routes with position, time, speed and heart rate, and saved places."
+tools:
+  - "GPSBabel"
+  - "ExifTool"
+  - "FTK Imager"
+---
+
+## Where it is
+
+- `GARMIN/Activity/*.fit` (Activities on some models)
+- `Garmin/GPX/*.gpx`
+- Garmin Connect account and phone app
+
+## Commands
+
+<Command label="Convert a track">
+
+```sh
+gpsbabel -i garmin_fit -f activity.fit -o gpx -F activity.gpx
+```
+
+</Command>
+
+## Caution
+
+Many appear as a USB drive or media device. Use a write blocker where one works. Newer models may need the maker's software.

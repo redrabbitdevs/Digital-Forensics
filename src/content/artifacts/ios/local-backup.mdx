@@ -1,0 +1,72 @@
+---
+title: "Local backup"
+system: ios
+category: "Acquisition"
+order: 1
+versions: "iOS and iPadOS, all"
+shows: "Messages, photos, contacts, call history, app data and settings. An encrypted backup also holds passwords, Health, Wi-Fi and Safari data."
+tools:
+  - "libimobiledevice"
+  - "pymobiledevice3"
+  - "UFADE"
+  - "iLEAPP"
+  - "MVT"
+  - "Elcomsoft Phone Breaker"
+questions:
+  - web
+  - messages
+  - location
+---
+
+## Where it is
+
+- `Windows: %APPDATA%\Apple Computer\MobileSync\Backup\<UDID>\`
+- `Windows: %USERPROFILE%\Apple\MobileSync\Backup\<UDID>\` (Microsoft Store version)
+- `macOS: ~/Library/Application Support/MobileSync/Backup/<UDID>/`
+- `Files: Manifest.db, Manifest.plist, Info.plist and Status.plist`
+
+## Commands
+
+<Command label="Turn on encryption">
+
+```sh
+idevicebackup2 -i encryption on
+```
+
+</Command>
+
+<Command label="Back up">
+
+```sh
+idevicebackup2 backup --full /mnt/case/backup
+```
+
+</Command>
+
+<Command label="Decrypt">
+
+```sh
+mvt-ios decrypt-backup -p <password> -d decrypted /mnt/case/backup/<UDID>
+```
+
+</Command>
+
+<Command label="Parse">
+
+```sh
+python3 ileapp.py -t itunes -i /mnt/case/backup/<UDID> -o out
+```
+
+</Command>
+
+<Command label="Find a file in the backup">
+
+```sh
+sqlite3 Manifest.db "SELECT fileID, domain, relativePath FROM Files WHERE relativePath LIKE '%sms.db';"
+```
+
+</Command>
+
+## Caution
+
+Needs an unlocked, trusted device. Setting a backup password changes the device, so record it.

@@ -1,0 +1,28 @@
+---
+title: "$LogFile"
+system: windows
+category: "File system"
+order: 33
+versions: "NT 3.1 to 11 (NTFS)"
+shows: "Transaction log of metadata changes. Covers a short period in fine detail."
+tools:
+  - "LogFileParser"
+  - "NTFS Log Tracker"
+  - "The Sleuth Kit"
+---
+
+## Where it is
+
+- `C:\$LogFile`
+
+## Commands
+
+<Command label="Collect from image">
+
+```powershell
+icat -o 2048 image.dd 2 > LogFile
+```
+
+</Command>
+
+Parse with NTFS Log Tracker (GUI) or LogFileParser.

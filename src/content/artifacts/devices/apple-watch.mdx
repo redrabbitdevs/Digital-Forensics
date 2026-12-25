@@ -1,0 +1,44 @@
+---
+title: "Apple Watch"
+system: devices
+category: "Watches"
+order: 1
+versions: "watchOS 1 and later"
+shows: "Heart rate, workouts, location routes, sleep, messages and notifications shown on the wrist, and when the watch was worn."
+tools:
+  - "Elcomsoft iOS Forensic Toolkit"
+  - "iLEAPP"
+  - "APOLLO"
+  - "Cellebrite Physical Analyzer"
+questions:
+  - messages
+  - location
+---
+
+## Where it is
+
+- `On the paired iPhone: /private/var/mobile/Library/Health/healthdb_secure.sqlite`
+- `On the paired iPhone: /private/var/mobile/Library/Health/healthdb.sqlite` (source\_devices table names the watch)
+- On the watch: media files, sysdiagnose and shared app files
+
+## Commands
+
+<Command label="Which device recorded data">
+
+```sh
+sqlite3 -readonly healthdb.sqlite "SELECT * FROM source_devices"
+```
+
+</Command>
+
+<Command label="Parse the iPhone extraction">
+
+```sh
+python3 ileapp.py -t fs -i extraction/ -o report/
+```
+
+</Command>
+
+## Caution
+
+Elcomsoft reports full extraction up to Series 5 and logical extraction only for later models, using a special adapter. The iPhone needs a full extraction or an encrypted backup to give health data. Keep the watch away from its iPhone.

@@ -1,0 +1,40 @@
+---
+title: "TCC privacy database"
+system: macos
+category: "Accounts, security and permissions"
+order: 30
+versions: "Mac OS X 10.8 to 27"
+shows: "Which apps were allowed or denied access to the camera, microphone, files, screen recording and accessibility."
+tools:
+  - "DB Browser for SQLite"
+  - "mac_apt"
+  - "Plaso"
+---
+
+## Where it is
+
+- `/Library/Application Support/com.apple.TCC/TCC.db`
+- `~/Library/Application Support/com.apple.TCC/TCC.db` (26 and earlier)
+- `/private/var/containers/Data/ProtectedSystem/<UUID>/Data/Library/Application Support/com.apple.TCC/TCC.db` (27, per user)
+
+## Commands
+
+<Command label="Read (11 and later)">
+
+```sh
+sqlite3 TCC.db "SELECT service, client, auth_value, datetime(last_modified,'unixepoch') FROM access ORDER BY last_modified DESC;"
+```
+
+</Command>
+
+<Command label="Find user databases in a mounted image (27)">
+
+```sh
+sudo find /Volumes/image/private/var/containers/Data/ProtectedSystem -name TCC.db
+```
+
+</Command>
+
+## Caution
+
+auth\_value 0 is denied and 2 is allowed. Terminal needs Full Disk Access to read the system database live. On macOS 27, researchers report that even Full Disk Access does not open the user database, so a missing file in the old place is normal. macOS 27 also protects the Application Support folders of some other apps, so check live copies for gaps.

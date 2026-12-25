@@ -1,0 +1,56 @@
+---
+title: "Android TV, Google TV, Fire TV and Chromecast"
+system: devices
+category: "TV and home"
+order: 5
+versions: "Android TV 5 and later, Fire OS, Chromecast with Google TV"
+shows: "Apps used, accounts, viewing activity, network history and sideloaded software."
+tools:
+  - "ADB"
+  - "ALEAPP"
+  - "Android Backup Extractor"
+---
+
+## Where it is
+
+- `/data/data/` (needs root, or adb backup for some apps)
+- `/sdcard/`
+- dumpsys usagestats, wifi and package output
+
+## Commands
+
+<Command label="Connect by network">
+
+```sh
+adb connect <tv-ip>:5555
+```
+
+</Command>
+
+<Command label="Installed apps">
+
+```sh
+adb shell pm list packages -f -i
+```
+
+</Command>
+
+<Command label="Usage">
+
+```sh
+adb shell dumpsys usagestats > usagestats.txt
+```
+
+</Command>
+
+<Command label="Back up app data (older versions)">
+
+```sh
+adb backup -all -shared -f tv.ab
+```
+
+</Command>
+
+## Caution
+
+These devices usually have no lock screen, so ADB can be turned on from the menu. Doing so changes the device, so record it. Android 12 and later limit adb backup.

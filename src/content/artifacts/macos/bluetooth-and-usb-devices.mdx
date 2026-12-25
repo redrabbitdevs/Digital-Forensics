@@ -1,0 +1,38 @@
+---
+title: "Bluetooth and USB devices"
+system: macos
+category: "System and network"
+order: 39
+versions: "Mac OS X 10.0 to 26"
+shows: "Paired devices and connected storage."
+tools:
+  - "system_profiler"
+  - "log"
+  - "mac_apt"
+questions:
+  - usb
+---
+
+## Where it is
+
+- `/Library/Preferences/com.apple.Bluetooth.plist`
+- `/Library/Bluetooth/com.apple.MobileBluetooth.ledevices.paired.db` (12 and later)
+- Unified logs, USBMSC messages (serial, vendor and product ID)
+
+## Commands
+
+<Command label="List live">
+
+```sh
+system_profiler SPUSBDataType SPBluetoothDataType
+```
+
+</Command>
+
+<Command label="USB storage history">
+
+```sh
+log show --predicate 'eventMessage CONTAINS "USBMSC Identifier"'
+```
+
+</Command>

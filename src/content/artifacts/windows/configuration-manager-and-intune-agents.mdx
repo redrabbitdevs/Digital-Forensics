@@ -1,0 +1,53 @@
+---
+title: "Configuration Manager and Intune agents"
+system: windows
+category: "Program execution"
+order: 15
+versions: "Computers managed with Configuration Manager (SCCM) or Intune"
+shows: "Recently used programs with last user, launch count and last run time, plus software, scripts and commands pushed to the computer."
+tools:
+  - "python-cim"
+  - "Plaso"
+  - "Dissect"
+  - "PowerShell"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\Windows\System32\wbem\Repository\OBJECTS.DATA` (CCM\_RecentlyUsedApps)
+- `C:\Windows\CCM\Logs\*.log`
+- `C:\Windows\ccmcache\` (downloaded packages)
+- `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\IntuneManagementExtension*.log`
+- `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AgentExecutor.log`
+
+## Commands
+
+<Command label="Recently used programs (live)">
+
+```powershell
+Get-CimInstance -Namespace root\ccm\SoftwareMeteringAgent -ClassName CCM_RecentlyUsedApps | Export-Csv D:\case\ccm_apps.csv
+```
+
+</Command>
+
+<Command label="Parse Intune logs">
+
+```powershell
+target-query -f intunemanagementextension,agentexecutor image.E01
+```
+
+</Command>
+
+<Command label="Timeline agent logs">
+
+```powershell
+log2timeline.py --parsers text/sccm --storage-file ccm.plaso D:\case\CCM\Logs
+```
+
+</Command>
+
+## Caution
+
+The records are kept on the computer even when the server does not collect them. Old records can be carved from OBJECTS.DATA.

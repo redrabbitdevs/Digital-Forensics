@@ -1,0 +1,35 @@
+---
+title: "PAM and name service settings"
+system: linux
+category: "Accounts and access"
+order: 19
+versions: "All"
+shows: "Changes that allow password capture or logon bypass."
+tools:
+  - "dpkg"
+  - "rpm"
+---
+
+## Where it is
+
+- `/etc/pam.d/`
+- `/lib/security/ or /usr/lib64/security/`
+- `/etc/nsswitch.conf`
+
+## Commands
+
+<Command label="Verify PAM modules, Debian">
+
+```sh
+dpkg --verify libpam-modules
+```
+
+</Command>
+
+<Command label="Recent changes">
+
+```sh
+find /mnt/evidence/etc/pam.d /mnt/evidence/lib/*/security -newermt "2026-01-01" -ls
+```
+
+</Command>

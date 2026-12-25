@@ -1,0 +1,42 @@
+---
+title: "Photos"
+system: ios
+category: "Media and web"
+order: 27
+versions: "All"
+shows: "Images and videos, with location, camera, faces, deletion and sharing state."
+tools:
+  - "iLEAPP"
+  - "ExifTool"
+  - "DB Browser for SQLite"
+questions:
+  - location
+---
+
+## Where it is
+
+- `/private/var/mobile/Media/DCIM/`
+- `/private/var/mobile/Media/PhotoData/Photos.sqlite`
+- `/private/var/mobile/Media/PhotoData/Thumbnails/`
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 Photos.sqlite "SELECT datetime(ZDATECREATED+978307200,'unixepoch'), ZDIRECTORY, ZFILENAME, ZLATITUDE, ZLONGITUDE, ZTRASHEDSTATE FROM ZASSET;"
+```
+
+</Command>
+
+<Command label="Pull live">
+
+```sh
+idevicepair validate && ifuse /mnt/iphone
+```
+
+</Command>
+
+## Caution
+
+The table was named ZGENERICASSET before iOS 14. Deleted items stay for about 30 days. iOS 27 renumbered the join tables, so older album and sharing queries fail or read the wrong table. Use a current iLEAPP.

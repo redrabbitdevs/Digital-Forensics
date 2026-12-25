@@ -1,0 +1,37 @@
+---
+title: "Call log"
+system: android
+category: "Communications"
+order: 8
+versions: "All"
+shows: "Calls, duration, direction and contact name."
+tools:
+  - "ALEAPP"
+  - "DB Browser for SQLite"
+  - "Plaso"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/data/data/com.android.providers.contacts/databases/calllog.db` (7 and later)
+- `/data/data/com.android.providers.contacts/databases/contacts2.db` (earlier)
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 calllog.db "SELECT datetime(date/1000,'unixepoch'), number, duration, type, name FROM calls ORDER BY date;"
+```
+
+</Command>
+
+<Command label="Read live">
+
+```sh
+adb shell content query --uri content://call_log/calls
+```
+
+</Command>

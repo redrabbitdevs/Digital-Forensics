@@ -1,0 +1,42 @@
+---
+title: "Partition tables"
+system: common
+category: "File systems and media"
+order: 9
+versions: "MBR, GPT, Apple Partition Map, BSD disklabel"
+shows: "Disk layout, hidden or deleted partitions and boot code."
+tools:
+  - "The Sleuth Kit"
+  - "TestDisk"
+  - "Dissect"
+---
+
+## Where it is
+
+- Sector 0 (MBR), sector 1 onward and end of disk (GPT)
+
+## Commands
+
+<Command label="List">
+
+```sh
+mmls image.dd
+```
+
+</Command>
+
+<Command label="Recover lost partitions">
+
+```sh
+testdisk image.dd
+```
+
+</Command>
+
+<Command label="View boot sector">
+
+```sh
+xxd -l 512 image.dd
+```
+
+</Command>

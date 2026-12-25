@@ -1,0 +1,47 @@
+---
+title: "Services and drivers"
+system: windows
+category: "Persistence"
+order: 55
+versions: "NT to 11"
+shows: "Installed services and drivers, start type, account and binary path. A common persistence and lateral movement method."
+tools:
+  - "Autoruns"
+  - "RECmd"
+  - "Volatility 3"
+  - "Dissect"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `SYSTEM\CurrentControlSet\Services\`
+- `System.evtx: 7045 service installed, 7036 state change`
+- `Security.evtx: 4697 service installed`
+
+## Commands
+
+<Command label="List live (PowerShell)">
+
+```powershell
+Get-CimInstance Win32_Service | Select-Object Name,StartName,StartMode,PathName
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f services image.E01
+```
+
+</Command>
+
+<Command label="Parse from memory">
+
+```powershell
+vol -f mem.raw windows.svcscan
+```
+
+</Command>

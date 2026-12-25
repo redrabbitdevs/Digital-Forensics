@@ -1,0 +1,27 @@
+---
+title: "Document versions"
+system: macos
+category: "File system"
+order: 23
+versions: "Mac OS X 10.7 to 26"
+shows: "Earlier saved versions of documents from apps such as TextEdit and Pages."
+tools:
+  - "DB Browser for SQLite"
+  - "mac_apt"
+  - "Plaso"
+---
+
+## Where it is
+
+- `/.DocumentRevisions-V100/db-V1/db.sqlite`
+- `/System/Volumes/Data/.DocumentRevisions-V100/`
+
+## Commands
+
+<Command label="List">
+
+```sh
+sudo sqlite3 /System/Volumes/Data/.DocumentRevisions-V100/db-V1/db.sqlite "SELECT file_name, file_path, datetime(file_last_seen,'unixepoch') FROM files;"
+```
+
+</Command>

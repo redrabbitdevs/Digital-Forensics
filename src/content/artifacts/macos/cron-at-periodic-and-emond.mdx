@@ -1,0 +1,30 @@
+---
+title: "Cron, at, periodic and emond"
+system: macos
+category: "Persistence"
+order: 27
+versions: "Mac OS X 10.0 to 26 (emond removed in 13)"
+shows: "Scheduled jobs and event rules."
+tools:
+  - "KnockKnock"
+  - "mac_apt"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `/private/var/at/tabs/`
+- `/private/var/at/jobs/`
+- `/etc/periodic/daily/, weekly/ and monthly/`
+- `/etc/emond.d/rules/`
+
+## Commands
+
+<Command label="List live">
+
+```sh
+sudo ls -la /private/var/at/tabs /private/var/at/jobs
+```
+
+</Command>

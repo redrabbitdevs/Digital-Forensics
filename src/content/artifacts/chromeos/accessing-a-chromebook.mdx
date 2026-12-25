@@ -1,0 +1,47 @@
+---
+title: "Accessing a Chromebook"
+system: chromeos
+category: "Acquisition"
+order: 1
+versions: "All"
+shows: "User data is encrypted for each account, so most access needs the user's password or their Google account."
+tools:
+  - "CLEAPP"
+  - "Magnet AXIOM"
+  - "Text editor"
+---
+
+## Where it is
+
+- Google Takeout and Google legal process
+- Developer mode shell (switching it on wipes the device)
+
+## Commands
+
+<Command label="Shell in developer mode">
+
+```sh
+shell
+```
+
+</Command>
+
+<Command label="Collect logs on a normal device">
+
+```sh
+generate_logs
+```
+
+</Command>
+
+<Command label="Parse">
+
+```sh
+python3 cleapp.py -t tar -i chromebook.tar -o out
+```
+
+</Command>
+
+## Caution
+
+Do not switch on developer mode on evidence: it erases local data. Commands marked for developer mode apply only if it was already on.

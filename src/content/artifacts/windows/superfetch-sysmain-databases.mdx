@@ -1,0 +1,22 @@
+---
+title: "Superfetch / SysMain databases"
+system: windows
+category: "Program execution"
+order: 2
+versions: "Vista to 11"
+shows: "Application launch patterns by user and time of day, which can include programs whose prefetch file is gone."
+tools:
+  - "X-Ways Forensics"
+  - "EnCase"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\Windows\Prefetch\Ag*.db`
+- `C:\Windows\Prefetch\Ag*.db.trx`
+
+## Commands
+
+No widely used command-line parser covers every version. Collect with the prefetch folder and use suite support or manual analysis.

@@ -1,0 +1,50 @@
+---
+title: "UserAssist"
+system: windows
+category: "Program execution"
+order: 8
+versions: "2000 to 11"
+shows: "Programs and shortcuts a user started from the graphical shell, with run count, focus time and last run time."
+tools:
+  - "Registry Explorer"
+  - "RECmd"
+  - "UserAssistView"
+  - "RegRipper"
+  - "Volatility 3"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{GUID}\Count`
+
+## Commands
+
+<Command label="Parse">
+
+```powershell
+RECmd.exe -f D:\case\NTUSER.DAT --kn "Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist"
+```
+
+</Command>
+
+<Command label="Parse from memory">
+
+```powershell
+vol -f mem.raw windows.registry.userassist
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f userassist image.E01
+```
+
+</Command>
+
+## Caution
+
+Value names are ROT13 encoded.

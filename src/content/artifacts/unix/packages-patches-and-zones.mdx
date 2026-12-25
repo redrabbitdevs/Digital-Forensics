@@ -1,0 +1,62 @@
+---
+title: "Packages, patches and zones"
+system: unix
+category: "Solaris and illumos"
+order: 4
+versions: "Solaris 2.x to 11"
+shows: "Installed software, changed system files and virtual zones."
+tools:
+  - "pkgchk"
+  - "pkg"
+  - "zfs"
+  - "UAC"
+---
+
+## Where it is
+
+- `/var/sadm/install/contents`
+- `/var/sadm/pkg/`
+- `/etc/zones/`
+- ZFS pools and snapshots
+
+## Commands
+
+<Command label="Verify files, 10">
+
+```sh
+pkgchk -n
+```
+
+</Command>
+
+<Command label="Verify files, 11">
+
+```sh
+pkg verify
+```
+
+</Command>
+
+<Command label="Zones">
+
+```sh
+zoneadm list -cv
+```
+
+</Command>
+
+<Command label="ZFS changes by time">
+
+```sh
+zpool history -il
+```
+
+</Command>
+
+<Command label="ZFS snapshots">
+
+```sh
+zfs list -t snapshot -o name,creation
+```
+
+</Command>

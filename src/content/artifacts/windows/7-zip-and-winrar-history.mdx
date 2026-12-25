@@ -1,0 +1,42 @@
+---
+title: "7-Zip and WinRAR history"
+system: windows
+category: "File and folder access"
+order: 28
+versions: "Computers with 7-Zip or WinRAR"
+shows: "Archives opened or created and folders extracted to. Useful for showing data being packed for theft."
+tools:
+  - "Registry Explorer"
+  - "RECmd"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `HKCU\Software\7-Zip\Compression\ArcHistory`
+- `HKCU\Software\7-Zip\Extraction\PathHistory`
+- `HKCU\Software\7-Zip\FM` (PanelPath, FolderHistory, CopyHistory)
+- `HKCU\Software\WinRAR\ArcHistory`
+- `HKCU\Software\WinRAR\DialogEditHistory\ArcName`
+- `HKCU\Software\WinRAR\DialogEditHistory\ExtrPath`
+
+## Commands
+
+<Command label="Live">
+
+```powershell
+reg query "HKCU\Software\WinRAR" /s
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f sevenzip,winrar image.E01
+```
+
+</Command>

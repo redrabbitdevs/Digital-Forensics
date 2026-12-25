@@ -1,0 +1,11 @@
+[
+  {"id": "ran", "label": "What ran?"},
+  {"id": "logged-on", "label": "Who logged on?"},
+  {"id": "opened", "label": "What was opened?"},
+  {"id": "deleted", "label": "What was deleted?"},
+  {"id": "usb", "label": "USB devices"},
+  {"id": "persistence", "label": "Persistence"},
+  {"id": "web", "label": "Web history"},
+  {"id": "messages", "label": "Messages and calls"},
+  {"id": "location", "label": "Location"}
+]

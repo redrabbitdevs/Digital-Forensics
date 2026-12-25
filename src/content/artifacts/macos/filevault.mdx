@@ -1,0 +1,49 @@
+---
+title: "FileVault"
+system: macos
+category: "Accounts, security and permissions"
+order: 34
+versions: "Mac OS X 10.3 to 26"
+shows: "Whether the disk is encrypted, and who can unlock it."
+tools:
+  - "fdesetup"
+  - "diskutil"
+  - "libfsapfs"
+  - "Passware Kit"
+  - "Elcomsoft Forensic Disk Decryptor"
+---
+
+## Where it is
+
+- APFS volume keybag
+- `/Library/Preferences/com.apple.fdesetup.plist`
+
+## Commands
+
+<Command label="Status live">
+
+```sh
+fdesetup status
+```
+
+</Command>
+
+<Command label="Users who can unlock">
+
+```sh
+sudo fdesetup list
+```
+
+</Command>
+
+<Command label="APFS layout">
+
+```sh
+diskutil apfs list
+```
+
+</Command>
+
+## Caution
+
+Macs with a T2 chip or Apple silicon encrypt storage in hardware. Removing the storage does not give readable data; image the Mac while running or through share disk mode. Setup turns FileVault on by default from macOS 26.4. The recovery key may be saved in the Passwords app, so look on the owner's other Apple devices too.

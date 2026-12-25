@@ -1,0 +1,41 @@
+---
+title: "IIS and HTTP.sys logs"
+system: windows
+category: "Network and remote access"
+order: 74
+versions: "NT 4 to Server 2025"
+shows: "Web requests, source IP, user agent, URL and status. Primary evidence for web shells and exploitation."
+tools:
+  - "Log Parser"
+  - "Plaso"
+  - "Dissect"
+---
+
+## Where it is
+
+- `C:\inetpub\logs\LogFiles\W3SVC*\*.log`
+- `C:\Windows\System32\LogFiles\W3SVC*\` (IIS 6 and earlier)
+- `C:\Windows\System32\LogFiles\HTTPERR\httperr*.log`
+- `C:\Windows\System32\inetsrv\config\applicationHost.config`
+
+## Commands
+
+<Command label="Top POST targets">
+
+```powershell
+LogParser.exe -i:IISW3C "SELECT cs-uri-stem, COUNT(*) AS Hits FROM u_ex*.log WHERE cs-method='POST' GROUP BY cs-uri-stem ORDER BY Hits DESC"
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f iis image.E01
+```
+
+</Command>
+
+## Caution
+
+IIS log times are UTC by default.

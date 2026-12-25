@@ -1,0 +1,33 @@
+---
+title: "Ivanti Connect Secure (Pulse Secure)"
+system: network
+category: "Firewalls and VPN gateways"
+order: 6
+versions: "Connect Secure and Policy Secure 9, 22 and later"
+shows: "VPN and administrator logons, configuration changes and gaps that can point to log clearing."
+tools:
+  - "Plaso"
+  - "YARA"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/runtime/logs/log.events.vc0`
+- `/runtime/logs/log.access.vc0`
+- `/runtime/logs/log.admin.vc0`
+
+## Commands
+
+<Command label="Parse logs">
+
+```sh
+log2timeline.py --parsers ivanti_vc0 --storage-file ivanti.plaso ./logs/
+```
+
+</Command>
+
+## Caution
+
+Event ADM20599 can show that logs were cleared. Intruders have hidden from the built-in Integrity Checker Tool, so run Ivanti's external one too, but take a snapshot first if the gateway is virtual, because the external tool restarts it.

@@ -1,0 +1,34 @@
+---
+title: "KnowledgeC"
+system: macos
+category: "Program execution and user activity"
+order: 6
+versions: "macOS 10.13 to 12, reduced after 13"
+shows: "App focus time, device lock state, web visits and media use. Around four weeks of history."
+tools:
+  - "APOLLO"
+  - "mac_apt"
+  - "DB Browser for SQLite"
+  - "Plaso"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `~/Library/Application Support/Knowledge/knowledgeC.db`
+- `/private/var/db/CoreDuet/Knowledge/knowledgeC.db`
+
+## Commands
+
+<Command label="App usage">
+
+```sh
+sqlite3 knowledgeC.db "SELECT datetime(ZSTARTDATE+978307200,'unixepoch') s, datetime(ZENDDATE+978307200,'unixepoch') e, ZVALUESTRING FROM ZOBJECT WHERE ZSTREAMNAME='/app/usage' ORDER BY s;"
+```
+
+</Command>
+
+## Caution
+
+Much of this moved to Biome from macOS 13, so parse both. Tools written for macOS 27 still read both.

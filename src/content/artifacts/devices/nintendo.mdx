@@ -1,0 +1,37 @@
+---
+title: "Nintendo"
+system: devices
+category: "Game consoles"
+order: 10
+versions: "Wii, DS, 3DS, Switch and Switch 2"
+shows: "Users, play time, Wi-Fi networks, screenshots, video and, on older systems, browser and message data."
+tools:
+  - "ExifTool"
+  - "FTK Imager"
+questions:
+  - web
+  - messages
+---
+
+## Where it is
+
+- Switch: internal eMMC (encrypted) and microSD card
+- `Switch: Nintendo/Album/` (screenshots and video on microSD)
+- Wii: NAND and SD card
+- 3DS: internal NAND and SD card (Nintendo 3DS/)
+
+## Commands
+
+<Command label="Screenshot details">
+
+```sh
+exiftool -r -csv "Nintendo/Album" > album.csv
+```
+
+</Command>
+
+Reading Switch NAND needs a boot flaw found only in early models. Otherwise examine through the menus and image the card.
+
+## Caution
+
+Screenshot file names hold the date, time and a game code.

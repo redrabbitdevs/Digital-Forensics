@@ -1,0 +1,54 @@
+---
+title: "Windows Search index"
+system: windows
+category: "File and folder access"
+order: 25
+versions: "Vista to 11 (add-on for XP)"
+shows: "Names, paths, dates and extracted text of indexed files, email and browser history, including items since deleted."
+tools:
+  - "SIDR"
+  - "WinSearchDBAnalyzer"
+  - "ESEDatabaseView"
+  - "Dissect"
+questions:
+  - opened
+  - web
+  - messages
+---
+
+## Where it is
+
+- `C:\ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.edb` (up to 10)
+- `C:\ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.db` (11)
+- `C:\ProgramData\Microsoft\Search\Data\Applications\Windows\Windows-gather.db` (11)
+- `%APPDATA%\Microsoft\Search\Data\Applications\S-1-*\` (roaming profiles)
+
+## Commands
+
+<Command label="Collect (locked file)">
+
+```powershell
+esentutl.exe /y /vss C:\ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.edb /d D:\case\Windows.edb
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+sidr.exe -f csv -o D:\case\out D:\case\search
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```powershell
+target-query -f search image.E01
+```
+
+</Command>
+
+## Caution
+
+Windows 11 moved from an ESE database to SQLite.

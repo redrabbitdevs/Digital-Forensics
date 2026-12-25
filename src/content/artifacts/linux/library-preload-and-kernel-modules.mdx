@@ -1,0 +1,56 @@
+---
+title: "Library preload and kernel modules"
+system: linux
+category: "Persistence"
+order: 23
+versions: "All"
+shows: "Rootkits and hooks loaded into programs or the kernel."
+tools:
+  - "Volatility 3"
+  - "chkrootkit"
+  - "rkhunter"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `/etc/ld.so.preload`
+- `/etc/ld.so.conf.d/`
+- `/lib/modules/<version>/`
+- `/etc/modules, /etc/modules-load.d/ and /etc/modprobe.d/`
+- `/proc/modules` (live)
+
+## Commands
+
+<Command label="Check preload">
+
+```sh
+cat /etc/ld.so.preload
+```
+
+</Command>
+
+<Command label="List live">
+
+```sh
+lsmod
+```
+
+</Command>
+
+<Command label="Hidden modules from memory">
+
+```sh
+vol -f mem.lime linux.malware.hidden_modules
+```
+
+</Command>
+
+<Command label="System call hooks from memory">
+
+```sh
+vol -f mem.lime linux.malware.check_syscall
+```
+
+</Command>

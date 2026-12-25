@@ -1,0 +1,51 @@
+---
+title: "Deleted files on FAT"
+system: dos9x
+category: "MS-DOS, PC DOS and DR DOS"
+order: 2
+versions: "DOS 1 to 8"
+shows: "Deleted files, recoverable except for the first letter of the name. DOS 6 could also keep them in a hidden folder."
+tools:
+  - "The Sleuth Kit"
+  - "TestDisk"
+  - "PhotoRec"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- Folder entries starting with byte E5
+- `\SENTRY\` (Delete Sentry, DOS 6)
+- `C:\PCTRACKR.DEL` (Delete Tracker)
+- `C:\MIRROR.FIL` (Mirror)
+
+## Commands
+
+<Command label="List deleted">
+
+```sh
+fls -r -d -p -o 63 disk.dd
+```
+
+</Command>
+
+<Command label="Recover all">
+
+```sh
+tsk_recover -o 63 disk.dd recovered/
+```
+
+</Command>
+
+<Command label="Recover including normal files">
+
+```sh
+tsk_recover -e -o 63 disk.dd recovered/
+```
+
+</Command>
+
+## Caution
+
+Times are local, with two-second steps. Creation and access times do not exist before Windows 95.

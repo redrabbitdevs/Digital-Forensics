@@ -1,0 +1,33 @@
+---
+title: "Apple TV and HomePod"
+system: devices
+category: "TV and home"
+order: 4
+versions: "tvOS 9 and later, HomePod"
+shows: "Usage and system logs, account details, home devices, and signs of who was present."
+tools:
+  - "Elcomsoft iOS Forensic Toolkit"
+  - "iLEAPP"
+  - "macos-UnifiedLogs"
+---
+
+## Where it is
+
+- sysdiagnose archive (about the last 24 hours in detail)
+- Full file system, on models with a boot-ROM flaw
+
+## Commands
+
+<Command label="Read logs from a sysdiagnose (Mac)">
+
+```sh
+log show --archive system_logs.logarchive --info > tv_logs.txt
+```
+
+</Command>
+
+On an Apple TV (4th generation), hold Play/Pause and Volume Down for about six seconds to start a sysdiagnose. HomePod needs an Apple logging profile.
+
+## Caution
+
+Elcomsoft reports full extraction for Apple TV 4K (1st and 2nd generation) and older, and for the first HomePod. There is no passcode, and these devices make no backups.

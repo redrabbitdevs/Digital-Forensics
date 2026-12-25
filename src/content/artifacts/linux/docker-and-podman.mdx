@@ -1,0 +1,62 @@
+---
+title: "Docker and Podman"
+system: linux
+category: "Containers"
+order: 35
+versions: "Hosts running containers"
+shows: "Images, container settings, environment variables, output and changed files."
+tools:
+  - "docker"
+  - "docker-explorer"
+  - "Dissect"
+---
+
+## Where it is
+
+- `/var/lib/docker/containers/<id>/<id>-json.log`
+- `/var/lib/docker/containers/<id>/config.v2.json`
+- `/var/lib/docker/overlay2/` (layers)
+- `/var/lib/containers/storage/ and ~/.local/share/containers/storage/` (Podman)
+- `/etc/docker/daemon.json`
+
+## Commands
+
+<Command label="Changed files live">
+
+```sh
+docker diff <container>
+```
+
+</Command>
+
+<Command label="Export file system">
+
+```sh
+docker export <container> -o container.tar
+```
+
+</Command>
+
+<Command label="Preserve state">
+
+```sh
+docker commit <container> evidence:case1 && docker save evidence:case1 -o image.tar
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f docker image.E01
+```
+
+</Command>
+
+<Command label="List from mounted image">
+
+```sh
+de.py -r /mnt/evidence/var/lib/docker list all_containers
+```
+
+</Command>

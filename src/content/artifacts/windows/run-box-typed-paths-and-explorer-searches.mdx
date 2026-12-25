@@ -1,0 +1,43 @@
+---
+title: "Run box, typed paths and Explorer searches"
+system: windows
+category: "File and folder access"
+order: 21
+versions: "XP to 11"
+shows: "Commands typed in Win+R, paths typed in the Explorer address bar and search terms entered in Explorer. Direct evidence of user intent."
+tools:
+  - "Registry Explorer"
+  - "RECmd"
+  - "RegRipper"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU`
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\TypedPaths` (Vista and later)
+- `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Explorer\WordWheelQuery` (7 and later)
+- `NTUSER.DAT\Software\Microsoft\Search Assistant\ACMru` (XP)
+
+## Commands
+
+<Command label="View live">
+
+```powershell
+reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
+```
+
+</Command>
+
+<Command label="Parse">
+
+```powershell
+rip.exe -r D:\case\NTUSER.DAT -p runmru
+```
+
+</Command>
+
+## Caution
+
+RunMRU is a key check for "ClickFix" social engineering, where a victim pastes a command into Win+R.

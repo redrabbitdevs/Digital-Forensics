@@ -1,0 +1,60 @@
+---
+title: "Logon records (wtmp, btmp, utmp, lastlog)"
+system: linux
+category: "Logs"
+order: 4
+versions: "All until the move to the newer databases"
+shows: "Logons, logoffs, reboots, failed logons and each user's last logon."
+tools:
+  - "last"
+  - "utmpdump"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/var/log/wtmp*`
+- `/var/log/btmp*`
+- `/run/utmp` (also /var/run/utmp)
+- `/var/log/lastlog`
+
+## Commands
+
+<Command label="Logons">
+
+```sh
+last -F -i -f /mnt/evidence/var/log/wtmp
+```
+
+</Command>
+
+<Command label="Failed logons">
+
+```sh
+lastb -F -f /mnt/evidence/var/log/btmp
+```
+
+</Command>
+
+<Command label="Raw records">
+
+```sh
+utmpdump /mnt/evidence/var/log/wtmp
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f wtmp,btmp,lastlog image.E01
+```
+
+</Command>
+
+## Caution
+
+Gaps or zeroed records can show tampering.

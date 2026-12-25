@@ -1,0 +1,33 @@
+---
+title: "Web and email"
+system: classicmac
+category: "User activity"
+order: 9
+versions: "System 7 to Mac OS 9"
+shows: "History, cache, cookies and mail."
+tools:
+  - "HFSExplorer"
+  - "strings"
+  - "Aid4Mail"
+questions:
+  - web
+  - messages
+---
+
+## Where it is
+
+- System Folder:Preferences:Netscape Users:
+- System Folder:Preferences:Explorer:
+- System Folder:Preferences:MS Internet Cache:
+- System Folder:Eudora Folder:
+- Documents:Microsoft User Data:Identities:
+
+## Commands
+
+<Command label="Search for addresses">
+
+```sh
+bulk_extractor -o out disk.img
+```
+
+</Command>

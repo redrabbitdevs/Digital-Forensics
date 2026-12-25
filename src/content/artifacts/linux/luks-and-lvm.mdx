@@ -1,0 +1,52 @@
+---
+title: "LUKS and LVM"
+system: linux
+category: "File system"
+order: 28
+versions: "All"
+shows: "Whether disks are encrypted, key slots in use and volume layout."
+tools:
+  - "cryptsetup"
+  - "vgchange"
+  - "Hashcat"
+---
+
+## Where it is
+
+- LUKS header at start of partition
+- `/etc/crypttab`
+- `/etc/lvm/backup/ and /etc/lvm/archive/`
+
+## Commands
+
+<Command label="Read header">
+
+```sh
+cryptsetup luksDump /dev/sdb2
+```
+
+</Command>
+
+<Command label="Open read-only">
+
+```sh
+cryptsetup open --readonly /dev/sdb2 evidence
+```
+
+</Command>
+
+<Command label="Activate LVM">
+
+```sh
+vgchange -ay --readonly
+```
+
+</Command>
+
+<Command label="Back up header">
+
+```sh
+cryptsetup luksHeaderBackup /dev/sdb2 --header-backup-file luks.hdr
+```
+
+</Command>

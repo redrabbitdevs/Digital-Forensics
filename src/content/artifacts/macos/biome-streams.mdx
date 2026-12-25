@@ -1,0 +1,45 @@
+---
+title: "Biome streams"
+system: macos
+category: "Program execution and user activity"
+order: 7
+versions: "macOS 12 to 27"
+shows: "App launches, focus, notifications, Safari activity, media, device connections and, from macOS 26, menu selections."
+tools:
+  - "ccl_segb"
+  - "mac_apt"
+  - "iLEAPP"
+  - "Magnet AXIOM"
+questions:
+  - ran
+  - web
+---
+
+## Where it is
+
+- `~/Library/Biome/streams/public/`
+- `~/Library/Biome/streams/restricted/`
+- `/private/var/db/biome/streams/`
+- `~/Library/Biome/streams/restricted/App.MenuItem/local/` (26 and later)
+
+## Commands
+
+<Command label="List streams">
+
+```sh
+sudo find ~/Library/Biome /private/var/db/biome -type f -path '*local*'
+```
+
+</Command>
+
+<Command label="Quick look">
+
+```sh
+strings -a <segb-file> | less
+```
+
+</Command>
+
+## Caution
+
+Files use Apple's SEGB container with protobuf data. The format changed between releases, so check that your tool supports the version.

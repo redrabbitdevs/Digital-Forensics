@@ -1,0 +1,48 @@
+---
+title: "Administrator protection"
+system: windows
+category: "Registry and accounts"
+order: 43
+versions: "11 24H2 and later, where turned on"
+shows: "Which programs a user ran with administrator rights, whether the request was approved, and the hidden administrator account used."
+tools:
+  - "RECmd"
+  - "RegRipper"
+  - "Built-in commands"
+---
+
+## Where it is
+
+- ETW provider Microsoft-Windows-LUA \{93c05d69-51a3-485e-877f-1806a8731346\}: 15031 approved, 15032 denied or failed
+- `SAM\Domains\Account\Users` (hidden account, linked by ShadowAccountBackLinkSid)
+- `SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList`
+
+## Commands
+
+<Command label="Record elevations from now on">
+
+```powershell
+logman start AdminProtectionTrace -p {93c05d69-51a3-485e-877f-1806a8731346} -ets
+```
+
+</Command>
+
+<Command label="Stop recording">
+
+```powershell
+logman stop AdminProtectionTrace -ets
+```
+
+</Command>
+
+<Command label="List profiles">
+
+```powershell
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList" /s /v ProfileImagePath
+```
+
+</Command>
+
+## Caution
+
+The two events are kept only if a trace was already collecting them. Elevated programs run under a separate account with its own profile, so check every profile on the computer, not only the person's own. The hidden account and registry value come from secondary sources. Reports differ on which releases have the feature, so check the computer itself.

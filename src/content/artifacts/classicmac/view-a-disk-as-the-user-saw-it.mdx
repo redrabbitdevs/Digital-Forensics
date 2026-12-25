@@ -1,0 +1,31 @@
+---
+title: "View a disk as the user saw it"
+system: classicmac
+category: "User activity"
+order: 12
+versions: "All"
+shows: "The working desktop and period applications, for documents that no modern program opens."
+tools:
+  - "Basilisk II"
+  - "SheepShaver"
+  - "Mini vMac"
+  - "QEMU"
+---
+
+## Where it is
+
+- Copy of the disk image
+
+## Commands
+
+<Command label="PowerPC, Mac OS 9">
+
+```sh
+qemu-system-ppc -M mac99 -m 256 -hda copy.img -boot c -snapshot
+```
+
+</Command>
+
+## Caution
+
+Always run a copy. Starting the system changes many dates.

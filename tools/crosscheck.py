@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Compare the data files with the source code of open-source forensic tools.
+"""Compare the artifact pages with the source code of open-source forensic tools.
 
-Usage: python3 tools/crosscheck.py REFDIR
+Usage: npm run build, then python3 tools/crosscheck.py REFDIR
 REFDIR holds one unpacked PyPI package per folder: artifacts, dissect.target, plaso, mvt, volatility3.
 Nothing in REFDIR is imported or run; files are only read as text.
 
 1. Lists Dissect functions, Volatility plugins, Plaso parsers and MVT commands that do not exist.
-2. Writes data/crosscheck.json: for each entry, which projects mention the same file or key name.
+2. Writes src/data/crosscheck.json: for each entry, which projects mention the same file or key name.
 """
 import json, pathlib, re, sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import build
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 SOURCES = {"artifacts": "ForensicArtifacts", "plaso": "Plaso", "dissect.target": "Dissect", "mvt": "MVT"}
 GENERIC = {"messages", "history", "preferences", "config", "files", "users", "system", "software", "data", "logs", "group",
@@ -44,7 +43,8 @@ def needles(loc):
 
 
 def main(ref):
-    errors, _, _, entries = build.load()
+    built = (ROOT / "dist/data.js").read_text(encoding="utf-8")
+    entries = json.loads(built[built.index("{"):built.rindex("}") + 1])["entries"]
     text = {label: corpus(ref / name) for name, label in SOURCES.items()}
     dissect = "\n".join(f.read_text(errors="ignore") for f in (ref / "dissect.target").rglob("*.py"))
     funcs = set(re.findall(r"@export[^\n]*(?:\n[^\n]*){0,6}?\n\s+def (\w+)\(", dissect)) | set(re.findall(r'__namespace__ = "(\w+)"', dissect))
@@ -73,7 +73,7 @@ def main(ref):
         hits = [label for label, t in text.items() if any(n in t for n in names)]
         if hits:
             result[e["id"]] = hits
-    (build.DATA / "crosscheck.json").write_text(json.dumps(result, indent=0, sort_keys=True) + "\n")
+    (ROOT / "src/data/crosscheck.json").write_text(json.dumps(result, indent=0, sort_keys=True) + "\n")
     print(f"{len(result)} of {len(entries)} entries share a file or key name with at least one project")
     print("\n".join(bad) or "All checked commands exist")
 

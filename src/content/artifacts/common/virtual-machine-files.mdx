@@ -1,0 +1,52 @@
+---
+title: "Virtual machine files"
+system: common
+category: "Virtual machines and network evidence"
+order: 25
+versions: "VMware, VirtualBox, Hyper-V, Parallels, QEMU"
+shows: "Whole guest systems, with snapshots and saved memory."
+tools:
+  - "Dissect"
+  - "qemu-img"
+  - "Volatility 3"
+  - "FTK Imager"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `VMware: *.vmdk, *.vmx, *.vmem, *.vmsn, *.vmss and vmware.log`
+- `VirtualBox: *.vdi, *.vbox and Logs/VBox.log`
+- `Hyper-V: *.vhdx, *.avhdx, *.vmcx and *.vmrs`
+- `Parallels: *.pvm/*.hdd`
+
+## Commands
+
+<Command label="Convert to raw">
+
+```sh
+qemu-img convert -O raw disk.vmdk disk.dd
+```
+
+</Command>
+
+<Command label="Snapshot memory">
+
+```sh
+vol -f snapshot.vmem windows.pslist
+```
+
+</Command>
+
+<Command label="Summarise guest">
+
+```sh
+target-info guest.vmx
+```
+
+</Command>
+
+## Caution
+
+Keep the .vmsn or .vmss file beside the .vmem file so Volatility can read it.

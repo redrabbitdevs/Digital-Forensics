@@ -1,0 +1,29 @@
+---
+title: "Call history"
+system: ios
+category: "Communications"
+order: 6
+versions: "iOS 8 and later"
+shows: "Phone, FaceTime and some third-party calls, with duration and direction."
+tools:
+  - "iLEAPP"
+  - "DB Browser for SQLite"
+  - "MVT"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/CallHistoryDB/CallHistory.storedata`
+- `/private/var/wireless/Library/CallHistory/call_history.db` (iOS 7 and earlier)
+
+## Commands
+
+<Command label="Read">
+
+```sh
+sqlite3 CallHistory.storedata "SELECT datetime(ZDATE+978307200,'unixepoch'), CAST(ZADDRESS AS TEXT), ZDURATION, ZORIGINATED, ZANSWERED FROM ZCALLRECORD ORDER BY ZDATE;"
+```
+
+</Command>

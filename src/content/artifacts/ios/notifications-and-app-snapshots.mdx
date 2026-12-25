@@ -1,0 +1,26 @@
+---
+title: "Notifications and app snapshots"
+system: ios
+category: "Activity"
+order: 19
+versions: "All"
+shows: "Notification text, and images of app screens taken when the user switched apps."
+tools:
+  - "iLEAPP"
+  - "Cellebrite Physical Analyzer"
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/UserNotifications/`
+- `/private/var/mobile/Containers/Data/Application/<GUID>/Library/SplashBoard/Snapshots/*.ktx`
+
+## Commands
+
+<Command label="Find snapshots">
+
+```sh
+find /mnt/ffs -path '*SplashBoard/Snapshots*' -name '*.ktx'
+```
+
+</Command>

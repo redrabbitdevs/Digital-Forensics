@@ -1,0 +1,36 @@
+---
+title: "PlayStation"
+system: devices
+category: "Game consoles"
+order: 9
+versions: "PlayStation 2 to 5, PSP and Vita"
+shows: "Accounts, friends, messages, trophies with times, browser history, screenshots and video clips."
+tools:
+  - "ddrescue"
+  - "FTK Imager"
+questions:
+  - web
+  - messages
+---
+
+## Where it is
+
+- PS3, PS4 and PS5: internal disk, encrypted with keys in the console
+- PS3 and PS4: backup files on USB storage
+- PlayStation Network account
+
+## Commands
+
+<Command label="Image the disk before use">
+
+```sh
+ddrescue -d -r3 /dev/sdX ps4.img ps4.map
+```
+
+</Command>
+
+Examine through the console's menus, offline, and record each step on video. Work from a cloned disk where the console accepts one.
+
+## Caution
+
+The image cannot be read outside its console. PS5 storage is soldered to the board. Ask Sony for account records.

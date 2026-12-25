@@ -1,0 +1,57 @@
+---
+title: "Files and network in memory"
+system: common
+category: "Memory analysis"
+order: 8
+versions: "Windows, Linux memory images"
+shows: "Open files, cached documents and network connections."
+tools:
+  - "Volatility 3"
+  - "bulk_extractor"
+---
+
+## Where it is
+
+- Memory image
+
+## Commands
+
+<Command label="Connections">
+
+```sh
+vol -f mem.raw windows.netscan
+```
+
+</Command>
+
+<Command label="Find files">
+
+```sh
+vol -f mem.raw windows.filescan
+```
+
+</Command>
+
+<Command label="Extract a file">
+
+```sh
+vol -f mem.raw -o out windows.dumpfiles --virtaddr <address>
+```
+
+</Command>
+
+<Command label="Linux sockets">
+
+```sh
+vol -f mem.lime linux.sockstat
+```
+
+</Command>
+
+<Command label="Carve addresses and email">
+
+```sh
+bulk_extractor -o out mem.raw
+```
+
+</Command>

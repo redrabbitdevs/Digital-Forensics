@@ -1,0 +1,36 @@
+---
+title: "Remote access"
+system: macos
+category: "System and network"
+order: 41
+versions: "Mac OS X 10.2 to 26"
+shows: "Remote Desktop, Screen Sharing and SSH use."
+tools:
+  - "log"
+  - "mac_apt"
+---
+
+## Where it is
+
+- `/private/var/db/RemoteManagement/`
+- `/Library/Preferences/com.apple.RemoteManagement.plist`
+- `~/.ssh/known_hosts and authorized_keys`
+- `~/Library/Containers/com.apple.ScreenSharing/Data/Library/Preferences/com.apple.ScreenSharing.plist`
+
+## Commands
+
+<Command label="SSH status">
+
+```sh
+sudo systemsetup -getremotelogin
+```
+
+</Command>
+
+<Command label="Session activity">
+
+```sh
+log show --last 7d --predicate 'process == "sshd" OR process == "screensharingd"'
+```
+
+</Command>

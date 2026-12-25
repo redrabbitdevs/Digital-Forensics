@@ -1,0 +1,55 @@
+---
+title: "User accounts and privileges"
+system: linux
+category: "Accounts and access"
+order: 17
+versions: "All"
+shows: "Users, groups, password hashes and change dates, and who can use sudo."
+tools:
+  - "Text editor"
+  - "John the Ripper"
+  - "Dissect"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/etc/passwd and /etc/passwd-`
+- `/etc/shadow and /etc/shadow-`
+- `/etc/group and /etc/gshadow`
+- `/etc/sudoers and /etc/sudoers.d/`
+
+## Commands
+
+<Command label="Accounts with UID 0">
+
+```sh
+awk -F: '$3==0' /mnt/evidence/etc/passwd
+```
+
+</Command>
+
+<Command label="Accounts with a shell">
+
+```sh
+grep -vE '(nologin|false)$' /mnt/evidence/etc/passwd
+```
+
+</Command>
+
+<Command label="Compare with backup">
+
+```sh
+diff /mnt/evidence/etc/passwd- /mnt/evidence/etc/passwd
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f users,passwords image.E01
+```
+
+</Command>

@@ -1,0 +1,64 @@
+---
+title: "MikroTik RouterOS"
+system: network
+category: "Routers and switches"
+order: 2
+versions: "RouterOS 6 and 7"
+shows: "Settings, logons, scripts and scheduled jobs, which intruders often add."
+tools:
+  - "Text editor"
+  - "Built-in commands"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- Log buffer in memory, or files on the router if disk logging is on
+- `supout.rif` (support file)
+
+## Commands
+
+<Command label="Settings">
+
+```sh
+/export file=config
+```
+
+</Command>
+
+<Command label="Log">
+
+```sh
+/log print
+```
+
+</Command>
+
+<Command label="Scheduled jobs">
+
+```sh
+/system scheduler print detail
+```
+
+</Command>
+
+<Command label="Scripts">
+
+```sh
+/system script print detail
+```
+
+</Command>
+
+<Command label="Support file">
+
+```sh
+/system sup-output name=supout.rif
+```
+
+</Command>
+
+## Caution
+
+The log is short and is lost at restart unless it is sent elsewhere.

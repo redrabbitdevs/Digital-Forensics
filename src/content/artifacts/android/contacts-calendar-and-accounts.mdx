@@ -1,0 +1,37 @@
+---
+title: "Contacts, calendar and accounts"
+system: android
+category: "Communications"
+order: 9
+versions: "All"
+shows: "People, appointments and the accounts used on the device."
+tools:
+  - "ALEAPP"
+  - "DB Browser for SQLite"
+---
+
+## Where it is
+
+- `/data/data/com.android.providers.contacts/databases/contacts2.db`
+- `/data/data/com.android.providers.calendar/databases/calendar.db`
+- `/data/system_ce/0/accounts_ce.db`
+- `/data/system_de/0/accounts_de.db`
+- `/data/system/users/0/accounts.db` (before 7)
+
+## Commands
+
+<Command label="Accounts live">
+
+```sh
+adb shell dumpsys account
+```
+
+</Command>
+
+<Command label="Read">
+
+```sh
+sqlite3 accounts_ce.db "SELECT name, type FROM accounts;"
+```
+
+</Command>

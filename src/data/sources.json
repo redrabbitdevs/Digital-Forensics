@@ -1,0 +1,390 @@
+{
+  "Reference projects": [
+    [
+      "ForensicArtifacts definitions",
+      "https://github.com/ForensicArtifacts/artifacts"
+    ],
+    [
+      "Plaso",
+      "https://github.com/log2timeline/plaso"
+    ],
+    [
+      "Dissect",
+      "https://github.com/fox-it/dissect"
+    ],
+    [
+      "Mobile Verification Toolkit",
+      "https://docs.mvt.re/"
+    ],
+    [
+      "Volatility 3",
+      "https://github.com/volatilityfoundation/volatility3"
+    ],
+    [
+      "Hindsight",
+      "https://github.com/RyanDFIR/hindsight"
+    ],
+    [
+      "UAC",
+      "https://github.com/tclahr/uac"
+    ],
+    [
+      "Hayabusa 4.0.0 release notes",
+      "https://github.com/Yamato-Security/hayabusa/releases/tag/v4.0.0"
+    ]
+  ],
+  "Windows": [
+    [
+      "Eric Zimmerman's tools: change log",
+      "https://ericzimmerman.github.io/changelog/"
+    ],
+    [
+      "Yamato Security: Amcache in SQLite files",
+      "https://github.com/Yamato-Security/ys-amcache-parser/issues/2"
+    ],
+    [
+      "DLEAPP: Amcache databases on Windows 11 25H2",
+      "https://github.com/abrignoni/DLEAPP/pull/710"
+    ],
+    [
+      "What a Windows 11 feature update does to evidence",
+      "https://alexsta-cybersecurity.com/field-notes/windows-feature-update-evidence/"
+    ],
+    [
+      "Windows feature update forensics",
+      "https://thelocalh0st.com/posts/windows-feature-update-evidence/"
+    ],
+    [
+      "Microsoft: administrator protection",
+      "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/"
+    ],
+    [
+      "Microsoft: features removed from Windows",
+      "https://learn.microsoft.com/en-us/windows/whats-new/removed-features"
+    ],
+    [
+      "Built-in Sysmon in Windows 11",
+      "https://soulbit.nl/en/2026/02/26/sysmon-built-into-windows-11/"
+    ],
+    [
+      "File History database",
+      "https://gtworek.github.io/PSBits/filehistory.html"
+    ],
+    [
+      "Microsoft: Exchange transport logs",
+      "https://learn.microsoft.com/exchange/mail-flow/transport-logs/transport-logs"
+    ],
+    [
+      "AD CS database as evidence",
+      "https://michaelwaterman.nl/2026/03/11/exploring-the-ad-cs-database/"
+    ],
+    [
+      "Microsoft: DNS logging",
+      "https://learn.microsoft.com/windows-server/networking/dns/dns-logging-and-diagnostics"
+    ],
+    [
+      "Microsoft: Windows 11 26H2",
+      "https://learn.microsoft.com/en-us/windows/whats-new/whats-new-windows-11-version-26h2"
+    ],
+    [
+      "Kaspersky: forensic artifacts in Windows 11",
+      "https://securelist.com/forensic-artifacts-in-windows-11/117680/"
+    ],
+    [
+      "Andrea Fortuna: Windows 11 PCA artifact",
+      "https://andreafortuna.org/2026/03/19/windows11-pca-artifact/"
+    ],
+    [
+      "CyberCX: forensic uses of Microsoft Recall",
+      "https://cybercx.com.au/blog/forensic-applications-of-microsoft-recall"
+    ],
+    [
+      "Microsoft: Recall security architecture",
+      "https://blogs.windows.com/windowsexperience/2024/09/27/update-on-recall-security-and-privacy-architecture/"
+    ],
+    [
+      "CapabilityAccessManager.db deep dive",
+      "https://medium.com/@cyber.sundae.dfir/capabilityaccessmanager-db-deep-dive-part-2-e44fd9b92933"
+    ],
+    [
+      "Microsoft: WMIC removal",
+      "https://support.microsoft.com/kb/5067470"
+    ],
+    [
+      "Elcomsoft: BitLocker by default in 24H2",
+      "https://blog.elcomsoft.com/2025/05/forensic-implications-of-bitlocker-by-default-in-windows-11-24h2"
+    ],
+    [
+      "Forensic analysis of a Windows 98 system (GIAC)",
+      "https://www.giac.org/paper/gcfa/136/forensic-analysis-windows-98-system/100127"
+    ]
+  ],
+  "Apple": [
+    [
+      "Eclectic Light: the active log is getting briefer",
+      "https://eclecticlight.co/2026/12/11/the-active-log-is-getting-briefer/"
+    ],
+    [
+      "Wojciech Regula: Application Support protection in macOS 27",
+      "https://wojciechregula.blog/post/golden-gate-appdata-protection/"
+    ],
+    [
+      "Csaba Fitzl: user TCC database move in macOS 27",
+      "https://x.com/theevilbit/status/2066443202479976461"
+    ],
+    [
+      "osquery: background items on macOS 27",
+      "https://github.com/osquery/osquery/issues/9197"
+    ],
+    [
+      "osxphotos: Photos library changes in macOS 27",
+      "https://github.com/RhetTbull/osxphotos/issues/2165"
+    ],
+    [
+      "Messages database layout on macOS 27",
+      "https://github.com/mulatta/imessage-database/pull/1"
+    ],
+    [
+      "Apple: manage FileVault",
+      "https://support.apple.com/guide/deployment/manage-filevault-with-device-management-dep0a2cb7686/web"
+    ],
+    [
+      "MacRumors: macOS 27 and Time Capsule",
+      "https://www.macrumors.com/2026/09/16/macos-27-ends-time-machine-backups-time-capsule/"
+    ],
+    [
+      "Elcomsoft: extraction from iOS 27.3",
+      "https://blog.elcomsoft.com/2026/12/ios-forensic-toolkit-update-new-exploit-broader-coverage-and-ios-27-3-support/"
+    ],
+    [
+      "Elcomsoft: the iOS 27 recovery menu",
+      "https://blog.elcomsoft.com/2026/08/the-ios-27-recovery-menu-what-it-means-for-forensics/"
+    ],
+    [
+      "Elcomsoft: iCloud backups from iOS 27",
+      "https://www.elcomsoft.com/news/892.html"
+    ],
+    [
+      "iLEAPP: reading Photos on iOS 27",
+      "https://github.com/abrignoni/iLEAPP/pull/2811"
+    ],
+    [
+      "Yogesh Khatri: Siri conversations in macOS 27",
+      "http://www.swiftforensics.com/2026/11/siri-app-conversations.html"
+    ],
+    [
+      "Usbliter8 boot-ROM flaw",
+      "https://thehackernews.com/2026/06/unpatchable-usbliter8-exploit-breaks.html"
+    ],
+    [
+      "SANS: FOR518 poster update",
+      "https://www.sans.org/blog/new-for518-mac-and-ios-forensic-analysis-poster-update"
+    ],
+    [
+      "Andrea Fortuna: menu selections in macOS 26",
+      "https://andreafortuna.org/2026/06/13/macos-tahoe-biome-menuitem/"
+    ],
+    [
+      "Mandiant: reviewing macOS unified logs",
+      "https://cloud.google.com/blog/topics/threat-intelligence/reviewing-macos-unified-logs/"
+    ],
+    [
+      "Eclectic Light: background items",
+      "https://eclecticlight.co/2026/02/20/in-the-background-identification/"
+    ],
+    [
+      "Apple: manage login items and background tasks",
+      "https://support.apple.com/guide/deployment/depdca572563"
+    ],
+    [
+      "9to5Mac: notification database move in macOS 15",
+      "https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/"
+    ],
+    [
+      "Elcomsoft: why iPhone data can expire",
+      "https://blog.elcomsoft.com/2025/10/evidence-preservation-why-iphone-data-can-expire/"
+    ],
+    [
+      "Belkasoft: KnowledgeC guide",
+      "https://belkasoft.com/knowledgec-database-forensics-with-belkasoft"
+    ],
+    [
+      "SC Media: iOS 26 and shutdown.log",
+      "https://www.scworld.com/brief/ios-26-erases-key-spyware-detection-logs"
+    ]
+  ],
+  "Android and ChromeOS": [
+    [
+      "Andrea Fortuna: Android pattern of life",
+      "https://andreafortuna.org/2026/04/23/android-pattern-of-life-hidden-artifacts-reconstruct-daily-routine/"
+    ],
+    [
+      "Belkasoft: Android system artifacts",
+      "https://belkasoft.com/android-system-artifacts-forensic-analysis-of-application-usage"
+    ],
+    [
+      "RealityNet: Android forensics references",
+      "https://github.com/RealityNet/Android-Forensics-References"
+    ],
+    [
+      "Google: Intrusion Logging",
+      "https://support.google.com/android/answer/16927813"
+    ],
+    [
+      "Amnesty: Intrusion Logging for forensics",
+      "https://securitylab.amnesty.org/latest/2026/05/android-intrusion-logging-as-a-new-source-of-data-for-consensual-forensic-analysis/"
+    ],
+    [
+      "Magnet: Chromebook data locations",
+      "https://www.magnetforensics.com/blog/chromebook-data-locations/"
+    ],
+    [
+      "ChromiumOS: cryptohome layout",
+      "https://cos.googlesource.com/third_party/platform2/+/refs/heads/main/cryptohome/docs/filesystem_layout.md"
+    ],
+    [
+      "ChromiumOS: logging",
+      "https://chromium.googlesource.com/chromium/src/+/HEAD/docs/chrome_os_logging.md"
+    ]
+  ],
+  "Linux and Unix": [
+    [
+      "wtmpdb manual",
+      "https://manpages.debian.org/trixie/wtmpdb/wtmpdb.8.en.html"
+    ],
+    [
+      "lastlog2 manual",
+      "https://man7.org/linux/man-pages/man8/lastlog2.8.html"
+    ],
+    [
+      "openSUSE: utmp and wtmp are gone",
+      "https://microos.opensuse.org/blog/2023-11-06-utmp-and-wtmp-are-gone"
+    ],
+    [
+      "IBM: utmp, wtmp and failedlogin",
+      "https://www.ibm.com/docs/ssw_aix_72/filesreference/utmp.html"
+    ],
+    [
+      "IBM: AIX audit subsystem",
+      "https://www.ibm.com/support/pages/aix-audit-audit-subsystem-aix"
+    ],
+    [
+      "SANS: Unix logging",
+      "https://sans.org/blog/unix-logging"
+    ]
+  ],
+  "Cloud, AI, firmware and network devices": [
+    [
+      "Microsoft: audit log retention",
+      "https://learn.microsoft.com/purview/audit-solutions-overview"
+    ],
+    [
+      "Microsoft: Entra ID log retention",
+      "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention"
+    ],
+    [
+      "AWS: CloudTrail event history",
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+    ],
+    [
+      "Google Cloud: how long logs are kept",
+      "https://docs.cloud.google.com/logging/docs/store-log-entries"
+    ],
+    [
+      "Google Workspace: data retention",
+      "https://knowledge.workspace.google.com/admin/reports/data-retention-and-lag-times"
+    ],
+    [
+      "Study of Ollama, LM Studio and llama.cpp artifacts",
+      "https://arxiv.org/abs/2603.23996"
+    ],
+    [
+      "Study of the ChatGPT Windows app",
+      "https://arxiv.org/abs/2505.23938"
+    ],
+    [
+      "Incident response for AI coding agents",
+      "https://thelocalh0st.com/posts/ai-coding-agent-forensics/"
+    ],
+    [
+      "Rapid7: hunting UEFI malware",
+      "https://www.rapid7.com/blog/post/2024/02/29/how-to-hunt-for-uefi-malware-using-velociraptor/"
+    ],
+    [
+      "Cisco: IOS XE forensic data collection",
+      "https://sec.cloudapps.cisco.com/security/center/resources/forensic_guides/iosxe_forensic_guide.html"
+    ],
+    [
+      "Fortinet: collecting signs of compromise",
+      "https://community.fortinet.com/t5/FortiGate/Technical-Tip-Collect-Indicators-of-Compromise-IoC-debugs-on-a/ta-p/330629"
+    ],
+    [
+      "Palo Alto: making a tech support file",
+      "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClRl"
+    ],
+    [
+      "Mandiant: investigating Ivanti exploitation",
+      "https://cloud.google.com/blog/topics/threat-intelligence/investigating-ivanti-zero-day-exploitation"
+    ]
+  ],
+  "Watches, TVs, vehicles, consoles and HarmonyOS": [
+    [
+      "Elcomsoft: Apple Watch, Apple TV and HomePod extraction",
+      "https://blog.elcomsoft.com/2026/09/iot-forensics-on-the-rise-extracting-more-apple-watch-apple-tv-and-homepod-models/"
+    ],
+    [
+      "Forensicast: Chromecast with Google TV",
+      "https://github.com/unhcfreg/ForensiCast"
+    ],
+    [
+      "Study of Samsung Wear OS watches",
+      "https://arxiv.org/abs/2308.09092"
+    ],
+    [
+      "SANS: infotainment and telematics",
+      "https://www.sans.org/blog/digital-forensics-automotive-infotainment-and-telematics-systems"
+    ],
+    [
+      "Thesis: forensic analysis of Nintendo Switch",
+      "https://repository.lib.bcit.ca/node/1993"
+    ],
+    [
+      "OpenHarmony: HDC tool",
+      "https://gitcode.com/openharmony/docs/blob/master/en/application-dev/dfx/hdc.md"
+    ],
+    [
+      "OpenHarmony: crash logs",
+      "https://gitcode.com/openharmony/docs/blob/master/en/application-dev/dfx/cppcrash-guidelines.md"
+    ]
+  ],
+  "Older phones and standards": [
+    [
+      "Sailfish OS: messages and calls",
+      "https://docs.sailfishos.org/Support/Help_Articles/Messages/Messages_Exporting_as_Text/"
+    ],
+    [
+      "SANS: Windows Phone 8 artifacts",
+      "https://www.sans.org/reading-room/whitepapers/forensics/windows-phone-8-forensic-artifacts-35787"
+    ],
+    [
+      "Elcomsoft: BlackBerry backups",
+      "https://blog.elcomsoft.com/2010/09/smartphone-forensics-cracking-blackberry-backup-passwords/"
+    ],
+    [
+      "Forensic Focus: Nokia call logs",
+      "https://www.forensicfocus.com/forums/general/nokia-c5-00-contact-call-logs-parsing-issue/"
+    ],
+    [
+      "RFC 3227: evidence collection",
+      "https://www.rfc-editor.org/rfc/rfc3227"
+    ],
+    [
+      "NIST SP 800-86: forensics in incident response",
+      "https://csrc.nist.gov/pubs/sp/800/86/final"
+    ],
+    [
+      "DFIR Artifact Museum (test data)",
+      "https://github.com/AndrewRathbun/DFIRArtifactMuseum"
+    ]
+  ]
+}

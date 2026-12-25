@@ -1,0 +1,67 @@
+---
+title: "Processes and command lines"
+system: common
+category: "Memory analysis"
+order: 6
+versions: "Windows, Linux, macOS memory images"
+shows: "Running, hidden and ended processes, parents, command lines and users."
+tools:
+  - "Volatility 3"
+  - "MemProcFS"
+questions:
+  - ran
+---
+
+## Where it is
+
+- Memory image
+
+## Commands
+
+<Command label="Windows tree">
+
+```sh
+vol -f mem.raw windows.pstree
+```
+
+</Command>
+
+<Command label="Windows, including hidden">
+
+```sh
+vol -f mem.raw windows.psscan
+```
+
+</Command>
+
+<Command label="Windows command lines">
+
+```sh
+vol -f mem.raw windows.cmdline
+```
+
+</Command>
+
+<Command label="Linux">
+
+```sh
+vol -f mem.lime linux.pstree
+```
+
+</Command>
+
+<Command label="macOS">
+
+```sh
+vol -f mem.raw mac.pstree
+```
+
+</Command>
+
+<Command label="Browse as files">
+
+```sh
+memprocfs.exe -device mem.raw -forensic 1
+```
+
+</Command>

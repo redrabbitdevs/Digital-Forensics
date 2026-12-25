@@ -1,0 +1,42 @@
+---
+title: "Remote control tools"
+system: common
+category: "Cloud storage and remote access"
+order: 22
+versions: "Windows, macOS, Linux"
+shows: "Incoming and outgoing sessions, remote IDs, addresses and transferred files. Often used by intruders."
+tools:
+  - "Text editor"
+  - "KAPE"
+  - "Plaso"
+  - "Dissect"
+---
+
+## Where it is
+
+- `AnyDesk: %PROGRAMDATA%\AnyDesk\ad_svc.trace and connection_trace.txt`
+- `AnyDesk: %APPDATA%\AnyDesk\ad.trace`
+- `TeamViewer: C:\Program Files\TeamViewer\Connections_incoming.txt and TeamViewer*_Logfile.log`
+- `TeamViewer: %APPDATA%\TeamViewer\Connections.txt`
+- `ScreenConnect: C:\ProgramData\ScreenConnect Client (<id>)\ and Application.evtx`
+- `RustDesk: %APPDATA%\RustDesk\log\`
+- `Splashtop: C:\Program Files (x86)\Splashtop\Splashtop Remote\Server\log\`
+- `Linux: /var/log/anydesk.trace and /var/log/teamviewer*/`
+
+## Commands
+
+<Command label="AnyDesk sessions">
+
+```sh
+findstr /i "Logged in from" %PROGRAMDATA%\AnyDesk\ad_svc.trace
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f remoteaccess image.E01
+```
+
+</Command>

@@ -1,0 +1,44 @@
+---
+title: "Installed packages (VIBs)"
+system: esxi
+category: "Configuration and persistence"
+order: 4
+versions: "ESXi 5 to 9"
+shows: "Software on the host, including malicious or unsigned packages used as backdoors."
+tools:
+  - "esxcli"
+  - "UAC"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `/var/db/esximg/vibs/`
+- `/bootbank/*.v00`
+
+## Commands
+
+<Command label="List">
+
+```sh
+esxcli software vib list
+```
+
+</Command>
+
+<Command label="Check signatures">
+
+```sh
+esxcli software vib signature verify
+```
+
+</Command>
+
+<Command label="Acceptance level">
+
+```sh
+esxcli software acceptance get
+```
+
+</Command>

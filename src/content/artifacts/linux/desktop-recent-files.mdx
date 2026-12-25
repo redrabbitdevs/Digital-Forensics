@@ -1,0 +1,33 @@
+---
+title: "Desktop recent files"
+system: linux
+category: "User activity"
+order: 12
+versions: "GNOME, KDE and other desktops"
+shows: "Documents opened, with application and time."
+tools:
+  - "Text editor"
+  - "DB Browser for SQLite"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - opened
+---
+
+## Where it is
+
+- `~/.local/share/recently-used.xbel`
+- `~/.local/share/RecentDocuments/` (KDE)
+- `~/.local/share/kactivitymanagerd/resources/database` (KDE)
+- `~/.local/share/gnome-shell/application_state`
+- `~/.local/share/zeitgeist/activity.sqlite` (older Ubuntu)
+
+## Commands
+
+<Command label="Read">
+
+```sh
+xmllint --format recently-used.xbel | grep -E 'href|modified'
+```
+
+</Command>

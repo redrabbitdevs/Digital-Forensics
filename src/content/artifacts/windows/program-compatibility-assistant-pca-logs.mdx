@@ -1,0 +1,42 @@
+---
+title: "Program Compatibility Assistant (PCA) logs"
+system: windows
+category: "Program execution"
+order: 6
+versions: "11 22H2 and later"
+shows: "Full path and last run time (UTC) of programs started from the graphical shell, in plain text."
+tools:
+  - "Plaso"
+  - "KAPE"
+  - "Text editor"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `C:\Windows\appcompat\pca\PcaAppLaunchDic.txt`
+- `C:\Windows\appcompat\pca\PcaGeneralDb0.txt`
+- `C:\Windows\appcompat\pca\PcaGeneralDb1.txt`
+
+## Commands
+
+<Command label="Collect">
+
+```powershell
+robocopy C:\Windows\appcompat\pca D:\case\pca /COPY:DAT
+```
+
+</Command>
+
+<Command label="Parse (PowerShell)">
+
+```powershell
+Import-Csv D:\case\pca\PcaAppLaunchDic.txt -Delimiter '|' -Header Path,LastRunUTC | Sort-Object LastRunUTC
+```
+
+</Command>
+
+## Caution
+
+PcaAppLaunchDic.txt is ANSI encoded; the PcaGeneralDb files are UTF-16.

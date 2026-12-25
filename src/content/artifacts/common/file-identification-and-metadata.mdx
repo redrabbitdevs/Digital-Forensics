@@ -1,0 +1,59 @@
+---
+title: "File identification and metadata"
+system: common
+category: "File systems and media"
+order: 13
+versions: "All systems"
+shows: "True file type, camera, author, GPS position and edit history."
+tools:
+  - "ExifTool"
+  - "file"
+  - "oletools"
+  - "Hashdeep"
+---
+
+## Where it is
+
+- Embedded in each file (EXIF, XMP, OLE, OOXML, PDF)
+
+## Commands
+
+<Command label="Metadata">
+
+```sh
+exiftool -a -G1 -s photo.jpg
+```
+
+</Command>
+
+<Command label="GPS from a folder">
+
+```sh
+exiftool -r -csv -GPSLatitude -GPSLongitude -DateTimeOriginal photos/ > gps.csv
+```
+
+</Command>
+
+<Command label="Type">
+
+```sh
+file -k sample.bin
+```
+
+</Command>
+
+<Command label="Office macros">
+
+```sh
+olevba suspicious.docm
+```
+
+</Command>
+
+<Command label="Hash everything">
+
+```sh
+hashdeep -c sha256 -r /mnt/evidence > hashes.txt
+```
+
+</Command>

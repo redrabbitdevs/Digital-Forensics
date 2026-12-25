@@ -1,0 +1,38 @@
+---
+title: "Extended attributes and quarantine flags"
+system: macos
+category: "File system"
+order: 18
+versions: "Mac OS X 10.5 to 26"
+shows: "Download source URL, downloading application and time for a file."
+tools:
+  - "xattr"
+  - "mac_apt"
+  - "The Sleuth Kit"
+questions:
+  - web
+---
+
+## Where it is
+
+- `com.apple.quarantine attribute on the file`
+- `com.apple.metadata:kMDItemWhereFroms attribute on the file`
+- `com.apple.provenance attribute on the file` (13 and later)
+
+## Commands
+
+<Command label="List">
+
+```sh
+xattr -l file.dmg
+```
+
+</Command>
+
+<Command label="Read source">
+
+```sh
+xattr -px com.apple.metadata:kMDItemWhereFroms file.dmg | xxd -r -p | plutil -p -
+```
+
+</Command>

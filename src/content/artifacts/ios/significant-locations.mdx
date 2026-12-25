@@ -1,0 +1,34 @@
+---
+title: "Significant locations"
+system: ios
+category: "Location"
+order: 23
+versions: "iOS 9 and later"
+shows: "Places visited often, visit times and vehicle events."
+tools:
+  - "iLEAPP"
+  - "APOLLO"
+  - "Cellebrite Physical Analyzer"
+questions:
+  - location
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/Caches/com.apple.routined/Cache.sqlite`
+- `/private/var/mobile/Library/Caches/com.apple.routined/Local.sqlite`
+- `/private/var/mobile/Library/Caches/com.apple.routined/Cloud-V2.sqlite`
+
+## Commands
+
+<Command label="Read recent points">
+
+```sh
+sqlite3 Cache.sqlite "SELECT datetime(ZTIMESTAMP+978307200,'unixepoch'), ZLATITUDE, ZLONGITUDE, ZHORIZONTALACCURACY, ZSPEED FROM ZRTCLLOCATIONMO ORDER BY ZTIMESTAMP;"
+```
+
+</Command>
+
+## Caution
+
+Detailed points in Cache.sqlite last about a week. Always report the accuracy value with the position.

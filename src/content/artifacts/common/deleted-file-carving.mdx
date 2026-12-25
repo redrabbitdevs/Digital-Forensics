@@ -1,0 +1,53 @@
+---
+title: "Deleted file carving"
+system: common
+category: "File systems and media"
+order: 12
+versions: "All media"
+shows: "Files recovered from unallocated space by their content, without names or dates."
+tools:
+  - "PhotoRec"
+  - "Scalpel"
+  - "Foremost"
+  - "bulk_extractor"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- Unallocated space, slack space, swap
+
+## Commands
+
+<Command label="Extract unallocated space">
+
+```sh
+blkls -o 2048 image.dd > unalloc.bin
+```
+
+</Command>
+
+<Command label="Carve">
+
+```sh
+foremost -t jpg,pdf,doc,zip -i unalloc.bin -o carved
+```
+
+</Command>
+
+<Command label="Carve interactively">
+
+```sh
+photorec /d carved image.dd
+```
+
+</Command>
+
+<Command label="Find features">
+
+```sh
+bulk_extractor -o be_out image.dd
+```
+
+</Command>

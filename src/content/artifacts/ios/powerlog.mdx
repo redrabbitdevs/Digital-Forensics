@@ -1,0 +1,34 @@
+---
+title: "PowerLog"
+system: ios
+category: "Activity"
+order: 13
+versions: "iOS 8 and later"
+shows: "Battery, app use, screen, camera, audio and process activity for about a week, plus older archives."
+tools:
+  - "iLEAPP"
+  - "APOLLO"
+  - "Plaso"
+  - "DB Browser for SQLite"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `/private/var/containers/Shared/SystemGroup/<GUID>/Library/BatteryLife/CurrentPowerlog.PLSQL`
+- `/private/var/containers/Shared/SystemGroup/<GUID>/Library/BatteryLife/Archives/`
+
+## Commands
+
+<Command label="Locate">
+
+```sh
+find /private/var/containers/Shared/SystemGroup -name 'CurrentPowerlog.PLSQL'
+```
+
+</Command>
+
+## Caution
+
+Times can drift from real time. Tools apply an offset held in the same database.

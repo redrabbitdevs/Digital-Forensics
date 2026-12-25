@@ -1,0 +1,50 @@
+---
+title: "Process creation and Sysmon"
+system: windows
+category: "Event logs"
+order: 49
+versions: "Vista to 11"
+shows: "Programs started, with command line, parent and user. Sysmon adds hashes, network connections and file events."
+tools:
+  - "EvtxECmd"
+  - "Sysmon"
+  - "Hayabusa"
+  - "Chainsaw"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `Security.evtx: 4688` (needs audit policy; command line needs a separate setting)
+- `Microsoft-Windows-Sysmon%4Operational.evtx: 1 process, 3 network, 11 file, 13 registry, 19 to 21 WMI, 22 DNS`
+
+## Commands
+
+<Command label="Query (PowerShell)">
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=1} -MaxEvents 50 | Format-List TimeCreated,Message
+```
+
+</Command>
+
+<Command label="Check audit policy">
+
+```powershell
+auditpol /get /category:*
+```
+
+</Command>
+
+<Command label="Check for built-in Sysmon (PowerShell)">
+
+```powershell
+Get-WindowsOptionalFeature -Online -FeatureName Sysmon
+```
+
+</Command>
+
+## Caution
+
+Sysmon records nothing unless it was installed and set up before the event. Windows 11 25H2 and later include it as an optional feature that is off by default, and it writes to the same log.

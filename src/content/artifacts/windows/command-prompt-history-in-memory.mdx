@@ -1,0 +1,43 @@
+---
+title: "Command Prompt history in memory"
+system: windows
+category: "Command line and scripting"
+order: 62
+versions: "NT to 11"
+shows: "Commands typed in cmd.exe and their output. Not saved to disk by default."
+tools:
+  - "Volatility 3"
+  - "doskey"
+questions:
+  - ran
+---
+
+## Where it is
+
+- `Memory of conhost.exe (7 and later) or csrss.exe` (earlier)
+
+## Commands
+
+<Command label="View live, same window">
+
+```powershell
+doskey /history
+```
+
+</Command>
+
+<Command label="Parse from memory">
+
+```powershell
+vol -f mem.raw windows.cmdscan
+```
+
+</Command>
+
+<Command label="Parse from memory">
+
+```powershell
+vol -f mem.raw windows.consoles
+```
+
+</Command>

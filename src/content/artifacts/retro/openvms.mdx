@@ -1,0 +1,49 @@
+---
+title: "OpenVMS"
+system: retro
+category: "Workstations and minicomputers"
+order: 7
+versions: "VAX/VMS to OpenVMS 9"
+shows: "Logons, failures, commands, accounts and errors."
+tools:
+  - "Built-in commands"
+  - "John the Ripper"
+---
+
+## Where it is
+
+- `SYS$MANAGER:SECURITY.AUDIT$JOURNAL`
+- `SYS$MANAGER:OPERATOR.LOG`
+- `SYS$MANAGER:ACCOUNTNG.DAT`
+- `SYS$SYSTEM:SYSUAF.DAT and RIGHTSLIST.DAT`
+- `SYS$ERRORLOG:ERRLOG.SYS`
+
+## Commands
+
+<Command label="Audit events">
+
+```sh
+ANALYZE/AUDIT/FULL/EVENT=(LOGIN,LOGFAILURE) SYS$MANAGER:SECURITY.AUDIT$JOURNAL
+```
+
+</Command>
+
+<Command label="Accounting">
+
+```sh
+ACCOUNTING/FULL/SINCE=YESTERDAY
+```
+
+</Command>
+
+<Command label="Recent intrusions">
+
+```sh
+SHOW INTRUSION
+```
+
+</Command>
+
+## Caution
+
+Files keep numbered versions (NAME.EXT;3), so earlier contents may still be present.

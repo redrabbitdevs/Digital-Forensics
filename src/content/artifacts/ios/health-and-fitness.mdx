@@ -1,0 +1,27 @@
+---
+title: "Health and fitness"
+system: ios
+category: "Activity"
+order: 17
+versions: "iOS 8 and later"
+shows: "Steps, distance, heart rate, sleep and workouts with GPS routes. Useful to test an account of someone's movements."
+tools:
+  - "iLEAPP"
+  - "APOLLO"
+  - "Plaso"
+---
+
+## Where it is
+
+- `/private/var/mobile/Library/Health/healthdb.sqlite`
+- `/private/var/mobile/Library/Health/healthdb_secure.sqlite`
+
+## Commands
+
+<Command label="Parse">
+
+```sh
+python3 ileapp.py -t fs -i /mnt/ffs -o out
+```
+
+</Command>

@@ -1,0 +1,49 @@
+---
+title: "Memory capture"
+system: common
+category: "Acquisition"
+order: 3
+versions: "Windows, Linux, older Intel macOS"
+shows: "Running processes, connections, encryption keys, passwords and injected code that never reach the disk."
+tools:
+  - "WinPmem"
+  - "Magnet DumpIt"
+  - "Magnet RAM Capture"
+  - "FTK Imager"
+  - "AVML"
+  - "LiME"
+---
+
+## Where it is
+
+- Physical memory
+
+## Commands
+
+<Command label="Windows">
+
+```sh
+winpmem_mini_x64.exe D:\case\mem.raw
+```
+
+</Command>
+
+<Command label="Linux (AVML)">
+
+```sh
+sudo ./avml /mnt/usb/mem.lime
+```
+
+</Command>
+
+<Command label="Linux (LiME)">
+
+```sh
+sudo insmod lime-$(uname -r).ko "path=/mnt/usb/mem.lime format=lime"
+```
+
+</Command>
+
+## Caution
+
+Capture memory first, before disk or triage. Current WinPmem releases also ship a Go build with different options, so check its help output.

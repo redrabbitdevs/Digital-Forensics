@@ -1,0 +1,29 @@
+---
+title: "Maps, Find My and AirTag"
+system: ios
+category: "Location"
+order: 26
+versions: "All"
+shows: "Searches, routes, and items or devices tracked."
+tools:
+  - "iLEAPP"
+  - "DB Browser for SQLite"
+questions:
+  - location
+---
+
+## Where it is
+
+- `/private/var/mobile/Containers/Shared/AppGroup/<GUID>/Maps/MapsSync_0.0.1`
+- `/private/var/mobile/Library/com.apple.icloud.searchpartyd/`
+- `/private/var/mobile/Library/Caches/com.apple.findmy.fmipcore/Items.data`
+
+## Commands
+
+<Command label="Parse">
+
+```sh
+python3 ileapp.py -t fs -i /mnt/ffs -o out
+```
+
+</Command>

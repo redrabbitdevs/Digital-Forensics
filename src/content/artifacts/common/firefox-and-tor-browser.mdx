@@ -1,0 +1,57 @@
+---
+title: "Firefox and Tor Browser"
+system: common
+category: "Web browsers"
+order: 15
+versions: "Windows, macOS, Linux"
+shows: "History, downloads, form entries, cookies, saved logins and open tabs."
+tools:
+  - "Hindsight"
+  - "SQLECmd"
+  - "DB Browser for SQLite"
+  - "MZCacheView"
+  - "firefox_decrypt"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - web
+---
+
+## Where it is
+
+- `Windows: %APPDATA%\Mozilla\Firefox\Profiles\<profile>\`
+- `Windows cache: %LOCALAPPDATA%\Mozilla\Firefox\Profiles\<profile>\cache2\`
+- `macOS: ~/Library/Application Support/Firefox/Profiles/<profile>/`
+- `Linux: ~/.mozilla/firefox/<profile>/`
+- `Linux (Snap): ~/snap/firefox/common/.mozilla/firefox/<profile>/`
+- `Files: places.sqlite, cookies.sqlite, formhistory.sqlite, logins.json, key4.db, sessionstore-backups/`
+
+## Commands
+
+<Command label="Read history">
+
+```sh
+sqlite3 places.sqlite "SELECT datetime(v.visit_date/1000000,'unixepoch'), p.url, p.title FROM moz_historyvisits v JOIN moz_places p ON p.id=v.place_id ORDER BY 1 DESC;"
+```
+
+</Command>
+
+<Command label="Read form entries">
+
+```sh
+sqlite3 formhistory.sqlite "SELECT fieldname, value, timesUsed, datetime(lastUsed/1000000,'unixepoch') FROM moz_formhistory;"
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f firefox.history image.E01
+```
+
+</Command>
+
+## Caution
+
+Tor Browser does not save history to disk by default. Look for the program itself, prefetch, and memory.

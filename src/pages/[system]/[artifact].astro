@@ -1,0 +1,42 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Command from "../../components/Command.astro";
+import systems from "../../data/systems.json";
+import tools from "../../data/tools.json";
+import { loadArtifacts } from "../../lib/artifacts";
+
+export async function getStaticPaths() {
+  const all = await loadArtifacts();
+  return all.map(({ entry, src }, i) => {
+    const near = (n: number) => all[n]?.entry.data.system === entry.data.system ? { id: all[n].entry.id, title: all[n].entry.data.title } : null;
+    return { params: { system: entry.data.system, artifact: entry.id.split("/")[1] }, props: { entry, src, prev: near(i - 1), next: near(i + 1) } };
+  });
+}
+const { entry, src, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const system = systems.find((s) => s.id === d.system)!;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const query = (o: Record<string, string>) => `${base}#${new URLSearchParams(o)}`;
+---
+<Base title={`${d.title} (${system.name}) - Forensic artifact reference`} description={d.shows}>
+<main id="main" class="band"><article class="in"><div class="artifact">
+<p><a href={query({ os: d.system })}>{system.name}</a> / <a href={query({ os: d.system, cat: d.category })}>{d.category}</a></p>
+<h1>{d.title}</h1>
+<p class="lead">{d.shows}</p>
+<p class="vers">Versions: {d.versions}</p>
+<Content components={{ Command }} />
+<h2>Programs</h2>
+<ul>{d.tools.map((name) => {
+  const t = (tools as Record<string, any>)[name];
+  return <li>{t.url ? <a href={t.url} rel="noopener noreferrer" target="_blank">{name}</a> : name}{t.use && `: ${t.use}`}</li>;
+})}</ul>
+<p>{src.length ? `A name in this entry also appears in the source of ${src.join(", ")}.` : "Not matched to a reference project. Confirm on a test system."}</p>
+<nav class="pager" aria-label="Next and previous artifacts">
+{prev && <a href={`${base}${prev.id}/`}>Previous: {prev.title}</a>}
+{next && <a href={`${base}${next.id}/`}>Next: {next.title}</a>}
+</nav>
+</div></article></main>
+<script is:inline src={`${base}copy.js`}></script>
+</Base>

@@ -1,0 +1,43 @@
+---
+title: "WMI subscriptions"
+system: windows
+category: "Persistence"
+order: 57
+versions: "2000 to 11"
+shows: "Event filters and consumers that run code without a file in a startup location."
+tools:
+  - "PyWMIPersistenceFinder"
+  - "python-cim"
+  - "Autoruns"
+  - "Dissect"
+questions:
+  - persistence
+---
+
+## Where it is
+
+- `C:\Windows\System32\wbem\Repository\OBJECTS.DATA`
+- `C:\Windows\System32\wbem\Repository\INDEX.BTR`
+- `Microsoft-Windows-WMI-Activity%4Operational.evtx: 5861`
+
+## Commands
+
+<Command label="List live (PowerShell)">
+
+```powershell
+Get-CimInstance -Namespace root/subscription -ClassName __FilterToConsumerBinding
+```
+
+</Command>
+
+<Command label="Parse offline">
+
+```powershell
+python PyWMIPersistenceFinder.py OBJECTS.DATA
+```
+
+</Command>
+
+## Caution
+
+The wmic command has been removed from current Windows 11 releases. Use Get-CimInstance.

@@ -1,0 +1,39 @@
+---
+title: "Wi-Fi and Bluetooth"
+system: android
+category: "Location and network"
+order: 22
+versions: "All"
+shows: "Saved networks, keys and paired devices."
+tools:
+  - "ALEAPP"
+  - "ADB"
+  - "Text editor"
+questions:
+  - location
+---
+
+## Where it is
+
+- `/data/misc/apexdata/com.android.wifi/WifiConfigStore.xml` (11 and later)
+- `/data/misc/wifi/WifiConfigStore.xml` (8 to 10)
+- `/data/misc/wifi/wpa_supplicant.conf` (before 8)
+- `/data/misc/bluedroid/bt_config.conf`
+
+## Commands
+
+<Command label="Read live">
+
+```sh
+adb shell dumpsys wifi > wifi.txt
+```
+
+</Command>
+
+<Command label="Read live">
+
+```sh
+adb shell dumpsys bluetooth_manager > bluetooth.txt
+```
+
+</Command>

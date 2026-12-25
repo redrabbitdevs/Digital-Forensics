@@ -1,0 +1,42 @@
+---
+title: "Siri conversations and suggestions"
+system: macos
+category: "Apple apps"
+order: 51
+versions: "Conversations: macOS 27. Suggestions and analytics: earlier versions."
+shows: "Chats with Siri, with times, roles and text, and names and contacts that Siri picked out of mail and messages."
+tools:
+  - "mac_apt"
+  - "DB Browser for SQLite"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `~/Library/Daemon Containers/<UUID>/Data/AgentSessionKit/AgentSessionStore.sqlite`
+- `~/Library/Assistant/SiriAnalytics.db`
+- `~/Library/Suggestions/entities.db`
+- `~/Library/Suggestions/snippets.db`
+
+## Commands
+
+<Command label="Session records">
+
+```sh
+sqlite3 -readonly AgentSessionStore.sqlite "SELECT * FROM ZAGENTSESSIONRECORDENTITY"
+```
+
+</Command>
+
+<Command label="Events">
+
+```sh
+sqlite3 -readonly AgentSessionStore.sqlite "SELECT * FROM ZAGENTSESSIONEVENTENTITY"
+```
+
+</Command>
+
+## Caution
+
+Documented by Yogesh Khatri in November 2026. The history setting was Forever on the tested Mac, with 30 days and one year as the other choices. Times count from 1 January 2001.

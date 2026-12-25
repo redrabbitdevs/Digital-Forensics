@@ -1,0 +1,39 @@
+---
+title: "System and crash logs"
+system: harmonyos
+category: "System and apps"
+order: 4
+versions: "HarmonyOS 5 and later, OpenHarmony"
+shows: "Recent system log entries, and app crashes and freezes with time and process name."
+tools:
+  - "HDC"
+  - "Text editor"
+---
+
+## Where it is
+
+- Log buffer in memory (HiLog)
+- `/data/log/hilog/` (only if saving was turned on)
+- `/data/log/faultlog/faultlogger/`
+
+## Commands
+
+<Command label="Save the log">
+
+```sh
+hdc shell hilog -x > hilog.txt
+```
+
+</Command>
+
+<Command label="Copy crash logs">
+
+```sh
+hdc file recv /data/log/faultlog/faultlogger ./faultlog
+```
+
+</Command>
+
+## Caution
+
+HiLog is not saved to disk by default, so collect it before the phone is switched off.

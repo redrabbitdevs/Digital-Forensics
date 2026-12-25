@@ -1,0 +1,48 @@
+---
+title: "OpenBSD and NetBSD"
+system: unix
+category: "BSD"
+order: 11
+versions: "All"
+shows: "Logons, authentication, command accounting and daily security reports."
+tools:
+  - "last"
+  - "lastcomm"
+  - "UAC"
+  - "Dissect"
+---
+
+## Where it is
+
+- `/var/log/wtmp (OpenBSD), /var/log/wtmpx` (NetBSD)
+- `/var/log/authlog and /var/log/secure`
+- `/var/account/acct`
+- `/var/backups/` (earlier copies of /etc files)
+- `/var/cron/log and /var/cron/tabs/`
+- `/etc/master.passwd`
+
+## Commands
+
+<Command label="Commands run">
+
+```sh
+lastcomm -f /var/account/acct
+```
+
+</Command>
+
+<Command label="Changes to key files">
+
+```sh
+ls -la /var/backups
+```
+
+</Command>
+
+<Command label="Collect">
+
+```sh
+./uac -p ir_triage /mnt/usb/case
+```
+
+</Command>

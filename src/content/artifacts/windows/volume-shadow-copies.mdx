@@ -1,0 +1,57 @@
+---
+title: "Volume Shadow Copies"
+system: windows
+category: "File system"
+order: 35
+versions: "Vista to 11, Server 2003 and later"
+shows: "Earlier versions of files, registry hives and logs, including files later deleted or encrypted."
+tools:
+  - "VSCMount"
+  - "libvshadow"
+  - "Arsenal Image Mounter"
+  - "ShadowExplorer"
+questions:
+  - deleted
+---
+
+## Where it is
+
+- `C:\System Volume Information\{GUID}{3808876b-c176-4e48-b7ae-04046e6cc752}`
+
+## Commands
+
+<Command label="List live">
+
+```powershell
+vssadmin list shadows
+```
+
+</Command>
+
+<Command label="Open live">
+
+```powershell
+mklink /d C:\vss1 \\?\GLOBALROOT\Device\HarddiskVolumeShadowCopy1\
+```
+
+</Command>
+
+<Command label="List from image">
+
+```powershell
+vshadowinfo -o 1048576 image.dd
+```
+
+</Command>
+
+<Command label="Mount from image">
+
+```powershell
+vshadowmount -o 1048576 image.dd /mnt/vss
+```
+
+</Command>
+
+## Caution
+
+Ransomware commonly deletes these. Look for vssadmin, wmic or wbadmin in process logs.

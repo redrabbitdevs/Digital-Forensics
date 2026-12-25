@@ -1,0 +1,28 @@
+---
+title: "Notifications"
+system: android
+category: "Activity"
+order: 18
+versions: "11 and later (history is opt-in)"
+shows: "Notification text, including messages later deleted."
+tools:
+  - "ALEAPP"
+  - "ADB"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `/data/system_ce/0/notification_history/`
+- `/data/system/notification_policy.xml`
+
+## Commands
+
+<Command label="Read live">
+
+```sh
+adb shell dumpsys notification --noredact > notifications.txt
+```
+
+</Command>

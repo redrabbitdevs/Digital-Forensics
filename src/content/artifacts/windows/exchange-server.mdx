@@ -1,0 +1,63 @@
+---
+title: "Exchange Server"
+system: windows
+category: "Server roles"
+order: 89
+versions: "Exchange 2013 to Subscription Edition (older versions use other folders)"
+shows: "Mail sent and received, mailbox and administrator access, web requests, rules added by intruders and web shells."
+tools:
+  - "PowerShell"
+  - "Log Parser"
+  - "EvtxECmd"
+  - "Dissect"
+questions:
+  - messages
+---
+
+## Where it is
+
+- `C:\Program Files\Microsoft\Exchange Server\V15\TransportRoles\Logs\MessageTracking\MSGTRK*.LOG`
+- `C:\Program Files\Microsoft\Exchange Server\V15\Logging\HttpProxy\`
+- `C:\Program Files\Microsoft\Exchange Server\V15\Logging\ECP\`
+- `C:\Program Files\Microsoft\Exchange Server\V15\FrontEnd\HttpProxy\owa\auth\` (common web shell folder)
+- `C:\Program Files\Microsoft\Exchange Server\V15\TransportRoles\Agents\agents.config`
+- `C:\Windows\System32\winevt\Logs\MSExchange Management.evtx`
+- Mailbox databases (\*.edb)
+
+## Commands
+
+<Command label="Message tracking (Exchange shell)">
+
+```powershell
+Get-MessageTrackingLog -Start "2026-01-01" -ResultSize Unlimited | Export-Csv D:\case\tracking.csv
+```
+
+</Command>
+
+<Command label="Mailbox rules (Exchange shell)">
+
+```powershell
+Get-InboxRule -Mailbox user@example.com | Format-List Name,Enabled,ForwardTo,RedirectTo,DeleteMessage
+```
+
+</Command>
+
+<Command label="Admin commands">
+
+```powershell
+Get-WinEvent -LogName 'MSExchange Management' | Export-Csv D:\case\exchange_admin.csv
+```
+
+</Command>
+
+<Command label="Transport agents from image">
+
+```powershell
+target-query -f exchange.transport_agents image.E01
+```
+
+</Command>
+
+## Caution
+
+Message tracking is normally kept for 30 days. Collect IIS logs as well. Mailbox auditing must have been on to show who opened mail.

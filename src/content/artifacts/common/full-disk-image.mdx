@@ -1,0 +1,66 @@
+---
+title: "Full disk image"
+system: common
+category: "Acquisition"
+order: 1
+versions: "All systems"
+shows: "An exact copy of storage, including deleted and unallocated data, with hashes to prove integrity."
+tools:
+  - "FTK Imager"
+  - "Guymager"
+  - "ewfacquire"
+  - "dc3dd"
+  - "ddrescue"
+  - "Magnet ACQUIRE"
+  - "X-Ways Forensics"
+---
+
+## Where it is
+
+- Whole physical device (for example /dev/sda or \\\\.\\PhysicalDrive0)
+
+## Commands
+
+<Command label="E01 on Linux">
+
+```sh
+sudo ewfacquire -t /mnt/case/disk01 -c deflate:fast -S 4GiB /dev/sdb
+```
+
+</Command>
+
+<Command label="Raw with hash">
+
+```sh
+sudo dc3dd if=/dev/sdb hof=/mnt/case/disk01.dd hash=sha256 log=/mnt/case/disk01.log
+```
+
+</Command>
+
+<Command label="Failing drive">
+
+```sh
+sudo ddrescue -d -r3 /dev/sdb disk01.dd disk01.map
+```
+
+</Command>
+
+<Command label="Windows">
+
+```sh
+ftkimager.exe \\.\PhysicalDrive1 D:\case\disk01 --e01 --frag 4G --compress 6 --verify
+```
+
+</Command>
+
+<Command label="Verify">
+
+```sh
+ewfverify disk01.E01
+```
+
+</Command>
+
+## Caution
+
+Use a hardware write blocker. SSDs with TRIM may erase deleted data on their own once powered.

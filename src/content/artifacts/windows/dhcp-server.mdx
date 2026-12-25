@@ -1,0 +1,48 @@
+---
+title: "DHCP Server"
+system: windows
+category: "Server roles"
+order: 93
+versions: "Server 2003 and later"
+shows: "Which computer name and network card address held an IP address, and when."
+tools:
+  - "PowerShell"
+  - "Text editor"
+  - "ESEDatabaseView"
+---
+
+## Where it is
+
+- `C:\Windows\System32\dhcp\DhcpSrvLog-*.log`
+- `C:\Windows\System32\dhcp\DhcpV6SrvLog-*.log`
+- `C:\Windows\System32\dhcp\dhcp.mdb`
+
+## Commands
+
+<Command label="Log location (live)">
+
+```powershell
+Get-DhcpServerAuditLog
+```
+
+</Command>
+
+<Command label="Search an address">
+
+```powershell
+findstr /c:"10.0.0.25" C:\Windows\System32\dhcp\DhcpSrvLog-*.log
+```
+
+</Command>
+
+<Command label="Current leases (live)">
+
+```powershell
+Get-DhcpServerv4Scope | Get-DhcpServerv4Lease -AllLeases | Export-Csv D:\case\leases.csv
+```
+
+</Command>
+
+## Caution
+
+There is one log for each day of the week, so entries are overwritten after about seven days. Collect these first.

@@ -1,0 +1,42 @@
+---
+title: "Windows.old and feature updates"
+system: windows
+category: "Windows apps and features"
+order: 86
+versions: "10 and 11"
+shows: "The state of the system before a large update, including old event logs, Prefetch, registry hives and Amcache."
+tools:
+  - "RECmd"
+  - "RegRipper"
+  - "Text editor"
+  - "Built-in commands"
+---
+
+## Where it is
+
+- `C:\Windows.old\`
+- `C:\$WINDOWS.~BT\`
+- `C:\Windows\Panther\` (setup logs)
+- `SYSTEM\Setup\Source OS (Updated on ...) keys` (earlier versions and install dates)
+
+## Commands
+
+<Command label="Past upgrades">
+
+```powershell
+reg query HKLM\SYSTEM\Setup /s /f "Source OS" /k
+```
+
+</Command>
+
+<Command label="Days before Windows.old can be removed">
+
+```powershell
+dism /Online /Get-OSUninstallWindow
+```
+
+</Command>
+
+## Caution
+
+An upgrade from installation media starts Prefetch, BAM, PCA and most event logs again, so a short history may be the update and not tampering. Windows.old is normally removed after 10 days; collect it early. The small 26H2 update for 24H2 and 25H2 left these files in place in one test.

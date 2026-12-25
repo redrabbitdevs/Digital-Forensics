@@ -1,0 +1,66 @@
+---
+title: "systemd journal"
+system: linux
+category: "Logs"
+order: 1
+versions: "Most distributions since about 2012"
+shows: "Service, kernel, logon and sudo messages, with exact time, unit, user ID and command."
+tools:
+  - "journalctl"
+  - "Plaso"
+  - "Dissect"
+questions:
+  - logged-on
+---
+
+## Where it is
+
+- `/var/log/journal/<machine-id>/*.journal`
+- `/run/log/journal/` (volatile only)
+- `/etc/systemd/journald.conf`
+
+## Commands
+
+<Command label="Read from image">
+
+```sh
+journalctl -D /mnt/evidence/var/log/journal --utc -o short-iso-precise
+```
+
+</Command>
+
+<Command label="Export">
+
+```sh
+journalctl -D /mnt/evidence/var/log/journal -o json > journal.json
+```
+
+</Command>
+
+<Command label="List boots">
+
+```sh
+journalctl -D /mnt/evidence/var/log/journal --list-boots
+```
+
+</Command>
+
+<Command label="Check integrity">
+
+```sh
+journalctl --verify
+```
+
+</Command>
+
+<Command label="Parse from image">
+
+```sh
+target-query -f journal image.E01
+```
+
+</Command>
+
+## Caution
+
+Some distributions ship without rsyslog, so the journal may be the only system log.
