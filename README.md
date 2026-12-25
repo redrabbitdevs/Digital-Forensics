@@ -64,6 +64,8 @@ What to check before you rely on it.
 - Tools must be listed in `src/data/tools.json` and systems in `src/data/systems.json`.
 - Each question on the Investigate page is one MDX file in `src/content/questions/`. It lists the artifacts to start with on each system, and the rows of its comparison table.
 
+- Notes on new system releases and site updates go in `src/pages/changes.mdx`. The build stops if a note names an artifact that does not exist.
+
 The build stops, and names the file, if something is missing or not listed.
 
 ## Accuracy

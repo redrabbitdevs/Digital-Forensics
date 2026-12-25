@@ -1,0 +1,162 @@
+---
+layout: ../layouts/Prose.astro
+title: Changes
+description: What recent Windows, macOS, iOS and Android releases changed for forensic work, and what changed on this site.
+current: changes
+---
+
+import Change from "../components/Change.astro";
+import { link } from "../lib/artifacts";
+
+Recent system releases that move, reshape or shorten evidence, followed by updates to this site. An amber label marks a change that can break an older script or tool.
+
+[Windows 11](#windows-11) / [macOS](#macos) / [iOS](#ios) / [Android](#android) / [This site](#this-site)
+
+## Windows 11
+
+### Versions 26H1 and 26H2
+
+Version 26H2 reached PCs from September 2026. On 24H2 and 25H2 it is a small update that switches features on.
+
+<Change artifact="windows/amcache" kind="New format">
+From 26H1, most of the inventory is in SQLite files beside the hive. One report found them on 25H2 as well. Collect the whole folder and use AmcacheParser 2026.10 or later.
+</Change>
+
+<Change artifact="windows/file-history-and-windows-backup" kind="Default changed">
+Windows settings backup is on by default for eligible work computers from 26H2.
+</Change>
+
+<Change artifact="windows/startup-shutdown-and-power" kind="Good to know">
+Do not date the 26H2 update from System event 12. In one test it still gave build 26100 after the update.
+</Change>
+
+<Change artifact="windows/windows-old-and-feature-updates" kind="Good to know">
+The small 26H2 update left Prefetch, BAM, PCA and most event logs in place in one test. An upgrade from installation media starts them again.
+</Change>
+
+### Versions 24H2 and 25H2
+
+<Change artifact="windows/powershell-logs-and-transcripts" kind="Removed">
+Version 25H2 and later no longer include PowerShell 2.0, which attackers used to avoid these logs.
+</Change>
+
+<Change artifact="windows/wmi-subscriptions" kind="Removed">
+The wmic command is gone from current releases. Use Get-CimInstance.
+</Change>
+
+<Change artifact="windows/process-creation-and-sysmon" kind="New">
+Version 25H2 and later include Sysmon as an optional feature. It is off by default and writes to the same log.
+</Change>
+
+<Change artifact="windows/administrator-protection" kind="New">
+From 24H2, where it is turned on, a hidden administrator account runs approved programs and records the approval.
+</Change>
+
+<Change artifact="windows/windows-recall" kind="New">
+From 24H2, on Copilot+ PCs where the user opted in.
+</Change>
+
+<Change artifact="windows/bitlocker-and-efs" kind="Default changed">
+Version 24H2 turns on device encryption by default on many clean installs. Get keys before power-off.
+</Change>
+
+## macOS
+
+### macOS 27 Golden Gate
+
+Released on 14 September 2026, for Apple silicon only.
+
+<Change artifact="macos/tcc-privacy-database" kind="Moved">
+The user database is now in a protected system folder. Researchers report that even Full Disk Access does not open it, so a missing file in the old place is normal.
+</Change>
+
+<Change artifact="macos/login-items-and-background-task-management" kind="Moved">
+Background items are now in one file per account. A tool that reads only BackgroundItems-v18.btm shows nothing.
+</Change>
+
+<Change artifact="macos/unified-logs" kind="Kept for less time">
+One test Mac kept under a day of entries where it once kept about 20 days. Collect this first.
+</Change>
+
+<Change artifact="macos/photos" kind="New format">
+The search database is now leo.sqlite, and album table names change between 27.0 and 27.3. Update osxphotos before you use it.
+</Change>
+
+<Change artifact="macos/apfs-snapshots-and-time-machine" kind="Removed">
+macOS 27 cannot connect to AFP shares, so it no longer backs up to a Time Capsule. An old one can still hold earlier backups.
+</Change>
+
+<Change artifact="macos/siri-conversations-and-suggestions" kind="New">
+Siri conversations are saved in a database. The history setting was Forever on the tested Mac.
+</Change>
+
+<Change artifact="macos/screen-time" kind="New">
+Open-source tools also read a Biome stream named ScreenTime.AppUsage.
+</Change>
+
+<Change artifact="macos/messages" kind="Good to know">
+In tests on 27.2.1 and 27.3, unsent messages were marked in message_summary_info while date_retracted stayed at 0.
+</Change>
+
+### macOS 26
+
+<Change artifact="macos/filevault" kind="Default changed">
+Setup turns FileVault on by default from 26.4.
+</Change>
+
+<Change artifact="macos/biome-streams" kind="New">
+A new stream records menu selections.
+</Change>
+
+## iOS
+
+### iOS 27
+
+Released on 14 September 2026.
+
+<Change artifact="ios/photos" kind="New format">
+The join tables were renumbered, so older album and sharing queries fail or read the wrong table. Use a current iLEAPP.
+</Change>
+
+<Change artifact="ios/icloud-and-apple-data-requests" kind="New format">
+Apple uses a new storage format for backups when every device on the account runs iOS 26 or 27. Phone Breaker 11.05 or later reads it.
+</Change>
+
+<Change artifact="ios/biome-streams" kind="New">
+The App.ExtensionUsage stream records app extensions in use.
+</Change>
+
+<Change artifact="ios/full-file-system-extraction" kind="Good to know">
+On 27.0 to 27.3, Elcomsoft's agent gets app data and some system databases, not the full file system. The recovery menu has its own Wi-Fi support, so keep the device shielded there too.
+</Change>
+
+### iOS 26
+
+<Change artifact="ios/spyware-indicators" kind="Kept for less time">
+iVerify reported that shutdown.log is rewritten at each restart. Collect a sysdiagnose before updating or restarting.
+</Change>
+
+## Android
+
+### Android 16
+
+<Change artifact="android/intrusion-logging" kind="New">
+From the December 2025 update, users with Advanced Protection can turn on a log of security, DNS and connection events kept for forensic use.
+</Change>
+
+## This site
+
+### 25 December 2026
+
+- Added this page.
+- Added <a href={link("questions/")}>Investigate</a>, which compares the evidence for nine common incident questions.
+- Gave every artifact its own page, a left menu and quick tables that open to show paths and commands.
+- Moved the content to MDX files, and gave the site a new design and logo.
+- Removed 24 wrong matches from the question filters, such as WMI subscriptions under Location.
+- Rechecked the Apple and Windows entries for macOS 27, iOS 27 and Windows 11 26H2, and added administrator protection and Windows.old.
+- Added 54 artifacts, for server roles, cloud logs, AI assistants, network devices, HarmonyOS, watches, TVs, cars and consoles.
+- First version, with 327 artifacts.
+
+## How far this goes
+
+These notes come from the reports and tool source code listed under <a href={link("about/")}>Sources and limits</a>. No test was run on these releases. The macOS and iOS notes were checked up to version 27.3. A release may change more than is listed here.
