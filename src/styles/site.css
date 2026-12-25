@@ -13,7 +13,7 @@ html{background:var(--bg);scroll-padding-top:20px;-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 70% at 78% 0,#6a0f1a80,transparent),radial-gradient(50% 60% at 0 100%,#4a0d2459,transparent)}
 body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
 h1,h2,h3{font-family:var(--cond);line-height:1.1;margin:0}
-h1{font-size:clamp(31px,4vw,50px);font-weight:700;text-shadow:0 0 14px #ff4b4b66,0 0 52px #ff3b3b8c}h2{font-size:26px;font-weight:600}h3{font-size:18px;font-weight:600}
+h1{font-size:clamp(31px,4vw,50px);font-weight:700;text-shadow:0 0 26px #ff3b3b33}h2{font-size:26px;font-weight:600}h3{font-size:18px;font-weight:600}
 p{margin:.7em 0;max-width:72ch}
 a{color:var(--ink);text-decoration-color:var(--hot);text-underline-offset:3px}a:hover{color:var(--hot)}
 code,pre,.path{font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
@@ -110,7 +110,7 @@ pre{margin:0;padding:14px;background:#0b0b0d;border:1px solid var(--rim);border-
 .readout{margin-top:26px}.readout p{display:flex;flex-wrap:wrap;gap:0 14px;margin:0 0 6px;font:600 17px/1.4 var(--cond)}.readout p span{color:var(--soft)}
 .readout dl{display:flex;flex-wrap:wrap;margin:0;border:1px solid var(--rim);background:var(--glass);width:fit-content;max-width:100%}
 .readout dl div{padding:10px 20px 12px}
-.readout dt{color:var(--soft);font-size:14px}.readout dd{margin:0;font:700 30px/1.1 var(--cond);font-variant-numeric:tabular-nums;text-shadow:0 0 22px #ff3b3b99}
+.readout dt{color:var(--soft);font-size:14px}.readout dd{margin:0;font:700 30px/1.1 var(--cond);font-variant-numeric:tabular-nums;text-shadow:0 0 18px #ff3b3b33}
 .scope{position:relative}.scope svg{display:block;width:100%;position:relative}
 .sweep{position:absolute;left:26.957%;top:13.448%;width:46.087%;aspect-ratio:1;border-radius:50%;background:conic-gradient(transparent 285deg,#ff3b3b59 359deg,transparent)}
 .rings circle{fill:none;stroke:#ff8a8a33}.rings circle:first-child{stroke:#ff8a8a99;fill:#ff3b3b0d}
