@@ -1,9 +1,8 @@
 ---
 import Base from "./Base.astro";
-import Sidebar from "../components/Sidebar.astro";
-const { title, description, current, scripts, sidebar = true } = Astro.props.frontmatter ?? Astro.props;
+const { title, description, current, scripts } = Astro.props.frontmatter ?? Astro.props;
 ---
 <Base title={`${title} - Forensic artifact reference`} description={description} current={current} scripts={scripts}>
-<div class:list={["wide", "page", !sidebar && "full"]}>{sidebar && <Sidebar />}
+<div class="wide">
 <main id="main" class="prose"><h1>{title}</h1><slot /></main></div>
 </Base>

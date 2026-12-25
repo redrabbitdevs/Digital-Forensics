@@ -39,8 +39,7 @@ main button{min-height:44px;border:0;background:#3a343a;font-family:var(--cond);
 main button:hover{background:var(--mark);color:#fff}
 
 .page{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0 40px}
-.page.full{display:block}.page.full main{max-width:none}
-.page main,.ask{padding-block:32px 72px}
+.page main,.ask,.prose{padding-block:32px 72px}
 .side{border-right:1px solid var(--line);padding:32px 20px 48px 0}
 .side ul{list-style:none;margin:0;padding:0}
 .side a{text-decoration:none}
@@ -138,7 +137,7 @@ pre{margin:0;padding:14px;background:#0b0b0d;border:1px solid var(--rim);border-
 .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-top:1px solid var(--line);margin-top:48px;padding-top:12px}
 .pager a{padding:10px 0}.pager .next{margin-left:auto;text-align:right}
 
-.prose{max-width:1000px}.prose h2{margin:40px 0 10px}.prose li{margin:.45em 0;max-width:76ch}.prose>table{margin-top:16px}
+.prose h2{margin:40px 0 10px}.prose li{margin:.45em 0;max-width:76ch}.prose>table{margin-top:16px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}.two ul{padding-left:1.1em}
 
 .ask h1{font-size:clamp(35px,5.2vw,64px);line-height:1.05}
@@ -166,7 +165,7 @@ footer{background:var(--panel);color:var(--soft);padding-block:22px;font-size:15
 @media(max-width:1100px){
  .list{padding-top:20px}
  .page{grid-template-columns:minmax(0,1fr)}
- .side{border:0;padding:16px 0 0}.page main{padding-top:20px}
+ .side{border:0;padding:16px 0 0}.page main,.prose{padding-top:20px}
  .menu{display:block;width:100%;min-height:44px;border:1px solid var(--edge);background:var(--panel);text-align:left;padding:0 14px}
  .menu::after{content:"";float:right;width:9px;height:9px;margin-top:6px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
  .menu[aria-expanded=true]::after{transform:rotate(225deg);margin-top:11px}
