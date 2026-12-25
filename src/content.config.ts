@@ -15,6 +15,8 @@ const artifacts = defineCollection({
     category: z.string().min(1),
     order: z.number(),
     versions: z.string().min(1),
+    /* For the version filter, when "versions" names a program instead of a system version */
+    runsOn: z.string().optional(),
     shows: z.string().min(1),
     tools: z.array(oneOf(Object.keys(tools), "tools")).min(1),
     questions: z.array(z.string()).default([]),

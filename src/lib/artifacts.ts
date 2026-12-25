@@ -2,6 +2,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import systems from "../data/systems.json";
 import tools from "../data/tools.json";
 import crosscheck from "../data/crosscheck.json";
+import { versionsOf } from "./versions";
 
 const unescape = (s: string) => s.replace(/\\([\\`*_{}<>\[\]$~|])/g, "$1");
 
@@ -45,7 +46,8 @@ export async function loadArtifacts() {
     if (unknown.length) throw new Error(`${entry.filePath}: no such question: ${unknown.join(", ")}`);
     if (!entry.id.startsWith(entry.data.system + "/")) throw new Error(`${entry.filePath}: folder and system differ`);
     const id = entry.id.replace("/", "-");
-    return { entry, id, ...parts(entry), src: (crosscheck as Record<string, string[]>)[id] ?? [] };
+    const body = parts(entry), d = entry.data;
+    return { entry, id, ...body, ...versionsOf(d.system, d.runsOn ?? d.versions, body.loc, entry.filePath!), src: (crosscheck as Record<string, string[]>)[id] ?? [] };
   });
 }
 

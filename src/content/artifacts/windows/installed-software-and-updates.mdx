@@ -15,10 +15,11 @@ tools:
 ## Where it is
 
 - `SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall`
-- `SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall`
-- `C:\ProgramData\Microsoft\Windows\AppRepository\StateRepository-Machine.srd`
-- `C:\Windows\SoftwareDistribution\DataStore\DataStore.edb`
-- `Application.evtx: 1033, 1034 and 11707` (MsiInstaller)
+- `SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall` (XP and later; 64-bit systems)
+- `C:\ProgramData\Microsoft\Windows\AppRepository\StateRepository-Machine.srd` (10 and later)
+- `C:\Windows\SoftwareDistribution\DataStore\DataStore.edb` (2000 and later)
+- `Application.evtx: 1033, 1034 and 11707` (Vista and later; MsiInstaller)
+- `C:\Windows\System32\config\AppEvent.Evt: 11707` (2000 and XP; MsiInstaller)
 
 ## Commands
 

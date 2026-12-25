@@ -17,10 +17,13 @@ questions:
 ## Where it is
 
 - `SOFTWARE\Microsoft\Windows\CurrentVersion\Run and RunOnce`
-- `SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run`
+- `SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run` (XP and later; 64-bit systems)
 - `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Run and RunOnce`
-- `C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp\`
-- `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\`
+- `C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp\` (Vista and later)
+- `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\` (Vista and later)
+- `C:\Documents and Settings\All Users\Start Menu\Programs\Startup\` (2000 and XP)
+- `C:\Documents and Settings\<user>\Start Menu\Programs\Startup\` (2000 and XP)
+- `C:\WINNT\Profiles\<user or All Users>\Start Menu\Programs\Startup\` (NT 4)
 
 ## Commands
 

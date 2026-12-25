@@ -1,0 +1,9 @@
+---
+/* A menu where several choices can be ticked at once, used to narrow the quick table by version or system. */
+const { id, label, any, options } = Astro.props;
+---
+<div class="pick"><span class="name" id={id + "-name"}>{label}</span>
+<details id={id} data-any={any}><summary aria-labelledby={`${id}-name ${id}-now`}><span id={id + "-now"}>{any}</span></summary>
+<div class="choices"><fieldset><legend class="vh">{label}</legend>
+{options.map((o: { id: string; label: string }) => <label><input type="checkbox" value={o.id}> <span>{o.label}</span></label>)}
+</fieldset><button type="button" disabled>Clear all</button></div></details></div>
