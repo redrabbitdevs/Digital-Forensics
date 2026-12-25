@@ -23,6 +23,9 @@
 "ForensicArtifacts",
 "Plaso"
 ],
+"common-models-run-on-the-computer-ollama-lm-studio": [
+"ForensicArtifacts"
+],
 "common-outlook-pst-and-ost": [
 "ForensicArtifacts",
 "Dissect"
@@ -34,6 +37,9 @@
 "ForensicArtifacts",
 "Plaso",
 "MVT"
+],
+"common-vpn-clients": [
+"Dissect"
 ],
 "dos9x-recent-documents-web-history-and-cache": [
 "ForensicArtifacts"
@@ -93,6 +99,10 @@
 "Dissect",
 "MVT"
 ],
+"ios-siri-and-assistant-data": [
+"ForensicArtifacts",
+"MVT"
+],
 "ios-sms-imessage-and-rcs": [
 "MVT"
 ],
@@ -110,6 +120,9 @@
 "ForensicArtifacts",
 "Plaso",
 "MVT"
+],
+"ios-wallet-and-apple-pay": [
+"ForensicArtifacts"
 ],
 "ios-whatsapp-signal-telegram-and-other-chat-apps": [
 "MVT"
@@ -132,6 +145,9 @@
 ],
 "linux-firewall": [
 "ForensicArtifacts",
+"Dissect"
+],
+"linux-kvm-libvirt-and-proxmox-hosts": [
 "Dissect"
 ],
 "linux-library-preload-and-kernel-modules": [
@@ -296,6 +312,12 @@
 "macos-shell-history-and-sessions": [
 "ForensicArtifacts"
 ],
+"macos-shortcuts-automator-and-applescript": [
+"MVT"
+],
+"macos-siri-conversations-and-suggestions": [
+"ForensicArtifacts"
+],
 "macos-sleep-image-and-swap": [
 "ForensicArtifacts"
 ],
@@ -311,6 +333,9 @@
 "Dissect"
 ],
 "macos-unified-logs": [
+"ForensicArtifacts"
+],
+"macos-wallet-and-apple-pay": [
 "ForensicArtifacts"
 ],
 "macos-wi-fi-networks": [
@@ -340,6 +365,10 @@
 "unix-tru64-ultrix-sco-sunos-4-and-others": [
 "Dissect"
 ],
+"windows-7-zip-and-winrar-history": [
+"Plaso",
+"Dissect"
+],
 "windows-active-directory-database": [
 "ForensicArtifacts",
 "Dissect"
@@ -359,11 +388,24 @@
 "windows-capability-access-manager": [
 "Dissect"
 ],
+"windows-certificate-download-cache-cryptneturlcache": [
+"ForensicArtifacts"
+],
+"windows-certificate-services-ad-cs": [
+"Dissect"
+],
+"windows-configuration-manager-and-intune-agents": [
+"ForensicArtifacts",
+"Dissect"
+],
 "windows-dpapi-credential-manager-and-lsa-secrets": [
 "Dissect"
 ],
 "windows-etw-traces-and-diagnostic-telemetry": [
 "ForensicArtifacts",
+"Dissect"
+],
+"windows-exchange-server": [
 "Dissect"
 ],
 "windows-iis-and-http-sys-logs": [
@@ -411,6 +453,10 @@
 "windows-open-and-save-dialog-history": [
 "ForensicArtifacts",
 "Plaso",
+"Dissect"
+],
+"windows-other-antivirus-and-edr-logs": [
+"ForensicArtifacts",
 "Dissect"
 ],
 "windows-powershell-history": [

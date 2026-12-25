@@ -93,6 +93,26 @@ l: ~/Mailboxes/*.mbox/
 t: nidump, Previous (emulator), The Sleuth Kit
 c: Accounts on the system | nidump passwd /
 c: Mount disk on Linux | mount -r -t ufs -o ufstype=nextstep /dev/sdb1 /mnt/evidence
+### QNX
+v: QNX 4, 6 (Neutrino), 7 and 8, often in vehicles and industrial or medical devices
+e: Files, settings and system logs.
+l: QNX4 and QNX6 (Power-Safe) partitions
+l: /etc/ and /var/log/
+l: Log buffers in memory (slogger and slogger2)
+t: Built-in commands, X-Ways Forensics
+c: Mount an image (Linux) | mount -t qnx6 -o ro,loop part.img /mnt/qnx
+c: Read logs (live) | slog2info
+c: Read older logs (live) | sloginfo
+n: Forensic tool support for QNX file systems is patchy. The slog buffers are lost at power-off.
+### DEC, Multics and other minicomputers
+v: RT-11, RSX-11, RSTS/E, TOPS-10, TOPS-20 and Multics, about 1964 to 2000
+e: User files, accounting records and operator logs, where media survive.
+l: Disk packs, DECtape and nine-track tape images
+l: System accounting files and printed console logs
+t: SIMH, tapeimgr
+c: Start an emulated PDP-11 | pdp11 boot.ini
+g: Image the media first, then attach a copy to an emulator and read it with the original system's own commands.
+n: Records may use 36-bit words and character sets other than ASCII, so searching a raw image for text can miss everything.
 
 ## Home and hobby systems
 ### Amiga
@@ -135,3 +155,12 @@ c: Commodore, extract all | c1541 -attach disk.d64 -extract
 c: Apple II | java -jar AppleCommander-ac.jar -ll disk.dsk
 c: Atari ST | mdir -/ -i disk.st ::
 n: Many of these disks have no file dates. CP/M and Commodore keep deleted files until the space is reused.
+### Acorn RISC OS
+v: Arthur and RISC OS 2 to 5
+e: Files with type and date stamps, application settings and mail.
+l: ADFS and FileCore disks
+l: !Boot.Choices (settings from RISC OS 3.5)
+l: !Scrap (temporary files)
+t: Built-in commands, Greaseweazle
+c: Mount an image (Linux) | mount -t adfs -o ro,loop disc.img /mnt/adfs
+n: A file's type and date are stored in its load and execution addresses, which a plain copy to another system loses.

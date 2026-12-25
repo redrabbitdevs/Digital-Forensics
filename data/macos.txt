@@ -121,6 +121,16 @@ l: /private/var/db/analyticsd/aggregates/
 t: CoreAnalyticsParser, Text editor
 c: Find a program | grep -h "Terminal" /Library/Logs/DiagnosticReports/*.core_analytics
 n: Shorter coverage on recent releases; confirm the files exist on the target version.
+### Shortcuts, Automator and AppleScript
+v: Mac OS X 10.4 and later (Shortcuts from 12)
+e: Automations made or run by the user, which can also be used to hide malicious steps.
+l: ~/Library/Shortcuts/Shortcuts.sqlite
+l: ~/Library/Services/ and ~/Library/Workflows/
+l: ~/Library/Scripts/ and /Library/Scripts/
+t: DB Browser for SQLite, Built-in commands
+c: List shortcuts (live) | shortcuts list
+c: List tables | sqlite3 -readonly Shortcuts.sqlite ".tables"
+c: Read a compiled script | osadecompile script.scpt
 
 ## File system
 ### FSEvents
@@ -366,6 +376,17 @@ l: ~/Library/Containers/com.apple.ScreenSharing/Data/Library/Preferences/com.app
 t: log, mac_apt
 c: SSH status | sudo systemsetup -getremotelogin
 c: Session activity | log show --last 7d --predicate 'process == "sshd" OR process == "screensharingd"'
+### Homebrew and developer tools
+v: Macs with Homebrew
+e: Software installed outside the App Store, with install time and whether the user asked for it.
+l: /opt/homebrew/Cellar/*/*/INSTALL_RECEIPT.json (Apple silicon)
+l: /usr/local/Cellar/*/*/INSTALL_RECEIPT.json (Intel)
+l: ~/Library/Logs/Homebrew/
+l: ~/Library/Caches/Homebrew/
+t: jq, Built-in commands
+c: Install times | jq -r '[.time, .installed_on_request, input_filename] | @tsv' /opt/homebrew/Cellar/*/*/INSTALL_RECEIPT.json
+c: List packages (live) | brew list --versions
+n: Homebrew installs do not appear in InstallHistory.plist.
 
 ## Apple apps
 ### Messages
@@ -434,6 +455,24 @@ l: ~/Library/Group Containers/group.com.apple.usernoted/db2/db (15 and later)
 l: ~/Library/Application Support/NotificationCenter/*.db (10.8 and 10.9)
 t: DB Browser for SQLite, mac_apt, Plaso
 c: Locate | sudo find /private/var/folders -path '*notificationcenter/db*'
+### Siri conversations and suggestions
+v: Conversations: macOS 27. Suggestions and analytics: earlier versions.
+e: Chats with Siri, with times, roles and text, and names and contacts that Siri picked out of mail and messages.
+l: ~/Library/Daemon Containers/<UUID>/Data/AgentSessionKit/AgentSessionStore.sqlite
+l: ~/Library/Assistant/SiriAnalytics.db
+l: ~/Library/Suggestions/entities.db
+l: ~/Library/Suggestions/snippets.db
+t: mac_apt, DB Browser for SQLite
+c: Session records | sqlite3 -readonly AgentSessionStore.sqlite "SELECT * FROM ZAGENTSESSIONRECORDENTITY"
+c: Events | sqlite3 -readonly AgentSessionStore.sqlite "SELECT * FROM ZAGENTSESSIONEVENTENTITY"
+n: Documented by Yogesh Khatri in November 2026. The history setting was Forever on the tested Mac, with 30 days and one year as the other choices. Times count from 1 January 2001.
+### Wallet and Apple Pay
+v: macOS versions with Wallet
+e: Passes, cards by their last digits, and transactions with merchant and amount.
+l: ~/Library/Passes/passes23.sqlite
+t: DB Browser for SQLite, mac_apt
+c: List tables | sqlite3 -readonly passes23.sqlite ".tables"
+n: Full card numbers are not stored. Tables change between versions.
 
 ## Memory
 ### Sleep image and swap

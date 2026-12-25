@@ -1,0 +1,78 @@
+## Routers and switches
+### Cisco IOS and IOS XE
+v: IOS 12 and later, IOS XE
+e: Settings, accounts, sessions and system log entries, and signs of a changed system image or implant.
+l: running-config (memory) and startup-config (NVRAM)
+l: flash:, bootflash: and nvram: (images, configuration and crash files)
+l: Log buffer in memory, and the syslog and TACACS+ servers
+t: Text editor, Built-in commands
+c: Full collection | show tech-support | redirect flash:showtech.txt
+c: Log buffer | show logging
+c: Configuration changes | show archive log config all
+c: All files | dir all-filesystems
+c: Hash the image | verify /md5 bootflash:<image>.bin
+c: Hash running code | verify /md5 system:memory/text
+c: Memory dump (IOS, disrupts traffic) | write core
+n: Do not restart the device, because logs and memory implants are lost. Compare hashes with those on cisco.com. Cisco publishes a collection guide for each system.
+### MikroTik RouterOS
+v: RouterOS 6 and 7
+e: Settings, logons, scripts and scheduled jobs, which intruders often add.
+l: Log buffer in memory, or files on the router if disk logging is on
+l: supout.rif (support file)
+t: Text editor, Built-in commands
+c: Settings | /export file=config
+c: Log | /log print
+c: Scheduled jobs | /system scheduler print detail
+c: Scripts | /system script print detail
+c: Support file | /system sup-output name=supout.rif
+n: The log is short and is lost at restart unless it is sent elsewhere.
+## Firewalls and VPN gateways
+### Cisco ASA and Firepower
+v: ASA 8 and later, Firepower Threat Defense
+e: VPN logons, connections, administrator access and changes to the system image.
+l: disk0: and disk1: (image, plug-ins and crash files)
+l: running-config and startup-config
+l: Log buffer in memory, and the syslog server
+t: Text editor, Built-in commands
+c: Full collection | show tech-support
+c: Files | dir /recursive all-filesystems
+c: Settings with keys | more system:running-config
+c: VPN sessions | show vpn-sessiondb detail
+c: Hash the image | verify /md5 disk0:/<image>.bin
+n: Collect before restarting. Cisco publishes a collection guide for ASA and one for Firepower.
+### Fortinet FortiGate
+v: FortiOS 6 and later
+e: Administrator and VPN logons, crashes that can mark exploitation, and changed files or settings.
+l: Event, traffic and VPN logs on disk, in memory, or on FortiAnalyzer
+l: Configuration backup (.conf)
+l: Crash log
+t: Text editor, Dissect, Built-in commands
+c: Crash log | diagnose debug crashlog read
+c: Settings | show full-configuration
+c: Logs | execute log display
+c: Support report (super_admin) | execute tac report
+c: List files (super_admin) | fnsysctl ls -l /bin
+c: File hashes (some versions) | diagnose sys filesystem hash
+n: Compare hashes with a clean device of the same model and version. Collect from both units in a high-availability pair. Smaller models keep logs only in memory.
+### Palo Alto PAN-OS
+v: PAN-OS 8 and later
+e: Administrator and GlobalProtect logons, traffic, threats, configuration changes and exploit attempts.
+l: Tech support file (settings and system logs, but not traffic logs)
+l: Management logs such as mp-log authd.log and mp-log gpsvc.log
+l: Panorama or Strata Logging Service, if used
+t: Text editor, Built-in commands
+c: Make a support file | request tech-support dump
+c: Check progress | show jobs all
+c: Copy it off | scp export tech-support to user@host:/path/
+c: System log | show log system direction equal backward
+c: Read one log | less mp-log authd.log
+n: Make the support file before upgrading, because the upgrade can put older logs out of reach. Full analysis may need a disk image from the vendor.
+### Ivanti Connect Secure (Pulse Secure)
+v: Connect Secure and Policy Secure 9, 22 and later
+e: VPN and administrator logons, configuration changes and gaps that can point to log clearing.
+l: /runtime/logs/log.events.vc0
+l: /runtime/logs/log.access.vc0
+l: /runtime/logs/log.admin.vc0
+t: Plaso, YARA
+c: Parse logs | log2timeline.py --parsers ivanti_vc0 --storage-file ivanti.plaso ./logs/
+n: Event ADM20599 can show that logs were cleared. Intruders have hidden from the built-in Integrity Checker Tool, so run Ivanti's external one too, but take a snapshot first if the gateway is virtual, because the external tool restarts it.

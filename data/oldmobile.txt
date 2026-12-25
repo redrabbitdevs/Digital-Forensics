@@ -114,3 +114,25 @@ l: /data/local/webapps/
 t: ADB, DB Browser for SQLite, Cellebrite UFED
 c: Copy | adb pull /data/local/storage storage/
 n: Built on an Android base, so ADB works where debugging can be turned on. Values are in Mozilla's structured clone format.
+### Sailfish OS, Ubuntu Touch, MeeGo and Maemo
+v: Nokia N900 and N9, Jolla phones, Ubuntu phones and ports
+e: Calls, messages, contacts and ordinary Linux logs and files.
+l: Sailfish: ~/.local/share/commhistory/commhistory.db (calls and messages)
+l: Sailfish: ~/.local/share/system/privileged/Contacts/ (contacts.db)
+l: All: home folders under /home, plus /var/log
+t: DB Browser for SQLite, The Sleuth Kit
+c: Messages and calls | sqlite3 -readonly commhistory.db "SELECT * FROM Events ORDER BY startTime"
+c: List calls on the phone (Sailfish) | commhistory-tool listcalls
+n: These are Linux systems, so the Linux entries also apply. Only the Sailfish paths were confirmed online, from its own documentation. Check Ubuntu Touch and Maemo paths on a test device.
+### Psion, EPOC and Apple Newton
+v: Psion Series 3, 5 and Revo, Newton OS 1 and 2
+e: Contacts, diary, notes and documents.
+l: Psion: internal RAM disk (C:), ROM (Z:) and memory cards (D:)
+l: Psion: PsiWin backup folders on a PC
+l: Newton: soups (record stores) in internal memory and on PC cards
+l: Newton: Newton Backup Utility or Connection Kit files on a computer
+t: plptools
+c: Connect to a Psion | ncpd -s /dev/ttyUSB0 -b 115200
+c: Copy files from a Psion | plpftp
+g: No general forensic tool reads Newton data. Copy cards as raw images, and use the original connection software for backups.
+n: Data is held in RAM that needs power. Fit fresh batteries, one at a time, before anything else.

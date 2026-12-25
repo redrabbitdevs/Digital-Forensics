@@ -418,3 +418,18 @@ c: Read live log | logread
 c: List flash | cat /proc/mtd
 c: Unpack firmware | binwalk -e firmware.bin
 c: Read a flash chip | flashrom -p ch341a_spi -r dump.bin
+### KVM, libvirt and Proxmox hosts
+v: Linux virtualisation hosts, Proxmox VE
+e: Guest systems, who started, changed or deleted them, and where their disks are.
+l: /etc/libvirt/qemu/*.xml
+l: /var/log/libvirt/qemu/*.log
+l: /var/lib/libvirt/images/
+l: Proxmox: /var/lib/pve-cluster/config.db (holds /etc/pve)
+l: Proxmox: /var/log/pve/tasks/
+l: Proxmox: /var/log/pveproxy/access.log
+t: Dissect, DB Browser for SQLite, qemu-img, virsh
+c: List guests (libvirt) | virsh list --all
+c: List guests (Proxmox) | qm list
+c: Web actions (Proxmox) | grep -E '"(POST|PUT|DELETE)' /var/log/pveproxy/access.log
+c: Files in the cluster database | sqlite3 -readonly config.db "SELECT name, datetime(mtime,'unixepoch') FROM tree ORDER BY mtime DESC"
+n: /etc/pve is built from config.db while Proxmox runs, so it is empty on a dead disk. Read config.db instead.

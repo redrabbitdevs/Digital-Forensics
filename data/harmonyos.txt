@@ -1,0 +1,44 @@
+## Acquisition
+### HarmonyOS 5 and later (HarmonyOS NEXT)
+v: HarmonyOS NEXT, 5 and 6
+e: Device details, installed apps and files the user can reach. This system does not run Android apps or ADB.
+l: Device over USB with HDC, the HarmonyOS debug tool
+l: Huawei Cloud account
+t: HDC
+c: Check connection | hdc list targets
+c: Device details | hdc shell param get
+c: List apps | hdc shell bm dump -a
+c: Details of one app | hdc shell bm dump -n <bundle-name>
+c: Copy a file | hdc file recv <device-path> <local-path>
+n: Developer mode must be on and the computer approved on an unlocked phone. Paths seen inside an app differ from the real paths on disk.
+### HarmonyOS 2 to 4 (Android-based)
+v: HarmonyOS 2 to 4 and EMUI
+e: Most Android artifacts, plus Huawei's own app and backup data.
+l: Same folders as Android, such as /data/data/ and /sdcard/
+l: HiSuite backups on a computer (Documents\HiSuite\backup\)
+l: Phone backups at /sdcard/Huawei/Backup/
+t: ADB, ALEAPP, kobackupdec, Cellebrite UFED
+c: Device details | adb shell getprop
+c: Decrypt a backup | python3 kobackupdec.py -vvv <password> <backup-folder> <output-folder>
+n: Use the Android entries as well. The backup password is needed.
+## System and apps
+### App databases
+v: HarmonyOS 5 and later
+e: Messages, contacts and app records in SQLite databases, plus small settings files.
+l: /data/app/el2/100/database/<bundle-name>/ (after the user has unlocked the phone)
+l: /data/app/el1/100/database/<bundle-name>/ (available before unlock)
+l: /data/app/el2/100/base/<bundle-name>/ (files and preferences)
+t: DB Browser for SQLite, HDC
+c: Copy a test app's database | hdc file recv /data/app/el2/100/database/<bundle-name>/ ./db/
+c: List tables | sqlite3 -readonly app.db ".tables"
+n: Paths come from developer posts, not a forensic guide. Other apps' data needs root or a commercial extraction. Copy the .db, -wal and -shm files together. Databases can be encrypted.
+### System and crash logs
+v: HarmonyOS 5 and later, OpenHarmony
+e: Recent system log entries, and app crashes and freezes with time and process name.
+l: Log buffer in memory (HiLog)
+l: /data/log/hilog/ (only if saving was turned on)
+l: /data/log/faultlog/faultlogger/
+t: HDC, Text editor
+c: Save the log | hdc shell hilog -x > hilog.txt
+c: Copy crash logs | hdc file recv /data/log/faultlog/faultlogger ./faultlog
+n: HiLog is not saved to disk by default, so collect it before the phone is switched off.

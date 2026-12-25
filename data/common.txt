@@ -261,6 +261,18 @@ l: 7-Zip and WinRAR: NTUSER.DAT\Software\7-Zip\Compression and Software\WinRAR\A
 t: RECmd, RegRipper, Text editor, Dissect
 c: PuTTY hosts live | reg query HKCU\Software\SimonTatham\PuTTY\SshHostKeys
 c: rclone remotes | rclone --config rclone.conf listremotes
+### VPN clients
+v: OpenVPN and WireGuard on Windows, macOS and Linux
+e: Servers, addresses and keys used for private tunnels, and which connections were set up.
+l: OpenVPN: C:\Program Files\OpenVPN\config\ and C:\Users\*\OpenVPN\config\
+l: OpenVPN: /etc/openvpn/
+l: OpenVPN: ~/Library/Application Support/OpenVPN Connect/profiles/
+l: WireGuard: C:\Program Files\WireGuard\Data\Configurations\*.dpapi
+l: WireGuard: /etc/wireguard/*.conf
+t: Dissect, Text editor, Built-in commands
+c: Parse from image | target-query -f openvpn.config,wireguard.config image.E01
+c: Live WireGuard peers | wg show all
+n: WireGuard keeps almost no logs, but a live system shows the last handshake for each peer. Configuration files hold private keys.
 
 ## Virtual machines and network evidence
 ### Virtual machine files
@@ -295,3 +307,115 @@ c: YARA | yara -r rules.yar /mnt/evidence
 c: ClamAV | clamscan -r -i /mnt/evidence
 c: What a program can do | capa sample.exe
 c: Hidden strings | floss sample.exe
+
+## Cloud audit logs
+### Microsoft 365
+v: Exchange Online, SharePoint, OneDrive and Teams
+e: Mail access, file downloads and sharing, mailbox rules, administrator changes and app consent.
+l: Purview portal: Audit (unified audit log)
+l: Exchange Online: mailbox audit log, message trace and inbox rules
+t: Microsoft-Extractor-Suite, Microsoft-Analyzer-Suite, Plaso, PowerShell
+c: Connect | Connect-M365
+c: Export audit log | Get-UAL -StartDate 2026-01-01 -EndDate 2026-01-31
+c: Search (Exchange Online shell) | Search-UnifiedAuditLog -StartDate 2026-01-01 -EndDate 2026-01-02 -UserIds user@example.com -ResultSize 5000
+c: Mailbox rules | Get-InboxRule -Mailbox user@example.com | Format-List Name,Description
+n: Standard audit records are kept for 180 days. Premium licences keep some for a year. Check that auditing is on for the tenant.
+### Microsoft Entra ID and Azure
+v: Entra ID (formerly Azure AD) and Azure subscriptions
+e: Sign-ins with address, device and result, account and role changes, app registrations and resource changes.
+l: Entra admin center: Sign-in logs and Audit logs
+l: Azure Monitor: Activity log
+l: Log Analytics workspace or storage account, if export was set up
+t: Microsoft-Extractor-Suite, Microsoft-Analyzer-Suite, Azure CLI, Plaso
+c: Sign-in logs | Get-GraphEntraSignInLogs
+c: Audit logs | Get-GraphEntraAuditLogs
+c: Azure activity | az monitor activity-log list --start-time 2026-01-01 --end-time 2026-01-31 --max-events 5000 -o json > activity.json
+n: Sign-in and audit logs last 7 days on the free tier and 30 days on P1 and P2. Buying a licence later does not bring back older records.
+### Amazon Web Services
+v: All AWS accounts
+e: Calls made to AWS, with identity, access key, source address and time. Flow logs add network connections.
+l: CloudTrail event history (last 90 days, management events)
+l: s3://<bucket>/AWSLogs/<account>/CloudTrail/<region>/ (if a trail exists)
+l: VPC flow logs, S3 access logs and GuardDuty findings
+l: EBS snapshots (disk evidence)
+t: AWS CLI, Plaso
+c: Recent events for a key | aws cloudtrail lookup-events --lookup-attributes AttributeKey=AccessKeyId,AttributeValue=<key-id> --region us-east-1
+c: Copy trail logs | aws s3 sync s3://<bucket>/AWSLogs/ ./cloudtrail/
+c: Snapshot a disk | aws ec2 create-snapshot --volume-id <volume-id> --description "case evidence"
+c: Timeline | log2timeline.py --parsers jsonl/aws_cloudtrail_log --storage-file aws.plaso ./cloudtrail_jsonl/
+n: Event history covers one region at a time. Reads of S3 objects are missing unless data events were turned on.
+### Google Cloud and Google Workspace
+v: Google Cloud projects and Workspace domains
+e: Administrator actions, sign-ins, Drive sharing and downloads, Gmail events and changes to cloud resources.
+l: Cloud Logging: cloudaudit.googleapis.com/activity and data_access
+l: Workspace Admin console: Reporting, Audit and investigation
+l: Google Vault (retained mail and files)
+t: Google Cloud CLI, Plaso
+c: Admin activity | gcloud logging read 'logName:"cloudaudit.googleapis.com%2Factivity"' --project=<project> --freshness=90d --format=json > activity.json
+c: Snapshot a disk | gcloud compute disks snapshot <disk> --zone=<zone> --snapshot-names=case-evidence
+n: Cloud admin activity is kept for 400 days, and the default log bucket for 30 days. Most data access logs are off by default. Workspace log events are mostly kept for six months.
+
+## AI assistants
+### Chat apps for ChatGPT, Claude and Copilot
+v: Windows and macOS
+e: Prompts, replies, file names and account details. Much of the history is held only on the provider's servers.
+l: ChatGPT (older Windows builds): %LOCALAPPDATA%\Packages\OpenAI.ChatGPT-Desktop_2p2nqsd0c76g0\LocalCache\Roaming\ChatGPT\IndexedDB\
+l: ChatGPT (newer Windows builds): %LOCALAPPDATA%\Packages\OpenAI.Codex_*\
+l: ChatGPT (macOS): ~/Library/Application Support/com.openai.chat/
+l: Claude: %APPDATA%\Claude\ and ~/Library/Application Support/Claude/
+l: Used in a browser: history, cache and IndexedDB of that browser
+t: ccl_chromium_reader, Hindsight, strings
+c: Search a copied store | strings -el -n 8 IndexedDB/https_chatgpt.com_0.indexeddb.leveldb/*.log
+g: For structured parsing, open the IndexedDB folder with ccl_chromium_reader from Python.
+n: Locations change often. One 2025 test found the ChatGPT store was erased at log-off, and newer Mac versions encrypt conversations. The account's data export, or legal process to the provider, is the fuller source.
+### Models run on the computer (Ollama, LM Studio)
+v: Windows, macOS and Linux
+e: Prompts and replies, models downloaded and server activity, with no copy at a cloud provider.
+l: Ollama: ~/.ollama/history (typed prompts)
+l: Ollama: ~/.ollama/logs/server.log or %LOCALAPPDATA%\Ollama\server.log
+l: Ollama desktop app: %LOCALAPPDATA%\Ollama\db.sqlite or ~/Library/Application Support/Ollama/db.sqlite
+l: Ollama: ~/.ollama/models/manifests/
+l: LM Studio: ~/.lmstudio/conversations/*.json
+l: LM Studio: ~/.lmstudio/server-logs/
+t: Text editor, DB Browser for SQLite, journalctl
+c: Typed prompts | cat ~/.ollama/history
+c: List tables | sqlite3 -readonly db.sqlite ".tables"
+c: Service log (Linux) | journalctl -u ollama --no-pager
+n: Prompts sent through the Ollama API are not in the history file. Paths come from 2025 and 2026 studies and vary by version.
+### Coding agents (Claude Code, Codex, Cursor)
+v: Windows, macOS and Linux
+e: Prompts, replies, commands run, files changed and the working folder, with times. Can show whether a person or an agent made a change.
+l: Claude Code: ~/.claude/projects/<project>/<session>.jsonl
+l: Claude Code: ~/.claude/history.jsonl
+l: Claude Code: ~/.claude/file-history/ (copies of files before edits)
+l: Codex: ~/.codex/sessions/
+l: Cursor: %APPDATA%\Cursor\User\globalStorage\state.vscdb
+l: Cursor: ~/.cursor/ai-tracking/ai-code-tracking.db
+t: Text editor, jq, DB Browser for SQLite
+c: Commands run by Claude Code | jq -r 'select(.type=="assistant") | .timestamp as $t | .message.content[]? | select(.type=="tool_use" and .name=="Bash") | [$t, .input.command] | @tsv' session.jsonl
+c: List tables | sqlite3 -readonly state.vscdb ".tables"
+n: Claude Code deletes transcripts older than 30 days by default, when it starts. Copy the folder before opening the program. Transcripts can contain passwords and keys.
+
+## Firmware and boot
+### UEFI firmware and boot files
+v: PCs with UEFI, and Intel Macs in part
+e: Boot programs and firmware changed by a bootkit that survives reinstalling the system.
+l: EFI System Partition: \EFI\Microsoft\Boot\bootmgfw.efi and \EFI\Boot\bootx64.efi
+l: SPI flash chip on the motherboard
+l: Linux: /sys/firmware/efi/efivars/
+t: CHIPSEC, UEFITool, flashrom, YARA, Built-in commands
+c: Mount EFI partition (Windows) | mountvol S: /S
+c: Boot entries (Windows) | bcdedit /enum all
+c: Boot entries (Linux) | efibootmgr -v
+c: Dump firmware | chipsec_util spi dump rom.bin
+c: Unpack firmware | UEFIExtract rom.bin all
+n: Compare with the maker's firmware for the same model and version. Reading the chip from a running system trusts that system. An external reader is safer.
+### Measured boot and TPM log
+v: Windows 8 and later, Linux with a TPM
+e: Hashes of the firmware, boot loader and drivers loaded at each start.
+l: C:\Windows\Logs\MeasuredBoot\*.log
+l: Linux: /sys/kernel/security/tpm0/binary_bios_measurements
+t: tpm2-tools, Velociraptor
+c: Read a log | tpm2_eventlog binary_bios_measurements
+c: Current TPM values (Linux) | tpm2_pcrread
+n: Windows writes a new file at each start, so compare files from before and after the suspected change.

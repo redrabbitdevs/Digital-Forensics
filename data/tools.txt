@@ -244,5 +244,23 @@ WxTCmd | Free | https://ericzimmerman.github.io/ | Parses Windows Timeline
 X-Ways Forensics | Commercial | https://www.x-ways.net/forensics/ | Commercial forensic suite
 YARA | Open source | https://virustotal.github.io/yara/ | Matches files and memory against rules
 Zeek | Open source | https://zeek.org/ | Turns network traffic into logs
+libfsrefs | Open source | https://github.com/libyal/libfsrefs | Library and tools for ReFS volumes
+Microsoft-Extractor-Suite | Open source | https://github.com/invictus-ir/Microsoft-Extractor-Suite | Collects Microsoft 365, Entra ID and Azure logs
+Microsoft-Analyzer-Suite | Open source | https://github.com/evild3ad/Microsoft-Analyzer-Suite | Analyses output from Microsoft-Extractor-Suite
+Azure CLI | Open source | https://learn.microsoft.com/cli/azure/ | Command-line access to Azure
+AWS CLI | Open source | https://aws.amazon.com/cli/ | Command-line access to AWS
+Google Cloud CLI | Free | https://cloud.google.com/sdk/gcloud | Command-line access to Google Cloud
+jq | Open source | https://jqlang.org/ | Filters and reshapes JSON
+CHIPSEC | Open source | https://github.com/chipsec/chipsec | Reads and checks PC firmware
+UEFITool | Open source | https://github.com/LongSoft/UEFITool | Views and unpacks UEFI firmware images; includes UEFIExtract
+tpm2-tools | Open source | https://github.com/tpm2-software/tpm2-tools | Reads TPM values and event logs
+plptools | Open source | https://plptools.github.io/plptools | Connects to Psion devices and copies files
+SIMH | Open source | https://opensimh.org/ | Emulates PDP, VAX and other early computers
+GPSBabel | Open source | https://www.gpsbabel.org/ | Converts GPS tracks between formats
+Berla iVe | Commercial | https://berla.co/ | Extracts vehicle infotainment and telematics data
+Bosch CDR | Commercial | https://www.boschdiagnostics.com/cdr/ | Reads vehicle crash data recorders
+FATXplorer | Commercial | https://fatxplorer.eaton-works.com/ | Mounts Xbox and Xbox 360 disks
+HDC | Free | https://gitcode.com/openharmony/docs/blob/master/en/application-dev/dfx/hdc.md | Command-line access to HarmonyOS devices
+kobackupdec | Open source | https://github.com/RealityNet/kobackupdec | Decrypts Huawei phone backups
 ADB | Free | https://developer.android.com/tools/adb | Command-line access to Android devices
-builtin: Text editor, PowerShell, strings, last, lastb, plutil, log, grep, system_profiler, praudit, auditreduce, journalctl, rpm, dpkg, lastcomm, fwtmp, find, Built-in commands, zfs, xfs_db, xattr, wtmpdb, lastlog2, who, vmc, vm-support, versions, utmpdump, unsquashfs, ufw, tracerpt, tmutil, tcpdump, tar, systemextensionsctl, systemctl, syslog, swverify, swlist, sw_vers, svcs, stat, ssh-keygen, ss, spctl, sfltool, security, scutil, sat_interpret, sar, qemu-nbd, qemu-img, profiles, pkgutil, pkgchk, pkg, ntdsutil, novacom, nmcli, nidump, nft, networksetup, netstat, mdls, mdfind, manage-bde, lsof, lslpp, locate, launchctl, kubectl, kmutil, iptables, ifconfig, getcap, file, fdesetup, esxcli, errpt, dscl, doskey, docker, diskutil, debugfs, ctr, cryptsetup, vgchange, cryptohome, crictl, btrfs, bpftool, ausearch, aureport, auditpr, atop, alog, Event Viewer, MpCmdRun, Finder, Console, Seahorse, IFASMFDP, IRRADU00, IRRDBU00, SDSF, listattr
+builtin: Text editor, PowerShell, strings, last, lastb, plutil, log, grep, system_profiler, praudit, auditreduce, journalctl, rpm, dpkg, lastcomm, fwtmp, find, Built-in commands, zfs, xfs_db, xattr, wtmpdb, lastlog2, who, vmc, vm-support, versions, utmpdump, unsquashfs, ufw, tracerpt, tmutil, tcpdump, tar, systemextensionsctl, systemctl, syslog, swverify, swlist, sw_vers, svcs, stat, ssh-keygen, ss, spctl, sfltool, security, scutil, sat_interpret, sar, qemu-nbd, qemu-img, profiles, pkgutil, pkgchk, pkg, ntdsutil, novacom, nmcli, nidump, nft, networksetup, netstat, mdls, mdfind, manage-bde, lsof, lslpp, locate, launchctl, kubectl, kmutil, iptables, ifconfig, getcap, file, fdesetup, esxcli, errpt, dscl, doskey, docker, diskutil, debugfs, ctr, cryptsetup, vgchange, cryptohome, crictl, btrfs, bpftool, ausearch, aureport, auditpr, atop, alog, Event Viewer, MpCmdRun, Finder, Console, Seahorse, IFASMFDP, IRRADU00, IRRDBU00, SDSF, listattr, sqlcmd, certutil, virsh

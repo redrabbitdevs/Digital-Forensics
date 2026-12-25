@@ -21,6 +21,7 @@ t: Magnet GrayKey, Cellebrite UFED, Elcomsoft iOS Forensic Toolkit, UFADE, iLEAP
 c: Parse | python3 ileapp.py -t zip -i ffs.zip -o out
 c: Check for spyware | mvt-ios check-fs --output out /mnt/ffs
 g: Extraction is run from the vendor's own interface or toolkit. Supported models and versions change monthly, so check the vendor list.
+n: Boot-ROM flaws cannot be patched on devices already sold. checkm8 covers A5 to A11 chips. usbliter8, published in June 2026, covers A12 and A13 (iPhone XS, XR and 11 families). Neither gives the passcode by itself.
 ### Sysdiagnose and unified logs
 v: iOS 9 and later (unified logs from iOS 10)
 e: Recent system activity, processes, power, network and Wi-Fi state, without a jailbreak.
@@ -170,6 +171,24 @@ l: /private/var/mobile/Library/Keyboard/user_model_database.sqlite
 l: /private/var/mobile/Library/Caches/com.apple.Pasteboard/
 t: iLEAPP, Text editor
 c: Read words | strings -n 3 dynamic-lexicon.dat
+### Siri and assistant data
+v: iOS 9 and later (paths vary)
+e: Words and names that apps gave to Siri, app shortcuts and signs of requests.
+l: /private/var/mobile/Library/Assistant/
+l: /private/var/mobile/Library/Assistant/CustomVocabulary/
+l: /private/var/mobile/Library/Shortcuts/Shortcuts.sqlite
+t: iLEAPP, DB Browser for SQLite
+c: Parse extraction | python3 ileapp.py -t fs -i extraction/ -o report/
+n: macOS 27 keeps Siri chats in AgentSessionStore.sqlite. We found no published confirmation of the iOS 27 location, so search a full file system extraction for that name.
+### Wallet and Apple Pay
+v: iOS 8 and later
+e: Cards by their last digits, transactions with merchant, amount, time and sometimes place, boarding passes and tickets.
+l: /private/var/mobile/Library/Passes/passes23.sqlite
+l: /private/var/mobile/Library/Passes/Cards/
+t: iLEAPP, Cellebrite Physical Analyzer, Magnet AXIOM, DB Browser for SQLite
+c: Parse extraction | python3 ileapp.py -t fs -i extraction/ -o report/
+c: List tables | sqlite3 -readonly passes23.sqlite ".tables"
+n: Full card numbers are not stored.
 
 ## Location
 ### Significant locations

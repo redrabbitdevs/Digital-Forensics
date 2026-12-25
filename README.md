@@ -2,7 +2,7 @@
 
 A searchable reference to forensic artifacts on current and retired operating systems. For each artifact it lists what it shows, where it is stored, the programs that read it, and commands to collect and parse it.
 
-It covers Windows, macOS, Linux, Unix and BSD, ChromeOS, VMware ESXi, iOS, Android, older phones, DOS and Windows 1 to Me, classic Mac OS, and other older systems such as OS/2, NetWare, OpenVMS and Amiga.
+It covers Windows, macOS, Linux, Unix and BSD, ChromeOS, VMware ESXi, network devices, iOS, Android, HarmonyOS, watches, TVs, vehicles, consoles, older phones, DOS and Windows 1 to Me, classic Mac OS, and other older systems such as OS/2, NetWare, OpenVMS and Amiga. Entries for any system cover browsers, memory, email, cloud audit logs, AI assistants and firmware.
 
 ## View the site
 

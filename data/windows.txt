@@ -114,6 +114,19 @@ e: Processes started in the first 90 seconds after a user logs on, with command 
 l: C:\Windows\System32\wdi\LogFiles\StartupInfo\*.xml
 t: Dissect, Text editor
 c: Parse from image | target-query -f startupinfo image.E01
+### Configuration Manager and Intune agents
+v: Computers managed with Configuration Manager (SCCM) or Intune
+e: Recently used programs with last user, launch count and last run time, plus software, scripts and commands pushed to the computer.
+l: C:\Windows\System32\wbem\Repository\OBJECTS.DATA (CCM_RecentlyUsedApps)
+l: C:\Windows\CCM\Logs\*.log
+l: C:\Windows\ccmcache\ (downloaded packages)
+l: C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\IntuneManagementExtension*.log
+l: C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AgentExecutor.log
+t: python-cim, Plaso, Dissect, PowerShell
+c: Recently used programs (live) | Get-CimInstance -Namespace root\ccm\SoftwareMeteringAgent -ClassName CCM_RecentlyUsedApps | Export-Csv D:\case\ccm_apps.csv
+c: Parse Intune logs | target-query -f intunemanagementextension,agentexecutor image.E01
+c: Timeline agent logs | log2timeline.py --parsers text/sccm --storage-file ccm.plaso D:\case\CCM\Logs
+n: The records are kept on the computer even when the server does not collect them. Old records can be carved from OBJECTS.DATA.
 
 ## File and folder access
 ### LNK shortcut files
@@ -231,6 +244,38 @@ c: List streams | dir /r C:\Users\<user>\Downloads
 c: Read (PowerShell) | Get-Content -Path .\file.exe -Stream Zone.Identifier
 c: Find all (PowerShell) | Get-ChildItem C:\Users -Recurse -File -ErrorAction SilentlyContinue | Get-Item -Stream Zone.Identifier -ErrorAction SilentlyContinue | Select-Object FileName
 n: Lost when the file is copied to FAT or exFAT.
+### 7-Zip and WinRAR history
+v: Computers with 7-Zip or WinRAR
+e: Archives opened or created and folders extracted to. Useful for showing data being packed for theft.
+l: HKCU\Software\7-Zip\Compression\ArcHistory
+l: HKCU\Software\7-Zip\Extraction\PathHistory
+l: HKCU\Software\7-Zip\FM (PanelPath, FolderHistory, CopyHistory)
+l: HKCU\Software\WinRAR\ArcHistory
+l: HKCU\Software\WinRAR\DialogEditHistory\ArcName
+l: HKCU\Software\WinRAR\DialogEditHistory\ExtrPath
+t: Registry Explorer, RECmd, Plaso, Dissect
+c: Live | reg query "HKCU\Software\WinRAR" /s
+c: Parse from image | target-query -f sevenzip,winrar image.E01
+### File History and Windows Backup
+v: 8 to 11
+e: Dated copies of personal files, with their original paths. Copies can remain after the originals are deleted.
+l: %LOCALAPPDATA%\Microsoft\Windows\FileHistory\Configuration\Catalog1.edb
+l: %LOCALAPPDATA%\Microsoft\Windows\FileHistory\Configuration\Catalog2.edb
+l: %LOCALAPPDATA%\Microsoft\Windows\FileHistory\Configuration\Config1.xml
+l: <backup drive>\FileHistory\<user>\<computer>\Data\
+l: <backup drive>\WindowsImageBackup\ (system image, .vhdx)
+t: ESEDatabaseView, libesedb, Plaso
+c: Export tables | esedbexport -t filehistory Catalog1.edb
+c: Timeline | log2timeline.py --parsers esedb/file_history --storage-file fh.plaso Catalog1.edb
+n: Off by default. The backup drive is often a USB disk or network share, so ask for it. Records can hold the USN of the source file, which links them to $UsnJrnl.
+### Everything search index
+v: Computers with voidtools Everything
+e: Names, paths, sizes and dates of every file on indexed drives when the index was last saved, including drives no longer attached.
+l: %LOCALAPPDATA%\Everything\Everything.db
+l: %APPDATA%\Everything\ (settings and search history)
+t: Dissect
+c: Parse from image | target-query -f everything.locate image.E01
+n: Intruders also carry Everything to find files quickly, so its presence can itself be a lead.
 
 ## File system
 ### $MFT (Master File Table)
@@ -302,6 +347,15 @@ c: Get recovery key live | manage-bde -protectors -get C:
 c: Mount image on Linux | dislocker -V /dev/loop0p3 -p<recovery-key> -- /mnt/bde
 c: List EFS files | cipher /u /n
 n: Get keys before power-off. Windows 11 24H2 turns on device encryption by default on many clean installs.
+### ReFS volumes
+v: Server 2012 and later, Windows 10 and 11 (including Dev Drive)
+e: File names, dates and older metadata pages left by copy-on-write updates.
+l: ReFS-formatted volumes, often on Hyper-V, backup and storage servers
+l: Change journal, when turned on
+t: X-Ways Forensics, libfsrefs, Built-in commands
+c: Volume details (live) | fsutil fsinfo refsinfo D:
+c: Change journal (live) | fsutil usn readjournal D: csv > D:\case\refs_usn.csv
+n: Support in forensic tools is limited and depends on the ReFS version. ReFS has no $MFT, so NTFS parsers do not work on it.
 
 ## Registry and accounts
 ### Registry hives
@@ -407,6 +461,7 @@ l: Microsoft-Windows-Sysmon%4Operational.evtx: 1 process, 3 network, 11 file, 13
 t: EvtxECmd, Sysmon, Hayabusa, Chainsaw
 c: Query (PowerShell) | Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=1} -MaxEvents 50 | Format-List TimeCreated,Message
 c: Check audit policy | auditpol /get /category:*
+n: Sysmon records nothing unless it was installed and set up before the event. Recent Windows 11 versions offer it as a built-in optional feature.
 ### Log clearing and tampering
 v: Vista to 11
 e: Evidence that someone cleared logs or changed audit settings.
@@ -661,6 +716,17 @@ t: Log Parser, Plaso, Dissect
 c: Top POST targets | LogParser.exe -i:IISW3C "SELECT cs-uri-stem, COUNT(*) AS Hits FROM u_ex*.log WHERE cs-method='POST' GROUP BY cs-uri-stem ORDER BY Hits DESC"
 c: Parse from image | target-query -f iis image.E01
 n: IIS log times are UTC by default.
+### Certificate download cache (CryptnetUrlCache)
+v: Vista to 11
+e: Files fetched with certutil and certificate checks, with source address, size and download time.
+l: C:\Users\*\AppData\LocalLow\Microsoft\CryptnetUrlCache\MetaData\
+l: C:\Users\*\AppData\LocalLow\Microsoft\CryptnetUrlCache\Content\
+l: C:\Windows\System32\config\systemprofile\AppData\LocalLow\Microsoft\CryptnetUrlCache\
+l: C:\Windows\SysWOW64\config\systemprofile\AppData\LocalLow\Microsoft\CryptnetUrlCache\
+t: Velociraptor, Built-in commands
+c: List cached addresses (live) | certutil -urlcache *
+c: Parse | velociraptor artifacts collect Windows.Forensics.CertUtil --format csv
+n: Most entries are ordinary certificate checks. Look for addresses that are not certificate or revocation-list servers. The Content copy stays even if the downloaded file is deleted.
 
 ## Security software
 ### Microsoft Defender
@@ -687,6 +753,23 @@ t: Registry Explorer, DB Browser for SQLite, Dissect
 c: View live | reg query HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone /s
 c: Parse from image | target-query -f cam image.E01
 n: LastUsedTimeStart and LastUsedTimeStop are FILETIME values. Collect the database and its -wal file together.
+### Other antivirus and EDR logs
+v: XP to 11
+e: Detections, blocked files, quarantined samples and, for some products, firewall activity.
+l: Symantec: C:\ProgramData\Symantec\Symantec Endpoint Protection\*\Data\Logs\AV\
+l: Symantec: C:\ProgramData\Symantec\Symantec Endpoint Protection\*\Data\Logs\tralog.log
+l: McAfee: C:\ProgramData\McAfee\MSC\Logs\
+l: Sophos: C:\ProgramData\Sophos\Clean\Logs\Clean.log
+l: HitmanPro.Alert: C:\ProgramData\HitmanPro.Alert\excalibur.db
+l: Trend Micro: C:\Program Files (x86)\Trend Micro\Security Agent\Misc\pccnt35.log
+l: ESET: C:\ProgramData\ESET\ESET NOD32 Antivirus\Logs\
+l: CrowdStrike: C:\Windows\System32\drivers\CrowdStrike\Quarantine\
+t: Dissect, Plaso, Text editor
+c: Symantec | target-query -f symantec.logs,symantec.firewall image.E01
+c: McAfee | target-query -f mcafee.msc image.E01
+c: Sophos | target-query -f sophos.sophoshomelogs,sophos.hitmanlogs image.E01
+c: Trend Micro | target-query -f trendmicro.wflogs,trendmicro.wffirewall image.E01
+n: EDR products keep most detail on the vendor's server, often for a limited time. Export it from the console early. Quarantined files are usually encoded.
 
 ## Windows apps and features
 ### Windows Recall
@@ -772,3 +855,64 @@ l: C:\Windows\LiveKernelReports\
 t: WinDbg, Volatility 3, ProcDump
 c: Dump a process live | procdump64.exe -accepteula -ma <pid> D:\case\proc.dmp
 c: Analyse | vol -f MEMORY.DMP windows.pslist
+
+## Server roles
+### Exchange Server
+v: Exchange 2013 to Subscription Edition (older versions use other folders)
+e: Mail sent and received, mailbox and administrator access, web requests, rules added by intruders and web shells.
+l: C:\Program Files\Microsoft\Exchange Server\V15\TransportRoles\Logs\MessageTracking\MSGTRK*.LOG
+l: C:\Program Files\Microsoft\Exchange Server\V15\Logging\HttpProxy\
+l: C:\Program Files\Microsoft\Exchange Server\V15\Logging\ECP\
+l: C:\Program Files\Microsoft\Exchange Server\V15\FrontEnd\HttpProxy\owa\auth\ (common web shell folder)
+l: C:\Program Files\Microsoft\Exchange Server\V15\TransportRoles\Agents\agents.config
+l: C:\Windows\System32\winevt\Logs\MSExchange Management.evtx
+l: Mailbox databases (*.edb)
+t: PowerShell, Log Parser, EvtxECmd, Dissect
+c: Message tracking (Exchange shell) | Get-MessageTrackingLog -Start "2026-01-01" -ResultSize Unlimited | Export-Csv D:\case\tracking.csv
+c: Mailbox rules (Exchange shell) | Get-InboxRule -Mailbox user@example.com | Format-List Name,Enabled,ForwardTo,RedirectTo,DeleteMessage
+c: Admin commands | Get-WinEvent -LogName 'MSExchange Management' | Export-Csv D:\case\exchange_admin.csv
+c: Transport agents from image | target-query -f exchange.transport_agents image.E01
+n: Message tracking is normally kept for 30 days. Collect IIS logs as well. Mailbox auditing must have been on to show who opened mail.
+### SQL Server
+v: SQL Server 2005 and later
+e: Failed logons, configuration changes such as turning on xp_cmdshell, restarts, and the data itself.
+l: C:\Program Files\Microsoft SQL Server\MSSQL*\MSSQL\Log\ERRORLOG*
+l: C:\Program Files\Microsoft SQL Server\MSSQL*\MSSQL\Log\log_*.trc (default trace)
+l: C:\Program Files\Microsoft SQL Server\MSSQL*\MSSQL\DATA\ (*.mdf and *.ldf)
+l: Application.evtx: 18456 failed logon, 15457 setting changed
+t: Dissect, EvtxECmd, sqlcmd
+c: Failed logons (live) | sqlcmd -S localhost -E -Q "EXEC sp_readerrorlog 0, 1, N'Login failed'"
+c: Check xp_cmdshell (live) | sqlcmd -S localhost -E -Q "SELECT name, value_in_use FROM sys.configurations WHERE name = 'xp_cmdshell'"
+c: Error logs from image | target-query -f mssql.errorlog image.E01
+n: By default only failed logons are logged, and a new error log starts at each restart, with six old ones kept.
+### Certificate Services (AD CS)
+v: Server 2003 and later
+e: Certificates requested and issued, by whom and for which name. Shows certificate abuse used to pose as another account.
+l: C:\Windows\System32\CertLog\*.edb
+l: Security.evtx: 4886 requested, 4887 issued (needs CA auditing)
+t: certutil, Dissect, EvtxECmd
+c: Issued certificates (live) | certutil -view -restrict "Disposition=20" -out "RequestID,RequesterName,CommonName,NotBefore,CertificateTemplate" csv > D:\case\issued.csv
+c: Parse from image | target-query -f certlog.requests,certlog.certificates image.E01
+n: CA auditing is off by default, so the database is often the only record. Compare the requester with the name inside the certificate.
+### DNS Server
+v: Server 2003 and later
+e: Names that computers looked up, and changes to zones and records.
+l: C:\Windows\System32\dns\ (zone files and dns.log, if debug logging is on)
+l: C:\Windows\System32\winevt\Logs\Microsoft-Windows-DNSServer%4Audit.evtx
+l: C:\Windows\System32\winevt\Logs\Microsoft-Windows-DNSServer%4Analytical.etl (off by default)
+t: PowerShell, EvtxECmd, Text editor
+c: Logging settings (live) | Get-DnsServerDiagnostics
+c: Export audit log | wevtutil epl Microsoft-Windows-DNSServer/Audit D:\case\dns_audit.evtx
+c: List records (live) | Get-DnsServerResourceRecord -ZoneName example.com | Export-Csv D:\case\dns_records.csv
+n: Queries are not logged unless debug or analytical logging was on. Zones stored in Active Directory are in ntds.dit, not in zone files.
+### DHCP Server
+v: Server 2003 and later
+e: Which computer name and network card address held an IP address, and when.
+l: C:\Windows\System32\dhcp\DhcpSrvLog-*.log
+l: C:\Windows\System32\dhcp\DhcpV6SrvLog-*.log
+l: C:\Windows\System32\dhcp\dhcp.mdb
+t: PowerShell, Text editor, ESEDatabaseView
+c: Log location (live) | Get-DhcpServerAuditLog
+c: Search an address | findstr /c:"10.0.0.25" C:\Windows\System32\dhcp\DhcpSrvLog-*.log
+c: Current leases (live) | Get-DhcpServerv4Scope | Get-DhcpServerv4Lease -AllLeases | Export-Csv D:\case\leases.csv
+n: There is one log for each day of the week, so entries are overwritten after about seven days. Collect these first.
