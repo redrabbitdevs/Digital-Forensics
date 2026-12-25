@@ -24,7 +24,7 @@ const pages = [["", "Artifacts"], ["questions/", "Investigate"], ["tools/", "Too
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wide">
-<a class="brand" href={link()}><img src={link("icon.svg")} width="28" height="28" alt="">Forensic artifact reference</a>
+<a class="brand" href={link()}><img src={link("icon.svg")} width="42" height="42" alt="">Forensic artifact reference</a>
 <nav aria-label="Main">{pages.map(([path, label]) => <a href={link(path)} aria-current={path === (current && current + "/") ? "page" : undefined}>{label}</a>)}</nav>
 {search && <form class="find" action={link()} role="search"><label for="find">Search</label><input id="find" name="q" type="search" placeholder="usb, prefetch, 4624" autocomplete="off" spellcheck="false"></form>}
 </div></header>

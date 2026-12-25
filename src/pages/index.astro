@@ -1,16 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import Sidebar from "../components/Sidebar.astro";
-import Timeline from "../components/Timeline.astro";
+import Radar from "../components/Radar.astro";
 import QuickTable from "../components/QuickTable.astro";
-import { link } from "../lib/artifacts";
 ---
-<Base title="Forensic artifact reference" search={false} scripts={["data.js", "table.js"]} description="Where digital evidence is stored on Windows, macOS, Linux, Unix, iOS, Android, ChromeOS, ESXi and retired systems, with the tools and commands to collect and analyse it.">
-<div class="wide page"><Sidebar />
+<Base title="Forensic artifact reference" search={false} scripts={["data.js", "table.js", "radar.js"]} description="Where digital evidence is stored on Windows, macOS, Linux, Unix, iOS, Android, ChromeOS, ESXi and retired systems, with the tools and commands to collect and analyse it.">
 <main id="main">
-<h1>Forensic artifact reference</h1>
-<p class="lead">Where evidence is stored on each operating system, what it shows, and the commands that collect and read it. Working an incident? <a href={link("questions/")}>Start from a question</a>.</p>
-<Timeline />
-<QuickTable />
-</main></div>
+<Radar />
+<div class="wide page"><Sidebar />
+<div class="list"><h2>Every artifact</h2>
+<QuickTable /></div></div>
+</main>
 </Base>
