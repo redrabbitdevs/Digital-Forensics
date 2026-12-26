@@ -13,12 +13,4 @@
   svg.addEventListener("focusin", on);
   svg.addEventListener("pointerleave", () => show(rest));
   svg.addEventListener("focusout", () => show(rest));
-
-  /* The sweep turns once when the page opens, then keeps turning while the pointer is over the radar.
-     It only ever stops at the end of a turn, so it never jumps back to the start. */
-  const radar = document.querySelector(".radar"), sweep = radar.querySelector(".sweep");
-  let over = false;
-  radar.addEventListener("pointerenter", () => { over = true; sweep.style.animationPlayState = "running"; });
-  radar.addEventListener("pointerleave", () => { over = false; });
-  sweep.addEventListener("animationiteration", () => { if (!over) sweep.style.animationPlayState = "paused"; });
 }
